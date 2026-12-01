@@ -92,6 +92,9 @@
     pisek: { title: 'Pískování (top dressing)', tools: 'Křemičitý písek jemné zrnitosti (nejlépe 0,1–0,5 mm), kolečko, lopata, koště nebo vlečná síť.', why: 'Zlepšuje půdu, vyrovnává drobné nerovnosti a drží otvory po aerifikaci otevřené.',
       steps: ['Kupte křemičitý písek: praný v pytlích po 25 kg ve stavebninách (drahý), nebo volně ložený křemičitý písek z pískovny či od dodavatele písků a štěrků (levnější na větší plochu; před cestou zavolejte, jestli ho mají skladem). Frakce má začínat nejméně na 0,1 mm a víc, nejlépe 0,1–0,5 mm; hrubší do 2 mm jde také, hůř se ale zapravuje. Písek má být čistý, bez jílu a prachu.', 'Rozhrňte ho na suchý trávník.', 'Zameťte do otvorů a mezi stébla, stébla musí zůstat vidět.', 'Zalijte.'],
       avoid: 'Silnou vrstvu najednou – lépe méně a častěji.' },
+    regen: { title: 'Regenerace zanedbaného trávníku', tools: 'Vertikutátor, vyčesávací hrábě, osivo, rozmetadlo, startovací hnojivo s fosforem, hadice.', why: 'Zanedbaný trávník se dá zachránit, když se nejdřív zjistí příčina (stín, utužená půda, kyselost, hlad) a potom se řeší postupně.',
+      steps: ['Zjistěte příčinu: stín, utužená půda, stojící voda, kyselá půda, nedostatek živin. Nejjistější je rozbor půdy (pH, fosfor, draslík, hořčík).', 'Rozhodněte: když je poškozeno nebo zapleveleno méně než zhruba 40 % plochy, stačí dosev. Při horším stavu je lepší trávník založit znovu.', 'Plevel vyrýjte, nebo ošetřete jen přípravkem registrovaným v ČR pro trávník, podle etikety, několik týdnů před vertikutací.', 'Konec srpna až září: posekat nakrátko, vertikutovat do kříže (jen několik mm) a shrabat plsť a mech.', 'Utužená půda: aerifikace dutými hroty a písek.', 'Dosejte (asi 25 g osiva na m², na holá místa víc), použijte startovací hnojivo s fosforem a povrch držte vlhký do vzejití.', 'Vápněte jen podle rozboru (pH nejvýš kolem 6,5), ne naslepo.', 'U velmi zanedbaného trávníku počítejte s několika sezónami.'],
+      avoid: 'Dělat všechno najednou na jaře za studené půdy, vápnit naslepo, dosévat do hustého mechu bez vertikutace.' },
     novy: { title: 'Nový trávník: první rok', tools: 'Hrábě, válec, rozmetadlo, hadice s jemnou sprchou nebo postřikovač, sekačka s ostrým nožem.', why: 'První týdny rozhodují o tom, jak hustý trávník bude. Hlavní je vlhký povrch a pozdní, opatrné první sečení.',
       steps: ['Připravte půdu: zbavte ji plevele, uvolněte, srovnejte a zapravte startovací hnojivo s fosforem.', 'Vyséjte, když má půda aspoň 8 °C: asi 25 g osiva na m², polovinu jedním směrem a druhou kolmo, za bezvětří.', 'Zapravte hráběmi asi 0,5 cm hluboko a povrch uválcujte.', 'Do vzejití udržujte povrch vlhký: krátce a často, aspoň 5× denně 5–8 minut.', 'První seč při výšce 7–10 cm, jen o třetinu stébla, ostrým nožem a na suchou trávu.', 'První běžné hnojení až 6–8 týdnů po výsevu (nebo po 2–3 sečích), nejvýš asi 4,9 g dusíku na m².', 'První rok bez vertikutace a aerifikace. Po vzejití přisejte holá místa.'],
       avoid: 'Nechat povrch v prvních týdnech oschnout, sekat dřív než při 7 cm, chodit po trávníku, než je zapojený.' },
@@ -128,8 +131,15 @@
     return { text: 'obvykle v průběhu dubna', month: 3, day: 16 };
   }
 
-  /** Roční program péče o drn podle úrovně a odpovědí. Každá položka = zásah, jak často, kdy, postup (PROC). */
+  /** Roční program péče o trávník podle úrovně a odpovědí. Každá položka = zásah, jak často, kdy, postup (PROC). */
+  // 2026-12-01: zanedbaný trávník (aspoň dvě z potíží mech, plevel, holá místa, plsť) dostane navíc návod na regeneraci
   function careProgram(tier, a) {
+    var P = careProgramBase(tier, a);
+    var bad = ['moss', 'weeds', 'bare', 'thatch'].filter(function (k) { return has(a.problems, k); }).length;
+    if (a.age !== 'new' && bad >= 2) P.unshift({ proc: 'regen', freq: 'jednou za sezónu', when: 'konec srpna až září; jaro jen jako záloha' });
+    return P;
+  }
+  function careProgramBase(tier, a) {
     var sp = springWindow(a.altitude, a.climate), spring = 'jaro, až má půda 10 °C (' + sp.text + ')';
     var hi = tier === 'representative' || tier === 'sportovni';
     // Martin 2026-11-16: „řiď se podle zhutnění půdního profilu“ – duté hroty jen u utužené/jílovité půdy
@@ -194,15 +204,25 @@
     // 2026-12-01 (návrh z 25. 11., Martin: „podle toho to uprav“): u rodinného trávníku a nízké údržby mulčování šetří část dusíku
     if ((a.tier === 'standard' || a.tier === 'low') && a.mower !== 'robot') mow.push('Mimo dobu květu lipnice roční posečenou trávu nechte ležet (mulčování): vrací trávníku část dusíku a ušetří hnojivo. Když je trávy najednou moc a zůstávají chuchvalce, seberte ji do koše.');
     var water = a.irrigation === 'none' ? [KB.WATER.none].concat(KB.WATER.rules.slice(1)) : KB.WATER.rules.slice();
+    // karty (2026-12-01): stejné texty jako seznamy výše, jen s ikonou, titulkem a číslem; dynamické věty mají svoje karty
+    var MM = KB.MOW.meta || [], WM = KB.WATER.meta || [];
+    var mowCards = KB.MOW.rules.map(function (x, i) { var m = MM[i] || {}; return { i: m.i || 'blade', t: m.t || '', k: m.k || '', s: m.s || '', x: x }; });
+    if (h > 0) mowCards.unshift({ i: 'ruler', t: 'Vaše výška sečení', k: String(h).replace('.', ',') + ' cm', x: mow[0] });
+    if (a.mower && KB.MOW.mowerNote[a.mower]) mowCards.push({ i: 'mower', t: 'Vaše sekačka', k: ({ reel: 'vřetenová', rotary: 'rotační', robot: 'robot' })[a.mower] || '', x: KB.MOW.mowerNote[a.mower] });
+    if ((a.tier === 'standard' || a.tier === 'low') && a.mower !== 'robot') mowCards.push({ i: 'mulch', t: 'Mulčování', k: 'šetří dusík', x: mow[mow.length - 1] });
+    var waterCards = KB.WATER.rules.map(function (x, i) { var m = WM[i] || {}; return { i: m.i || 'drop', t: m.t || '', k: m.k || '', s: m.s || '', x: x }; });
+    if (a.irrigation === 'none') waterCards[0] = { i: 'none', t: 'Bez zálivky', k: 'letní klid', x: KB.WATER.none };
+    if (a.age === 'new') waterCards.unshift({ i: 'seed', t: 'Právě zasetý trávník', k: '5× denně', x: KB.WATER.newSeed });
     var keys = {};
     (a.problems || []).forEach(function (p) { keys[p] = 1; (PROB_MAP[p] || []).forEach(function (k) { keys[k] = 1; }); });
     if (has(a.use, 'dog')) keys.dog = 1;
     var mine = KB.PROBLEMS.filter(function (p) { return keys[p.key]; });
-    return { mow: mow, newLawn: a.age === 'new' ? KB.MOW.newLawn : null, water: water, newSeed: a.age === 'new' ? KB.WATER.newSeed : null, myProblems: mine, allProblems: KB.PROBLEMS, tips: KB.SEASON_TIPS };
+    return { mow: mow, mowCards: mowCards, waterCards: waterCards, newLawn: a.age === 'new' ? KB.MOW.newLawn : null, water: water, newSeed: a.age === 'new' ? KB.WATER.newSeed : null, myProblems: mine, allProblems: KB.PROBLEMS, tips: KB.SEASON_TIPS };
   }
 
   // ===== Ověření postupů (zobrazuje se zákazníkovi u návodu – „působí ověřeně“, Martin 2026-11-16) =====
   var VERIFIED = {
+    regen: 'Česká odborná příručka k zakládání trávníků a běžné české postupy obnovy; hranice 40 % poškozené plochy vychází z doporučení výrobců zahradní techniky.',
     novy: 'Česká odborná příručka k zakládání trávníků a doporučení univerzit; zálivka po výsevu 5× denně je praxe MVGreen.',
     propich: 'Praxe MVGreen (1× za měsíc). Univerzity uvádějí jádrovou aerifikaci 1× ročně; plné hroty proti utužení fungují hůř (Kansas State) a česká odborná učebnice válec s plnými hroty nedoporučuje, protože může půdu zhutňovat. Berte je jako doplněk a utuženou půdu řešte dutými hroty.',
     vycesani: 'Praxe MVGreen (anglický trávník 5× ročně, u robotické sekačky každý měsíc); v univerzitních doporučeních pro domácí trávník není.',
@@ -221,7 +241,7 @@
     return '';
   }
 
-  /** Kalendář po měsících: hnojení + péče o drn + návyky na jednom místě (aby se zákazník neztrácel, Martin 2026-11-16). */
+  /** Kalendář po měsících: hnojení + péče o trávník + návyky na jednom místě (aby se zákazník neztrácel, Martin 2026-11-16). */
   var MONTHS_CZ = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];
   function monthPlan(res, a) {
     var M = MONTHS_CZ.map(function (n, i) { return { m: i, name: n, items: [] }; });
@@ -243,17 +263,17 @@
     // návyky a sezónní upozornění (lawn-kb + Martinova pravidla)
     var tip = function (m, title, detail) { add(m, { type: 'tip', title: title, detail: detail }); };
     tip(1, 'Příprava na sezónu', 'Naostřit nůž sekačky, zkontrolovat rozmetadlo a vertikutátor.');
-    // 2026-11-25 (Martin: „tohle ano“): klid v drnu v únoru a březnu, řídit se teploměrem; viz také pravidlo 10 °C v půdě.
-    tip(1, 'Zatím nic do drnu', 'Dokud nevidíte čerstvé zelené přírůstky, nezasahujte do drnu strojem ani osivem a nehnojte dusíkem. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.');
+    // 2026-11-25 (Martin: „tohle ano“): klid v trávníku v únoru a březnu, řídit se teploměrem; viz také pravidlo 10 °C v půdě.
+    tip(1, 'Zatím nic do trávníku', 'Dokud nevidíte čerstvé zelené přírůstky, nezasahujte do trávníku strojem ani osivem a nehnojte dusíkem. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.');
     tip(2, 'Vyhrabat listí a stařinu', 'Jakmile oschne a nemrzne. Šetrně hráběmi, ne strojem.');
-    tip(2, 'Mechanické zásahy počkají na duben', 'Zásahy do drnu a dosev až když půda drží 10 °C a trávník rychle roste. Řiďte se teploměrem, ne kalendářem.');
+    tip(2, 'Mechanické zásahy počkají na duben', 'Zásahy do trávníku a dosev až když půda drží 10 °C a trávník rychle roste. Řiďte se teploměrem, ne kalendářem.');
     tip(3, 'První seče', 'O něco výš než obvykle, pak postupně na vaši výšku.');
-    tip(3, 'Rovnání trávníku', 'Drobné nerovnosti do asi 3 cm srovnávejte lehkým pískováním v sezóně, raději častěji a málo než jednou silnou vrstvou (stébla musí zůstat vidět). Těžký válec půdu utuží. Větší propady kolem 10 cm řešte v dubnu až květnu: drn sloupněte, doplňte zeminu a drn položte zpět.');
+    tip(3, 'Rovnání trávníku', 'Drobné nerovnosti do asi 3 cm srovnávejte lehkým pískováním v sezóně, raději častěji a málo než jednou silnou vrstvou (stébla musí zůstat vidět). Těžký válec půdu utuží. Větší propady kolem 10 cm řešte v dubnu až květnu: trávník sloupněte, doplňte zeminu a trávník položte zpět.');
     if (res.tier === 'representative' || res.tier === 'sportovni') tip(4, 'Nejsilnější růst', 'Kolem poloviny května klidně sekejte až 3× týdně; vždy nejvýš o třetinu stébla.');
     tip(4, 'Hlídat ježatku a lipnici', 'Mladou ježatku vytrhat; v době květu lipnice sbírat posečenou hmotu.');
     [5, 6, 7].forEach(function (m) { tip(m, 'Horko', 'Nesekat nakrátko (o 1–2 cm výš), zalévat ráno, ráno stahovat rosu.'); });
     tip(6, 'Ranní obchůzka', 'Za rosy hledat pavučinky plísní (dolarová skvrnitost).');
-    tip(8, 'Kontrola ponrav', 'Zkusit zvednout drn na podezřelých místech.');
+    tip(8, 'Kontrola ponrav', 'Zkusit zvednout kousek trávníku na podezřelých místech.');
     tip(8, 'Půdní vylepšovače', 'Při podzimní regeneraci zvažte půdní vylepšovač (mikroorganismy, kompost, zeolit), který zlepší kořenovou vrstvu. Kdo málo vertikutuje nebo má robotickou sekačku, která trávu nesbírá, může zkusit i přípravek na rozklad plsti (enzymy).');
     [9, 10].forEach(function (m) { tip(m, 'Listí', 'Odklízejte do tří dnů (hrabáním nebo foukáním): pod souvislou vrstvou začne trávník žloutnout a hnít. Je to i prevence plísně sněžné.'); });
     if (res.tier !== 'low') tip(9, 'Od půlky října sečte méně', 'Od poloviny října sečte jen 1× týdně a dál sekejte podle růstu: dokud tráva roste a padá do koše, sekáme.');
@@ -597,7 +617,7 @@
         fold('SUMMARY:' + tx('Hnojení trávníku – ' + r.name)), fold('DESCRIPTION:' + tx(desc)), 'TRANSP:TRANSPARENT',
         'BEGIN:VALARM', 'ACTION:DISPLAY', fold('DESCRIPTION:' + tx('Zítra hnojení trávníku: ' + r.name + ' ' + r.doseG + ' g/m²')), 'TRIGGER:-PT16H', 'END:VALARM', 'END:VEVENT');
     });
-    // připomínky péče o drn (měsíčně propichování, vyčesání, vertikutace/regenerace) – den předem v 8:00
+    // připomínky péče o trávník (měsíčně propichování, vyčesání, vertikutace/regenerace) – den předem v 8:00
     var mechEv = [];
     (res && res.care ? res.care.program : []).forEach(function (p) {
       var t = PROC[p.proc].title;

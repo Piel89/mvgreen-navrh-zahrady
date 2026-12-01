@@ -687,3 +687,87 @@ html:has(#mvg-plan),body:has(#mvg-plan){overflow-x:clip}
 #res .pv-hubw span,#res .pv-wdet .muted,#res .pw-big span,#res .pv-wleg{color:#b9cdbf}
 #res .pw-big b{color:#c6e36c}
 .mvg-plan .pw-pt circle.pw-hit{fill:transparent!important;stroke:none!important}
+
+/* Sečení a zálivka: karty s ikonou (varianta A, 2026-12-01) */
+.mvg-plan .rgh{margin:18px 0 8px;font-family:var(--f-d);font-weight:400;font-size:22px}
+.mvg-plan .rgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start}
+.mvg-plan .rc{background:var(--panel2);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
+.mvg-plan .rh{display:flex;gap:10px;align-items:center}
+.mvg-plan .rh b{font-size:17px;line-height:1.2}
+.mvg-plan .ri{width:34px;height:34px;flex:none;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mvg-plan .rc>p{margin:0;color:var(--muted);font-size:14.5px}
+.mvg-plan .rc details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--lime);min-height:32px;display:flex;align-items:center}
+.mvg-plan .rc details p{margin:4px 0 0;font-size:14.5px}
+
+/* Nabídkové kolo + panely (2026-12-01) */
+.mvg-plan .pv-menu{background:radial-gradient(520px 360px at 50% 0%,#1e5a3a 0,transparent 70%),linear-gradient(170deg,#12301f,#0b1912 75%);border:1px solid rgba(198,227,108,.28);color:#efebe0;display:grid;gap:10px;justify-items:center;text-align:center}
+#res .pv-menu .eyebrow{color:#c6e36c}#res .pv-menu h3{color:#f3f7ef;margin:0}#res .pv-menu .muted{color:#b9cdbf;margin:4px 0 0}
+.mvg-plan .pv-mw{position:relative;width:100%;max-width:560px;margin:0 auto}
+.mvg-plan .pv-mw svg{width:100%;height:auto;display:block;overflow:visible}
+.mvg-plan .mn-tick{stroke:rgba(198,227,108,.35);stroke-width:2}
+.mvg-plan .mn-today{fill:#fff;stroke:#c6e36c;stroke-width:2}
+.mvg-plan .mn-seg{cursor:pointer;outline:none;transition:transform .28s cubic-bezier(.2,.8,.2,1);transform:translate(0,0)}
+.mvg-plan .mn-seg:hover,.mvg-plan .mn-seg:focus-visible{transform:translate(calc(var(--dx)/2),calc(var(--dy)/2))}
+.mvg-plan .mn-seg.sel{transform:translate(var(--dx),var(--dy))}
+.mvg-plan .mn-p{fill:var(--b);stroke:#0b1912;stroke-width:4;stroke-linejoin:round;transition:fill .25s,filter .25s}
+.mvg-plan .mn-seg:hover .mn-p{filter:brightness(1.35)}
+.mvg-plan .mn-seg.sel .mn-p{fill:var(--a);filter:drop-shadow(0 0 14px var(--a))}
+.mvg-plan .mn-seg:focus-visible .mn-p{stroke:#fff}
+.mvg-plan .mn-i{fill:none;stroke:#eaf6df;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mvg-plan .mn-t{fill:#eaf6df;font:600 15px var(--f-b);pointer-events:none}
+.mvg-plan .mn-seg.sel .mn-i{stroke:#10200f}.mvg-plan .mn-seg.sel .mn-t{fill:#10200f;font-weight:800}
+.mvg-plan .mn-core{fill:#10301f;stroke:rgba(198,227,108,.3);stroke-width:2}
+.mvg-plan .pv-mhub{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.mvg-plan .pv-mhub div{max-width:36%;display:grid;gap:3px}
+.mvg-plan .pv-mhub small{font-size:clamp(9px,1.7vw,11px);letter-spacing:.12em;text-transform:uppercase;color:#c6e36c}
+.mvg-plan .pv-mhub b{font-family:var(--f-d);font-weight:400;font-size:clamp(20px,4.4vw,30px);line-height:1.05;color:#f3f7ef}
+.mvg-plan .pv-mhub span{font-size:clamp(10px,1.9vw,13px);color:#b9cdbf;line-height:1.25}
+.mvg-plan .pv-panels{display:grid;gap:14px;scroll-margin-top:12px}
+.mvg-plan .pv-tp{display:grid;gap:14px}.mvg-plan .pv-tp[hidden]{display:none}
+.mvg-plan .pv-tp.in{animation:pvIn .35s ease both}
+@keyframes pvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mvg-plan .pv-tp.in{animation:none}.mvg-plan .mn-seg{transition:none}}
+.mvg-plan .pv-back{justify-self:start;background:#143a27;border:1px solid rgba(198,227,108,.35);border-radius:99px;padding:6px 14px;font:600 14px var(--f-b);color:#eaf6df;cursor:pointer;min-height:40px}
+.mvg-plan .pv-jump{display:none}
+@media print{.mvg-plan .pv-menu,.mvg-plan .pv-back{display:none}.mvg-plan .pv-tp[hidden]{display:grid!important}}
+@media (max-width:560px){.mvg-plan .mn-t{font-size:19px}.mvg-plan .pv-mhub b{font-size:22px}}
+/* 2026-12-01: popisky u posuvníku sečení byly světlé na světlém pozadí výsledku */
+#res .pv-lab{color:#4a5a4f}#res #pvBlades .pv-t1{fill:#4a5a4f;font-weight:700}#res #pvBlades .pv-trig{stroke:#6f8274}#res #pvBlades .pv-t3{fill:#b5482d}
+
+/* ===== Skin v2 (2026-12-01, Martin: „jako by ho dělal webový designer, kompaktní, poměr textu a obrázku“) =====
+   Zásady převzaté z prohlídky webů s nejlepšími plánovači (hlavně Sunday): jeden sloupec, jeden akcent, velké nadpisy,
+   krátké texty (do ~25 slov), obrázek vedle textu, sjednocené karty bez rámečků, střídání světlých pásů. */
+#res{--sk-ink:#10301f;--sk-card:#ffffff;--sk-band:#eef3e9;--sk-amber:#f2b84b;--sk-amber-d:#d99a1c;--sk-line:rgba(16,48,31,.09);gap:24px}
+/* hero: text vlevo, fotka vpravo, pas pod textem */
+#res .pv-top{grid-template-columns:1fr;gap:16px}
+@container (min-width:720px){#res .pv-top{grid-template-columns:1.05fr 1fr;grid-template-areas:"hero fig" "pass fig";align-items:stretch}#res .pv-hero{grid-area:hero;align-content:start}#res .pv-fig{grid-area:fig}#res .pv-pass{grid-area:pass}}
+#res .pv-fig{margin:0;position:relative;border-radius:20px;overflow:hidden;min-height:260px;box-shadow:0 14px 34px -18px rgba(16,48,31,.55)}
+#res .pv-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#res .pv-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(transparent,rgba(8,24,15,.78));color:#f3f7ef;font-size:13px;line-height:1.35}
+#res .pv-hero h2{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.01em}
+#res .pv-hero .lead{font-size:17px;max-width:46ch;color:#47523f}
+/* karty: jedna rodina */
+#res .pv-card:not(.pv-menu):not(.pv-stage),#res .pcard,#res .proc,#res .rc,#res .prob{background:var(--sk-card);border:1px solid var(--sk-line);border-radius:18px;box-shadow:0 1px 2px rgba(16,48,31,.05),0 14px 28px -20px rgba(16,48,31,.35)}
+#res .pv-card:not(.pv-stage):not(.pv-menu){padding:22px}
+#res .pv-card h3,#res .pcard h3{font-size:clamp(22px,3.2vw,30px);line-height:1.12;margin:2px 0 4px}
+#res .eyebrow{letter-spacing:.14em}
+#res .pv-card .muted,#res .pcard .muted,#res .rc>p,#res .pv-small{max-width:64ch}
+#res .pv-score{background:transparent;border:0;border-top:3px solid var(--sk-ink);border-radius:0;padding:14px 0 0;box-shadow:none;gap:16px}
+#res .pv-score b{font-size:clamp(28px,5vw,44px);color:var(--sk-ink)}
+/* úvod: čtyři kroky jsou nadbytečné, nahrazuje je kolo; zůstává jen pruh „Vždy platí“ */
+#res .pv-intro{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#res .pv-intro .pv-ih,#res .pv-intro .pv-steps,#res .pv-intro .pv-jump{display:none}
+#res .pv-intro .pv-rules{background:var(--sk-band);border-radius:14px;padding:12px 16px;border:0}
+/* panely na pastelovém pásu */
+#res .pv-panels{background:var(--sk-band);border-radius:26px;padding:clamp(12px,2.5vw,24px);margin-inline:calc(-1 * clamp(0px,1vw,10px))}
+#res .pv-tp{gap:18px}
+/* akcent: jantarová pro aktivní prvky */
+#res .pv-tog[aria-pressed=true] i{background:var(--sk-amber)}
+#res .pv-tog[aria-pressed=true]{border-color:var(--sk-amber-d)}
+#res .btn,#res .pv-cta{background:var(--sk-amber);color:#10301f}
+#res .pv-back{background:var(--sk-ink)}
+#res .pv-panels{justify-items:stretch}#res .pv-tp{width:100%;min-width:0}#res .pv-menu{box-shadow:0 20px 44px -26px rgba(8,24,15,.75)}
+.mvg-plan .nvd{display:grid;gap:8px;background:#eef3e9;border-radius:14px;padding:12px 14px}.mvg-plan .nvd label{font-weight:700;font-size:15px}.mvg-plan .nvd input{font:inherit;min-height:42px;border-radius:10px;border:1px solid #cbd8c3;padding:4px 10px;margin-left:8px}.mvg-plan .nvo{font-size:14.5px;line-height:1.6}
+/* výsledek má vlastní světlé pozadí na každé šířce (na mobilu dřív chybělo a tmavý text splynul s pozadím) */
+#res{background:#f1f4ea;border-radius:24px;padding:clamp(12px,3vw,24px)}
+@media (max-width:560px){#res{border-radius:18px;margin-inline:-6px}}

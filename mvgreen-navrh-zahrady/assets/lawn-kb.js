@@ -21,6 +21,15 @@
       'Posečenou hmotu v době, kdy kvete lipnice roční (květen–červen, září), sbírejte do koše – omezíte její semena.',
       'Poslední seč na podzim na běžnou výšku, nenechávejte do zimy dlouhou trávu (plíseň sněžná).',
     ],
+    // 2026-12-01 (Martin: „kombinace všeho“ – karty s ikonou, klíčová čísla a rozbalení): titulek, ikona a číslo ke každému pravidlu výše, ve stejném pořadí
+    meta: [
+      { i: 'third', t: 'Nejvýš třetinu stébla', k: '⅓' , s: 'Sekejte, když tráva naroste zhruba o polovinu nad cílovou výšku.' },
+      { i: 'heat', t: 'V horku o 1–2 cm výš', k: '+1–2 cm' , s: 'V suchu nesekejte nakrátko, nechte stéblo delší podle druhu trávy.' },
+      { i: 'blade', t: 'Ostrý nůž', k: 'ostrý' , s: 'Ostřete před sezónou i během ní, tupý nůž stébla trhá.' },
+      { i: 'nowet', t: 'Ne na mokrou trávu', k: 'suchá' , s: 'Seč počká, až tráva oschne.' },
+      { i: 'basket', t: 'Lipnice: do koše', k: 'květ–čvn, zář' , s: 'V květnu, červnu a září sbírejte posečenou hmotu a omezíte semena lipnice.' },
+      { i: 'last', t: 'Poslední seč na podzim', k: 'běžná výška' , s: 'Do zimy nenechávejte dlouhou trávu, hrozí plíseň sněžná.' },
+    ],
     newLawn: [
       'Výsev: od 15. dubna do 15. května nebo od 15. srpna do 15. září, když má půda aspoň 8 °C a je dost vláhy. Přesný termín závisí na poloze a počasí.',
       'Osivo: asi 25 g na m² (čerstvé nejméně 20, nejvíc 30). Víc neznamená líp: rychle klíčící druhy by udusily pomalé a nedostanete požadovanou směs.',
@@ -48,11 +57,22 @@
       'Hlavní je trávník pozorovat. Má být sytě zelený: když žloutne nebo vadne, přidejte vodu, když se objevují plísně nebo je pořád mokro, ubírejte. Každý trávník a každá půda jsou jiné, všechna čísla jsou jen doporučení a majitel si je musí ověřit na svém trávníku.',
       'Zalévejte brzy ráno, nejlépe mezi 5. a 7. hodinou. Večerní a odpolední zálivka podporuje plísně.',
       'V extrémním horku a suchu klidně obden (menší dávky po 10–15 litrech). Déšť se počítá – po vydatném dešti zálivku vynechte.',
-      'Chcete-li vědět, jestli je zálivka dost: po zálivce vykopněte kousek drnu – půda má být vlhká do 10–15 cm. Nebo šlápněte na trávník: když se stébla nevzpřímí, chce vodu.',
+      'Chcete-li vědět, jestli je zálivka dost: po zálivce vykopněte kousek trávníku – půda má být vlhká do 10–15 cm. Nebo šlápněte na trávník: když se stébla nevzpřímí, chce vodu.',
       'Vydatně a méně často je lepší než každý den trochu: kořeny jdou hlouběji a méně se daří lipnici roční.',
       'Zavedený trávník zalévejte vydatně a méně často: raději jednou nebo dvakrát týdně déle než každý den krátce. Krátká zálivka (několik minut ráno a večer) smočí jen povrch, ke kořenům se voda nedostane a stálá vlhkost povrchu podporuje plísně. Automatickou závlahu nastavte na delší zálivky s většími odstupy. U právě zasetého trávníku je to naopak: tam musí být povrch pořád vlhký, viz zálivka po výsevu.',
       'Kolik vody zálivka dává, změříte takto: postavte na různá místa trávníku (blízko postřikovače, dál od něj i u okraje) několik stejných kelímků nebo plechovek, zalévejte jako obvykle a potom změřte, kolik vody je v každém. Z toho poznáte i to, jestli zalévá rovnoměrně. 1 mm vody v kelímku odpovídá 1 litru na m².',
       'Na svahu a utužených místech nezalévejte míň. Půdu předem propíchejte ostrým předmětem (vidle, aerifikační vidle, dlouhý hřeb), aby se voda i živiny dostaly do půdního profilu, a potom zalévejte stejně jako jinde.',
+    ],
+    meta: [
+      { i: 'drop', t: 'Kolik vody', k: '10–25 l/m²' , s: 'Týdně včetně deště: jaro a podzim 10–15 l, léto 20–25 l, v tropech až 30 l.' },
+      { i: 'eye', t: 'Pozorujte trávník', k: 'sytě zelený' , s: 'Sytě zelený je v pořádku. Žloutne? Přidejte. Plísně nebo pořád mokro? Ubírejte.' },
+      { i: 'sun', t: 'Brzy ráno', k: '5–7 h' , s: 'Nejlépe mezi 5. a 7. hodinou. Večerní a odpolední zálivka podporuje plísně.' },
+      { i: 'heat', t: 'V extrémním horku', k: 'obden' , s: 'V extrémním horku obden po 10–15 l, déšť se počítá.' },
+      { i: 'spade', t: 'Je vody dost?', k: '10–15 cm' , s: 'Po zálivce vykopněte kousek trávníku: půda má být vlhká do 10–15 cm.' },
+      { i: 'waves', t: 'Vydatně a méně často', k: 'hluboko' , s: 'Kořeny jdou hlouběji a méně se daří lipnici roční.' },
+      { i: 'roots', t: 'Zavedený trávník', k: 'delší, řidší' , s: 'Krátké časté zálivky smočí jen povrch. Nastavte delší zálivky s většími odstupy.' },
+      { i: 'cups', t: 'Změřte kelímky', k: '1 mm = 1 l/m²' , s: 'Postavte více kelímků na různá místa, zalévejte a změřte vodu v každém.' },
+      { i: 'prick', t: 'Utužená místa a svah', k: 'propíchnout' , s: 'Nezalévejte míň: půdu předem propíchejte ostrým předmětem.' },
     ],
     none: 'Bez zálivky trávník v létě zežloutne a zastaví růst. Je to obranná reakce, po dešti se zazelená. V té době nehnojte a nesekejte nakrátko.',
     // Martin 2026-12-01: po výsevu nejde o množství vody, ale o stále vlhký povrch; zalévat do hloubky není třeba, aspoň 5× denně 5–8 minut.
@@ -127,7 +147,7 @@
     { when: 'Zima', text: 'Na trávník vstupujte jen při teplotě nad nulou a oschlém povrchu. Po zmrzlém, podmáčeném nebo ledovém podloží nechoďte a nedávejte na něj hromady sněhu ani listí: časté stopy v zimě se na jaře změní v ložiska plísně sněžné.' },
     { when: 'Únor–březen', text: 'Naostřete nůž sekačky, zkontrolujte rozmetadlo a vertikutátor. Trávník je ještě v klidu: dokud nevidíte čerstvé zelené přírůstky, nevertikutujte, nedosévejte a nehnojte dusíkem. Zásah v klidu se hojí dlouho a podpoří lipnici roční. Řiďte se teploměrem, ne kalendářem: až půda drží 10 °C a tráva roste, začíná se.' },
     { when: 'Říjen–listopad', text: 'Od poloviny října sečte jen 1× týdně a sekejte, dokud tráva roste (půda kolem 10 °C ještě nespí). Listí odklízejte do tří dnů, protože pod souvislou vrstvou začne trávník žloutnout.' },
-    { when: 'Duben–říjen', text: 'Drobné nerovnosti do asi 3 cm srovnávejte lehkým pískováním v sezóně, raději častěji a málo než jednou silnou vrstvou (stébla musí zůstat vidět). Těžký válec půdu utuží, použít lze jen lehký a na vlahé půdě. Větší propady kolem 10 cm řešte v dubnu až květnu: drn sloupněte, doplňte zeminu a drn položte zpět.' },
+    { when: 'Duben–říjen', text: 'Drobné nerovnosti do asi 3 cm srovnávejte lehkým pískováním v sezóně, raději častěji a málo než jednou silnou vrstvou (stébla musí zůstat vidět). Těžký válec půdu utuží, použít lze jen lehký a na vlahé půdě. Větší propady kolem 10 cm řešte v dubnu až květnu: trávník sloupněte, doplňte zeminu a trávník položte zpět.' },
     { when: 'Září', text: 'Při podzimní regeneraci zvažte půdní vylepšovač (mikroorganismy, kompost, zeolit), který zlepší kořenovou vrstvu a půdní život. Kdo málo vertikutuje nebo má robotickou sekačku, která trávu nesbírá, může zkusit i přípravek na rozklad plsti (enzymy).' },
   ];
 

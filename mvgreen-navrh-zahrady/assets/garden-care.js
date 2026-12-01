@@ -264,9 +264,9 @@
   function scheduleHigh() {
     return [
       { i: 0, tasks: [A('Zimní klid – trávník nesekat, nehnojit, nevstupovat na zmrzlý nebo podmáčený povrch.')] },
-      { i: 1, tasks: [D('Zimní klid, příprava na sezónu – naostřit nůž sekačky, zkontrolovat techniku a rozmetadlo hnojiva.'), W('Zatím do drnu nezasahujte strojem ani osivem a nehnojte dusíkem, dokud se neobjeví čerstvé zelené přírůstky. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.')] },
-      // 2026-11-25 (Martin: „tohle ano“): v březnu jen šetrné vyhrabání; zásahy do drnu až od dubna při půdě 10 °C.
-      { i: 2, tasks: [D('Jarní vyhrabání napadaného listí a plsti.'), W('Vyhrabávejte šetrně hráběmi, ne strojem. Mechanické zásahy do drnu a dosev počkají na duben, až půda drží 10 °C a trávník rychle roste.')], fert: { key: 'K', variant: 'start', action: 'po oschnutí trávníku – zahájení sezóny, posílení kořenů' } },
+      { i: 1, tasks: [D('Zimní klid, příprava na sezónu – naostřit nůž sekačky, zkontrolovat techniku a rozmetadlo hnojiva.'), W('Zatím do trávníku nezasahujte strojem ani osivem a nehnojte dusíkem, dokud se neobjeví čerstvé zelené přírůstky. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.')] },
+      // 2026-11-25 (Martin: „tohle ano“): v březnu jen šetrné vyhrabání; zásahy do trávníku až od dubna při půdě 10 °C.
+      { i: 2, tasks: [D('Jarní vyhrabání napadaného listí a plsti.'), W('Vyhrabávejte šetrně hráběmi, ne strojem. Mechanické zásahy do trávníku a dosev počkají na duben, až půda drží 10 °C a trávník rychle roste.')], fert: { key: 'K', variant: 'start', action: 'po oschnutí trávníku – zahájení sezóny, posílení kořenů' } },
       { i: 3, tasks: [D('Pravidelné sečení – první seče o něco výš než obvykle, pak postupně na vaši výšku.')], fert: { key: 'N', action: '2. dávka – rychlé nastartování růstu a obarvení po zimě' } },
       { i: 4, tasks: [D('V hlavní růstové sezóně sekejte co 3-4 dny (u anglického trávníku je častější sečení žádoucí a dělá hustotu i jemnost trávníku) – nikdy ale neseřezávejte najednou víc než 1/3 výšky stébla, jinak trávník zbytečně stresujete.'), D('Při sečení rovnou zarovnejte i okraje trávníku podél záhonů a chodníků (hranová seč) – udrží to ostrou, upravenou hranici, ne jen posekanou plochu.')], fert: { key: 'C', action: '3. dávka – hlavní růstová sezóna začíná' } },
       { i: 5, tasks: [], fert: { key: 'C', action: '4. dávka' } },
@@ -308,7 +308,7 @@
   function scheduleStandard() {
     return [
       { i: 0, tasks: [A('Zimní klid – trávník nesekat, nehnojit, nevstupovat na zmrzlý nebo podmáčený povrch.')] },
-      { i: 1, tasks: [D('Zimní klid, příprava na sezónu – naostřit nůž sekačky, zkontrolovat techniku.'), W('Zatím do drnu nezasahujte strojem ani osivem a nehnojte dusíkem, dokud se neobjeví čerstvé zelené přírůstky. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.')] },
+      { i: 1, tasks: [D('Zimní klid, příprava na sezónu – naostřit nůž sekačky, zkontrolovat techniku.'), W('Zatím do trávníku nezasahujte strojem ani osivem a nehnojte dusíkem, dokud se neobjeví čerstvé zelené přírůstky. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.')] },
       { i: 2, tasks: [D('Jarní vyhrabání napadaného listí a plsti.'), W('Na vertikutaci je ještě brzy – počkejte na duben, až bude půda trvale prohřátá nad 10 °C. Dřív by zásah trávníku spíš uškodil, než pomohl.')] },
       { i: 3, tasks: [D('Jarní vertikutace (2-3 mm) na prohřáté (nad 10 °C) a mírně suché půdě.'), D('Pravidelné sečení – první seče o něco výš než obvykle, pak postupně na vaši výšku.')], fert: { key: 'N', dose: 15, action: '1. dávka po oschnutí trávníku – start sezóny' } },
       { i: 4, tasks: [D('Sečení cca 1x týdně, hlavní růstová sezóna.'), D('Při sečení zarovnejte i okraje podél záhonů a chodníků (hranová seč) – rychlá věc, co zlepší vzhled víc než samotné sečení.')] },
@@ -388,7 +388,7 @@
     var result = months.map(function (m) {
       var half = shiftHalf(m.i, shift), idx = Math.floor(half / 2);
       var label = MONTHS[idx], when = halfLabel(half);
-      // skipMech (brain.js, 2026-11-16): vertikutaci, aerifikaci, přísev a pískování plánuje mozek v „Péči o drn“ podrobně – tady by se opakovaly/rozcházely
+      // skipMech (brain.js, 2026-11-16): vertikutaci, aerifikaci, přísev a pískování plánuje mozek v „Péči o trávník“ podrobně – tady by se opakovaly/rozcházely
       var tasks = m.tasks.filter(function (t) { return !(input.skipMech && /vertikut|aera|aerifik|přísev|písk/i.test(t.text)); }).map(function (t) {
         // {{WATER}}/{{SLOPE}} jsou explicitní značky přímo u těch pár řádků harmonogramu, co o
         // zálivce/svahu mluví (stejná místa jako dřív, kdy se waterNote/slopeNote připojovaly
