@@ -81,7 +81,7 @@
       steps: ['Půda má být vlhká, ne rozbahněná (třeba den po dešti nebo zálivce) – hroty jdou hlouběji.', 'Projeďte celou plochu válcem s hroty. Vidlemi vpichujte zhruba po 10 cm a při vpichu lehce zapáčte.', 'Nic neuklízíte, otvory se samy zavřou.', 'Ve vedru takhle propíchněte a zalijte místa, kde voda stéká (u obrubníků, na kopečcích).'],
       avoid: 'Na zmrzlé nebo podmáčené půdě.' },
     vycesani: { title: 'Vyčesání', tools: 'Vějířové pružné hrábě nebo vyčesávač (vertikutátor s pružinovým válcem).', why: 'Odstraní odumřelou trávu a začínající plsť dřív, než z ní bude problém.',
-      steps: ['Posekejte na obvyklou výšku.', 'Na suchém trávníku projeďte vyčesávačem jedním směrem, hráběmi táhněte lehce, ať trávu nevytrháváte.', 'Vyčesanou stařinu shrabejte nebo posbírejte sekačkou s košem.', 'Za sucha potom zalijte.'],
+      steps: ['Posekejte na obvyklou výšku.', 'Na suchém trávníku projeďte vyčesávačem jedním směrem, hráběmi táhněte lehce, ať trávu nevytrháváte.', 'Vyčesanou stařinu shrabejte nebo posbírejte sekačkou s košem.', 'Je-li sucho, potom zalijte.'],
       avoid: 'Ve vedru a suchu, na mokrém trávníku a dokud půda nemá 10 °C.' },
     vertikutace: { title: 'Vertikutace', tools: 'Vertikutátor s noži (koupit nebo půjčit).', why: 'Prořízne a vytáhne plsť a mech, aby ke kořenům šel vzduch, voda i hnojivo.',
       steps: ['Těsně před vertikutací posekejte nízko (jediná výjimka z pravidla třetiny) a posečenou hmotu odstraňte.', 'Nože nastavte tak, aby jen lehce řezaly do půdy (2–3 mm).', 'Bez dosevu stačí jeden přejezd jedním směrem. Když budete dosévat, projeďte dvakrát do kříže.', 'Vytaženou plsť a mech shrabejte.', 'Pohnojte podle plánu a zalijte. 1–2 týdny bude trávník vypadat hůř, to je normální.', 'Když dosíváte, pokračujte dosevem a lehkým pískováním.'],
@@ -90,8 +90,11 @@
       steps: ['Den předem vydatně zalijte – půda má být vlhká, ne rozbahněná.', 'Těsně před aerifikací posekejte nízko (jediná výjimka z pravidla třetiny).', 'Aerifikujte do hloubky 5–8 cm s rozestupem 5–8 cm. Slabší stroj projeďte dvakrát, podruhé křížem.', 'Vytažené špunty nechte oschnout a shrabejte (nebo rozdrťte a zameťte zpět).', 'Do 1–2 dnů pískujte (viz pískování) a případně dosejte.', '2–3 týdny trávník nezatěžujte.'],
       avoid: 'V létě ve vedru, na zmrzlé nebo podmáčené půdě, u nového trávníku v prvním roce.' },
     pisek: { title: 'Pískování (top dressing)', tools: 'Křemičitý písek jemné zrnitosti (nejlépe 0,1–0,5 mm), kolečko, lopata, koště nebo vlečná síť.', why: 'Zlepšuje půdu, vyrovnává drobné nerovnosti a drží otvory po aerifikaci otevřené.',
-      steps: ['Kupte křemičitý písek jemné zrnitosti, nejlépe kolem 0,1–0,5 mm: dobře zapadne mezi stébla i do otvorů po aerifikaci. Hrubší písek (do 2 mm) jde také, hůř se ale zapravuje a hrubá zrna zůstávají na povrchu a otupují nože sekačky. Písek má být čistý, bez prachu, jílu a kamínků; stavební písek ze stavebnin se na trávník nehodí. Hotový sušený písek v pytlích koupíte ve stavebninách, vychází ale draho. Na větší plochu je levnější volně ložený písek z pískovny nebo od dodavatele písků a štěrků; před cestou raději zavolejte, jestli ho mají skladem.', 'Množství: po aerifikaci dutými hroty asi 1 tuna na 100 m² (10 kg/m²). Při vertikutaci jde jen o jemné dorovnání povrchu a zapravení písku do trávníku, tam stačí malé množství.', 'Rozhrňte ho na suchý trávník.', 'Zameťte do otvorů a mezi stébla, stébla musí zůstat vidět.', 'Zalijte.'],
+      steps: ['Kupte křemičitý písek: praný v pytlích po 25 kg ve stavebninách (drahý), nebo volně ložený křemičitý písek z pískovny či od dodavatele písků a štěrků (levnější na větší plochu; před cestou zavolejte, jestli ho mají skladem). Frakce má začínat nejméně na 0,1 mm a víc, nejlépe 0,1–0,5 mm; hrubší do 2 mm jde také, hůř se ale zapravuje. Písek má být čistý, bez jílu a prachu.', 'Rozhrňte ho na suchý trávník.', 'Zameťte do otvorů a mezi stébla, stébla musí zůstat vidět.', 'Zalijte.'],
       avoid: 'Silnou vrstvu najednou – lépe méně a častěji.' },
+    novy: { title: 'Nový trávník: první rok', tools: 'Hrábě, válec, rozmetadlo, hadice s jemnou sprchou nebo postřikovač, sekačka s ostrým nožem.', why: 'První týdny rozhodují o tom, jak hustý trávník bude. Hlavní je vlhký povrch a pozdní, opatrné první sečení.',
+      steps: ['Připravte půdu: zbavte ji plevele, uvolněte, srovnejte a zapravte startovací hnojivo s fosforem.', 'Vyséjte, když má půda aspoň 8 °C: asi 25 g osiva na m², polovinu jedním směrem a druhou kolmo, za bezvětří.', 'Zapravte hráběmi asi 0,5 cm hluboko a povrch uválcujte.', 'Do vzejití udržujte povrch vlhký: krátce a často, aspoň 5× denně 5–8 minut.', 'První seč při výšce 7–10 cm, jen o třetinu stébla, ostrým nožem a na suchou trávu.', 'První běžné hnojení až 6–8 týdnů po výsevu (nebo po 2–3 sečích), nejvýš asi 4,9 g dusíku na m².', 'První rok bez vertikutace a aerifikace. Po vzejití přisejte holá místa.'],
+      avoid: 'Nechat povrch v prvních týdnech oschnout, sekat dřív než při 7 cm, chodit po trávníku, než je zapojený.' },
     dosev: { title: 'Dosev', tools: 'Travní osivo stejného typu jako trávník, rozmetadlo, hrábě.', why: 'Zahustí trávník a zaplní holá místa, než je zaroste plevel.',
       steps: ['Dosévejte hned po vertikutaci do kříže nebo po aerifikaci, kdy semena zapadnou do půdy.', 'Pohnojte startovacím hnojivem s vyšším obsahem fosforu (dávka podle obalu) – místo běžné dávky z plánu v tom měsíci.', 'Množství 15–25 g osiva na m² (řiďte se obalem), na holá místa víc.', 'Osivo rozhoďte rozmetadlem ve dvou směrech do kříže.', 'Lehce zahrabejte nebo zasypte tenkou vrstvou písku, nejvýš 0,5 cm.', 'Aby semena začala klíčit, udržujte povrch pořád vlhký. Nejde o množství vody ani o zálivku do hloubky: zalévejte krátce a často, aspoň 5× denně zhruba 5–8 minut, nejméně do vzejití.', 'Jílek vzejde za 7–10 dní, kostřavy za 2–3 týdny. 2–3 týdny po trávníku nechoďte.'],
       avoid: 'V létě ve vedru (mladá tráva se uvaří) a pozdě na podzim, kdy už nestihne zesílit. Na jaře osivo nevysévejte dřív než v dubnu po prvním sečení: v chladné půdě leží bez užitku.' },
@@ -133,6 +136,7 @@
     var compact = has(a.problems, 'compaction') || a.soil === 'clay', thatch = has(a.problems, 'thatch');
     var P = [];
     if (a.age === 'new') {
+      P.push({ proc: 'novy', freq: 'první sezóna', when: 'výsev od 15. 4. do 15. 5. nebo od 15. 8. do 15. 9., půda aspoň 8 °C' });
       P.push({ proc: 'dosev', freq: 'podle potřeby', when: 'holá místa koncem srpna až v září', note: 'První rok jen sečení a dosev holých míst; vertikutaci ne dřív než za rok. Trávník nechte dorůst asi do 10 cm a pak zkracujte vždy o třetinu.' });
       return P;
     }
@@ -142,8 +146,8 @@
       P.push({ proc: 'propich', freq: '1× za měsíc', when: 'duben–říjen' });
       P.push({ proc: 'vycesani', freq: '5× ročně', when: 'v sezóně, od 10 °C v půdě do září' });
       P.push({ proc: 'vertikutace', freq: '2–3× ročně, lehce', when: spring + ', koncem srpna až v září a podle stavu plsti ještě jednou', note: 'Vždy jen lehce a jedním směrem: hluboký zásah by trávník při zátěži oslabil.' });
-      P.push({ proc: 'dute', freq: '2× ročně', when: spring + ' a v září', note: 'U sportovního trávníku se půda utužuje rychle, proto aerifikaci dutými hroty dělejte pravidelně, nejen při utužení.' });
-      P.push({ proc: 'pisek', freq: 'po každé aerifikaci (1 t na 100 m²)', when: 'hned po zásahu' });
+      P.push({ proc: 'dute', freq: '1–2× ročně podle zhutnění', when: spring + ' a v září', note: 'U sportovního trávníku se půda při zátěži utužuje rychle. Je-li utužená, dělejte aerifikaci 2× ročně (jaro, září); je-li půda v pořádku a trávník dobře založený, stačí 1× ročně (září).' });
+      P.push({ proc: 'pisek', freq: 'po aerifikaci (1 t na 100 m²), podle potřeby', when: 'hned po zásahu', note: 'Pískuje se jen tehdy, když aerifikujete. Není to povinné při každé aerifikaci: záleží na půdě a stavu trávníku.' });
       P.push({ proc: 'dosev', freq: '2–3× ročně + po zátěži', when: 'jaro po prvním sečení, září a podle poškození', note: 'Poškozená místa po náročném víkendu nebo zápase dosejte co nejdřív (20–30 g osiva na m², nejlépe jílek vytrvalý a lipnice luční, na holá místa víc).' });
     } else if (hi) {
       P.push({ proc: 'propich', freq: '1× za měsíc', when: 'duben–říjen' });
@@ -199,7 +203,8 @@
 
   // ===== Ověření postupů (zobrazuje se zákazníkovi u návodu – „působí ověřeně“, Martin 2026-11-16) =====
   var VERIFIED = {
-    propich: 'Praxe MVGreen (1× za měsíc). Univerzity uvádějí jádrovou aerifikaci 1× ročně; plné hroty proti utužení fungují hůř (Kansas State), berte je jako doplněk.',
+    novy: 'Česká odborná příručka k zakládání trávníků a doporučení univerzit; zálivka po výsevu 5× denně je praxe MVGreen.',
+    propich: 'Praxe MVGreen (1× za měsíc). Univerzity uvádějí jádrovou aerifikaci 1× ročně; plné hroty proti utužení fungují hůř (Kansas State) a česká odborná učebnice válec s plnými hroty nedoporučuje, protože může půdu zhutňovat. Berte je jako doplněk a utuženou půdu řešte dutými hroty.',
     vycesani: 'Praxe MVGreen (anglický trávník 5× ročně, u robotické sekačky každý měsíc); v univerzitních doporučeních pro domácí trávník není.',
     vertikutace: 'Univerzity (Idaho, Utah State, UC IPM) radí hlavně konec srpna–září, jaro jako záloha; 2–3× ročně je praxe MVGreen.',
     dute: 'Univerzitní doporučení (Kansas State, Ohio State, University of Nebraska) a praxe českých profesionálních trávníkářů.',
@@ -341,7 +346,7 @@
     // --- R6: stín ------------------------------------------------------------------------------------------------
     if (a.sun === 'shade') {
       doseScale *= 0.5;
-      recs.push(msg('R6', 'info', 'Trávník ve stínu: dávky jsou poloviční (stín potřebuje zhruba polovinu dusíku), sekejte o 1,5–2,5 cm výš a hnojte spíš na podzim. Při přísevu volte směs pro stín (kostřavy).'));
+      recs.push(msg('R6', 'info', 'Trávník ve stínu: dávky jsou poloviční (stín potřebuje zhruba polovinu dusíku), sekejte o 1,5–2,5 cm výš (ve stínu zhruba 5–6 cm) a hnojte spíš na podzim. Při přísevu volte směs pro stín (kostřavy, lipnice hajní). Ve stínu se daří mechu: dělejte rozbor půdy a vápněte jen podle něj (pH nejvýš kolem 6,5), případně prosvětlete koruny stromů, aby k trávníku došlo víc světla. Úplně bez slunce trávník dlouhodobě nevydrží, pak je lepší půdopokryvná výsadba.'));
     } else if (!a.sun) missing.push('sun');
 
     // --- R7, R8, R9: rozbor půdy ----------------------------------------------------------------------------------
@@ -490,7 +495,7 @@
 
     // --- připomínky (jen pravidelný režim) ---------------------------------------------------------------------------------
     var reminders = mode === 'preventive' ? fertTable.map(function (r) {
-      return { when: r.when, text: r.action + ': ' + r.name + ' ' + String(r.doseG).replace('.', ',') + ' g/m²' + (r.totalKg ? ' (' + String(r.totalKg).replace('.', ',') + ' kg)' : ''), condition: r.condition || 'Až bude tráva suchá, bez mrazu a sněhu.' };
+      return { when: r.when, text: r.action + ': hnojivo ' + String(r.npk || '').replace(/\s*\(.*?\)/, '').trim() + ' ' + String(r.doseG).replace('.', ',') + ' g/m²' + (r.totalKg ? ' (' + String(r.totalKg).replace('.', ',') + ' kg)' : ''), condition: r.condition || 'Až bude tráva suchá, bez mrazu a sněhu.' };
     }) : [];
 
     var out = {

@@ -10,10 +10,15 @@
   var MONF = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
   var KNAME = { K: 'Draslíkové', N: 'Rychlé dusíkaté', C: 'Celoroční vyvážené', D: 'Dusíkaté bez P a K' };
   var KLOOK = { K: 'draslíkové', N: 'rychlé dusíkaté', C: 'vyvážené', D: 'dusíkaté bez P a K' };
-  var S = { month: new Date().getMonth(), wk: (function () { var mm = new Date().getMonth(); return mm >= 5 && mm <= 7 ? 'summer' : 'spring'; })(), tbl: false, mow: null, done: {} };
+  var S = { month: new Date().getMonth(), wk: (function () { var mm = new Date().getMonth(); return mm >= 5 && mm <= 7 ? 'summer' : 'spring'; })(), tbl: false, mow: null, done: {}, dates: {} };
   try { var sv = JSON.parse(localStorage.getItem('mvgSeasonDone') || '{}'); if (sv && typeof sv === 'object') S.done = sv; } catch (e) {}
+  try { var sd = JSON.parse(localStorage.getItem('mvgSeasonDates') || '{}'); if (sd && typeof sd === 'object') S.dates = sd; } catch (e) {}
   var X = null; // poslední kontext
 
+  // 2026-12-01 (Martin: „hnojiva podle mojí tabulky, když tam není složka N P K, bude tam nula, třeba 22-0-5 30 g na m²“):
+  // hnojivo se všude píše složením N-P-K (+ vedlejší živiny) a dávkou, typ hnojiva je jen doplněk.
+  function nf(d) { return String((d && d.npk) || '').replace(/\s*\(.*?\)/, '').trim(); }
+  function fl(d) { return 'Hnojivo ' + nf(d); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(n, d) { d = d == null ? 1 : d; return Number(n).toLocaleString('cs-CZ', { minimumFractionDigits: 0, maximumFractionDigits: d }); }
   function $(id) { return document.getElementById(id); }
@@ -31,6 +36,7 @@
       '<div class="pv-rules"><b>Vždy platí</b><span>Hnojte jen na suchou trávu.</span><span>Po hnojení vždy zalijte (déšť nebo hadice, bez vody hrozí spálení).</span><span>Nesekejte najednou víc než třetinu stébla.</span></div>' +
       '<nav class="pv-jump" aria-label="Obsah plánu"><a href="#pv-rok">Rok na pruhu</a><a href="#pv-n">Hnojení v číslech</a><a href="#pv-shop">Nákup</a><a href="#pv-w">Voda</a><a href="#pv-m">Sečení</a><a href="#pv-s">Moje sezóna</a><a href="#p-drn">Návody</a><a href="#p-problemy">Problémy</a></nav></div>' +
       '<div class="pv-now" id="pvNow" aria-live="polite"></div>' +
+      '<div class="pv-card pv-stage" id="pv-wheel"><div class="pv-sg"><div class="pv-wheel"><svg id="pvWheel" viewBox="-260 -260 520 520" role="group" aria-label="Kruh celého roku: hnojení a zásahy do drnu"></svg><div class="pv-hubw" id="pvHubW"></div></div><div class="pv-wdet" id="pvWDet" aria-live="polite"></div></div><div class="pv-wleg" id="pvWLeg"></div></div>' +
       '<div class="pv-card" id="pv-rok"><div><span class="eyebrow">Rok na jednom pruhu</span><h3>Co kdy dělat</h3><p class="muted pv-small">Klikněte na měsíc, ukáže se, co v něm vás čeká.</p></div>' +
       '<div class="pv-ribbon" id="pvRibbon"></div><div class="pv-clim" id="pvClim" aria-hidden="true"></div><div class="pv-legend" id="pvLegend"></div><div class="pv-detail" id="pvDetail"></div></div>' +
       '<div class="pv-card" id="pv-n"><div class="pv-hd"><div><span class="eyebrow">Hnojení v číslech</span><h3>Kolik dusíku dostane trávník</h3><p class="muted pv-small" id="pvNSub"></p></div><button class="pv-link" type="button" id="pvTblBtn" aria-pressed="false">Zobrazit tabulku</button></div>' +
@@ -72,7 +78,7 @@
   function drawNow() {
     var now = new Date(), m = now.getMonth(), items = [];
     X.rows.filter(function (d) { return dm(d) === m; }).forEach(function (d) {
-      items.push('<b>Hnojení:</b> ' + esc(KNAME[d.key || 'C']) + ', ' + fmt(d.doseG, 0) + ' g/m² (' + fmt(kgOf(d), 1) + ' kg na vaši plochu). Jen na suchou trávu, potom zalít.');
+      items.push('<b>Hnojení:</b> ' + esc(fl(d)) + ', ' + fmt(d.doseG, 0) + ' g/m² (' + fmt(kgOf(d), 1) + ' kg na vaši plochu). Jen na suchou trávu, potom zalít.');
     });
     ((X.r.months[m] && X.r.months[m].items) || []).filter(function (i) { return i.type !== 'fert'; }).slice(0, 3).forEach(function (i) {
       items.push('<b>' + esc(i.title) + '</b>' + (i.detail ? ': ' + esc(i.detail) : ''));
@@ -85,7 +91,7 @@
     var rows = X.rows, h = '';
     for (var m = 0; m < 12; m++) {
       var ds = rows.filter(function (d) { return dm(d) === m; });
-      var pegs = ds.map(function (d) { var k = d.key || 'C'; return '<span class="pv-peg ' + k + '" title="' + esc(KNAME[k]) + '"><span>' + k + '</span></span>'; }).join('');
+      var pegs = ds.map(function (d) { var k = d.key || 'C'; return '<span class="pv-peg ' + k + '" title="' + esc(fl(d)) + '"><span>' + k + '</span></span>'; }).join('');
       var cares = ((X.r.months[m] && X.r.months[m].items) || []).filter(function (i) { return i.type === 'care'; }).map(function (i) { return i.title.replace(/ \(.*\)/, ''); }).slice(0, 2).join(' · ');
       h += '<button class="pv-mon" type="button" data-m="' + m + '" aria-pressed="' + (m === S.month) + '" aria-label="' + MONF[m] + ': ' + ds.length + ' hnojení"><span class="pv-mn">' + MON[m] + '</span><span class="pv-pegs">' + pegs + '</span><span class="pv-cares">' + esc(cares) + '</span></button>';
     }
@@ -111,7 +117,7 @@
     var h = '<div class="pv-dh"><h4>' + MONF[m].charAt(0).toUpperCase() + MONF[m].slice(1) + '</h4><span class="muted pv-small">' + (ds.length ? ds.length + ' hnojení' : 'bez hnojení') + ' · klikněte na jiný měsíc v pruhu</span></div>';
     ds.forEach(function (d) {
       var k = d.key || 'C';
-      h += '<div class="pv-item"><div class="pv-badge ' + k + '"><span>' + k + '</span></div><div class="pv-body"><b>' + (d.half % 2 ? 'Konec' : 'Začátek') + ' měsíce: ' + esc(KNAME[k]) + '</b>' +
+      h += '<div class="pv-item"><div class="pv-badge ' + k + '"><span>' + k + '</span></div><div class="pv-body"><b>' + (d.half % 2 ? 'Konec' : 'Začátek') + ' měsíce: ' + esc(fl(d)) + '</b>' +
         '<span>' + fmt(d.doseG, 0) + ' g/m² · ' + fmt(kgOf(d), 1) + ' kg na vašich ' + fmt(X.area, 0) + ' m² · ' + fmt(nOf(d), 1) + ' g dusíku na m²</span>' +
         '<span class="pv-note">' + esc(d.look) + '</span>' + (d.note ? '<span class="pv-note w">' + esc(d.note) + '</span>' : '') + (d.warn ? '<span class="pv-note w">⚠ ' + esc(d.warn) + '</span>' : '') + (d.condition ? '<span class="pv-note w">' + esc(d.condition) + '</span>' : '') + '</div></div>';
     });
@@ -136,7 +142,7 @@
       s += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle">' + (narrow ? MON[m].charAt(0) : MON[m]) + '</text>';
       rows.filter(function (d) { return dm(d) === m; }).forEach(function (d) {
         var k = d.key || 'C', top = y(nOf(d)), bh = y(0) - top, x = cx - bw / 2;
-        s += '<g class="pv-bar" data-m="' + m + '" tabindex="0" role="img" aria-label="' + MONF[m] + ', ' + esc(KNAME[k]) + ', ' + fmt(nOf(d), 1) + ' g dusíku na m²">' +
+        s += '<g class="pv-bar" data-m="' + m + '" tabindex="0" role="img" aria-label="' + MONF[m] + ', ' + esc(fl(d)) + ', ' + fmt(nOf(d), 1) + ' g dusíku na m²">' +
           '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + bh + '" rx="4" fill="var(--' + k + ')"/><rect x="' + x + '" y="' + (y(0) - 4) + '" width="' + bw + '" height="4" fill="var(--' + k + ')"/>' +
           '<rect x="' + (x - 6) + '" y="' + T + '" width="' + (bw + 12) + '" height="' + (H - T - B) + '" fill="transparent"/>' +
           '<text class="pv-vlab" x="' + cx + '" y="' + (top - 6) + '" text-anchor="middle">' + fmt(nOf(d), 1) + '</text><text class="pv-klab" x="' + cx + '" y="' + (y(0) - 9) + '" text-anchor="middle">' + k + '</text></g>';
@@ -149,22 +155,22 @@
     var tip = $('pvTip');
     Array.prototype.forEach.call(host.querySelectorAll('.pv-bar'), function (g) {
       var m2 = +g.getAttribute('data-m'), d = rows.filter(function (x) { return dm(x) === m2; })[0], k = d.key || 'C';
-      var show = function () { var rc = g.getBoundingClientRect(); tip.style.display = 'block'; tip.innerHTML = '<b>' + MONF[m2] + '</b><br>' + esc(KNAME[k]) + '<br>' + fmt(d.doseG, 0) + ' g/m² · ' + fmt(kgOf(d), 1) + ' kg<br>' + fmt(nOf(d), 1) + ' g dusíku na m²';
+      var show = function () { var rc = g.getBoundingClientRect(); tip.style.display = 'block'; tip.innerHTML = '<b>' + MONF[m2] + '</b><br>' + esc(fl(d)) + '<br>' + fmt(d.doseG, 0) + ' g/m² · ' + fmt(kgOf(d), 1) + ' kg<br>' + fmt(nOf(d), 1) + ' g dusíku na m²';
         tip.style.left = Math.min(innerWidth - 250, Math.max(8, rc.left + rc.width / 2 - 100)) + 'px'; tip.style.top = Math.max(8, rc.top - tip.offsetHeight - 8) + 'px'; };
       g.onmouseenter = show; g.onfocus = show; g.onmouseleave = g.onblur = function () { tip.style.display = 'none'; };
       g.onclick = function () { S.month = m2; drawRibbon(); drawDetail(); };
     });
     var tb = '<table><thead><tr><th>Měsíc</th><th>Hnojivo</th><th class="r">g/m²</th><th class="r">kg</th><th class="r">g N/m²</th></tr></thead><tbody>';
-    rows.forEach(function (d) { tb += '<tr><td>' + MONF[dm(d)] + '</td><td>' + esc(KNAME[d.key || 'C']) + '</td><td class="r">' + fmt(d.doseG, 0) + '</td><td class="r">' + fmt(kgOf(d), 1) + '</td><td class="r">' + fmt(nOf(d), 1) + '</td></tr>'; });
+    rows.forEach(function (d) { tb += '<tr><td>' + MONF[dm(d)] + '</td><td>' + esc(nf(d)) + '</td><td class="r">' + fmt(d.doseG, 0) + '</td><td class="r">' + fmt(kgOf(d), 1) + '</td><td class="r">' + fmt(nOf(d), 1) + '</td></tr>'; });
     $('pvTable').innerHTML = tb + '</tbody></table>';
   }
 
   function drawShop() {
     var by = {}, order = [];
-    X.rows.forEach(function (d) { var k = d.key || 'C'; if (!by[k]) { by[k] = { kg: 0, n: 0, look: d.look }; order.push(k); } by[k].kg += kgOf(d); by[k].n++; });
+    X.rows.forEach(function (d) { var k = d.key || 'C'; if (!by[k]) { by[k] = { kg: 0, n: 0, look: d.look, npk: nf(d), dose: {} }; order.push(k); } by[k].kg += kgOf(d); by[k].n++; by[k].dose[fmt(d.doseG, 0)] = 1; });
     var mx = Math.max.apply(null, order.map(function (k) { return by[k].kg; }).concat([1]));
     var h = order.map(function (k) {
-      return '<div><div class="pv-bagrow"><span><b>' + esc(KNAME[k]) + '</b><br><span class="muted pv-small">' + by[k].n + '× za rok</span></span><div class="pv-bagbar"><i style="width:' + (by[k].kg / mx * 100) + '%;background:var(--' + k + ')"></i></div><b class="pv-bagkg">' + fmt(by[k].kg, 1) + ' kg</b></div>' +
+      return '<div><div class="pv-bagrow"><span><b>Hnojivo ' + esc(by[k].npk) + '</b><br><span class="muted pv-small">' + esc(KLOOK[k]) + ' · ' + by[k].n + '× za rok · ' + Object.keys(by[k].dose).join(' / ') + ' g/m²</span></span><div class="pv-bagbar"><i style="width:' + (by[k].kg / mx * 100) + '%;background:var(--' + k + ')"></i></div><b class="pv-bagkg">' + fmt(by[k].kg, 1) + ' kg</b></div>' +
         '<details class="pv-what"><summary>Co hledat na obalu</summary><p>' + esc(by[k].look) + '</p></details></div>';
     }).join('');
     var B = window.MVGreenBrain, PR = B.PROC;
@@ -203,9 +209,74 @@
       '<div class="pv-fact"><b>+1–2 cm</b><span>v horku nechte trávu vyšší (u vás ' + fmt(h + 1, 0) + '–' + fmt(h + 2, 0) + ' cm)</span></div>';
   }
 
+
+  // 2026-12-01: kruh celého roku (Martin: „originální vizuál, ke kterému si každý zákazník sedne na zadek“). Vše se počítá z plánu zákazníka:
+  // dávky hnojení (X.rows), zásahy do drnu (X.r.months) a sezóna růstu z podnebí obce (půda 10 °C). Nic se nikam neposílá.
+  var CAREG = { vycesani: 'V', vertikutace: 'T', dute: 'A', pisek: 'P', dosev: 'D', scalping: 'S' };
+  function drawWheel() {
+    var svg = $('pvWheel'); if (!svg || !X) return;
+    var NS = 'http://www.w3.org/2000/svg', c = X.climate || {}, rows = X.rows || [], months = X.r.months || [], PR = window.MVGreenBrain.PROC;
+    function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    function pt(r, d) { var a = (d - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; }
+    function arc(r0, r1, d0, d1, cls) { var p0 = pt(r1, d0), p1 = pt(r1, d1), p2 = pt(r0, d1), p3 = pt(r0, d0), L = (d1 - d0) > 180 ? 1 : 0; return el('path', { d: 'M' + p0.join(' ') + ' A' + r1 + ' ' + r1 + ' 0 ' + L + ' 1 ' + p1.join(' ') + ' L' + p2.join(' ') + ' A' + r0 + ' ' + r0 + ' 0 ' + L + ' 0 ' + p3.join(' ') + 'Z', 'class': cls }); }
+    var dA = function (doy) { return doy / 365 * 360; };
+    svg.innerHTML = '';
+    svg.appendChild(el('circle', { r: 252, 'class': 'pw-bg' }));
+    var grow = c.soil10 && c.soilBelow10;
+    for (var m = 0; m < 12; m++) {
+      var d0 = m * 30, mid = d0 + 15, on = grow ? (m * 30.4 + 15 >= c.soil10 && m * 30.4 + 15 <= c.soilBelow10) : (m >= 3 && m <= 9);
+      svg.appendChild(arc(200, 236, d0 + 0.8, d0 + 29.2, 'pw-m' + (on ? ' on' : '')));
+      var tp = pt(218, mid), t = el('text', { x: tp[0], y: tp[1] + 4, 'text-anchor': 'middle', 'class': 'pw-mt' + (on ? ' on' : '') }); t.textContent = MON[m].toLowerCase(); svg.appendChild(t);
+    }
+    if (grow) svg.appendChild(arc(172, 192, dA(c.soil10), dA(c.soilBelow10), 'pw-grow'));
+    var hasProp = {}; months.forEach(function (mo) { (mo.items || []).forEach(function (i) { if (i.type === 'care' && i.proc === 'propich') hasProp[mo.m] = 1; }); });
+    Object.keys(hasProp).forEach(function (m) { svg.appendChild(arc(93, 97, m * 30 + 1, m * 30 + 29, 'pw-prop')); });
+    svg.appendChild(el('circle', { r: 90, 'class': 'pw-core' }));
+    var td = new Date(), tdoy = Math.floor((td - new Date(td.getFullYear(), 0, 0)) / 86400000), ta = dA(tdoy);
+    var l0 = pt(98, ta), l1 = pt(246, ta); svg.appendChild(el('line', { x1: l0[0], y1: l0[1], x2: l1[0], y2: l1[1], 'class': 'pw-today' }));
+    var items = [];
+    rows.forEach(function (d, i) { items.push({ kind: 'fert', i: i, ang: d.half * 15 + 7.5, d: d }); });
+    var byM = {};
+    months.forEach(function (mo) { (mo.items || []).forEach(function (it) { if (it.type === 'care' && CAREG[it.proc]) { (byM[mo.m] = byM[mo.m] || []).push(it.proc); } }); });
+    Object.keys(byM).forEach(function (m) { var arr = byM[m], n = arr.length; arr.forEach(function (pr, k) { items.push({ kind: 'care', proc: pr, ang: m * 30 + 15 + (k - (n - 1) / 2) * 9, rr: 112 + (k % 2) * 18 }); }); });
+    function select(it, g) {
+      Array.prototype.forEach.call(svg.querySelectorAll('.pw-pt'), function (x) { x.classList.remove('sel'); }); g.classList.add('sel');
+      var h;
+      if (it.kind === 'fert') {
+        var d = it.d, k = d.key || 'C';
+        h = '<span class="eyebrow">' + (it.i + 1) + '. dávka · ' + esc(d.when || '') + '</span><h4>' + esc(fl(d)) + '</h4><div class="pw-big"><b>' + fmt(d.doseG, 0) + ' g/m²</b>' + (d.totalKg ? '<span>= ' + fmt(d.totalKg, 1) + ' kg na vaši plochu</span>' : '') + '</div><p class="muted">' + esc(d.condition || 'Jen na suchou trávu, bez mrazu a sněhu.') + '</p>';
+      } else {
+        var pr = PR[it.proc], cp = (X.r.care.program.filter(function (q) { return q.proc === it.proc; })[0]) || {};
+        h = '<span class="eyebrow">Zásah do drnu</span><h4>' + esc(pr.title) + '</h4><div class="pw-big"><b>' + esc(cp.freq || '') + '</b><span>' + esc(cp.when || '') + '</span></div><p class="muted">' + esc(pr.why) + '</p><a class="pv-link" href="#n-' + it.proc + '" data-open="n-' + it.proc + '">Postup krok za krokem →</a>';
+      }
+      $('pvWDet').innerHTML = h;
+      var a = $('pvWDet').querySelector('[data-open]'); if (a) a.onclick = function () { var e = document.getElementById(a.getAttribute('data-open')); if (e && e.tagName === 'DETAILS') e.open = true; };
+    }
+    items.forEach(function (it) {
+      var r = it.kind === 'fert' ? 157 : it.rr, p = pt(r, it.ang), g = el('g', { 'class': 'pw-pt ' + (it.kind === 'fert' ? (it.d.key || 'C') : 'care'), tabindex: 0, role: 'button', 'aria-label': it.kind === 'fert' ? (it.i + 1) + '. dávka hnojení' : PR[it.proc].title });
+      g.appendChild(el('circle', { cx: p[0], cy: p[1], r: it.kind === 'fert' ? 24 : 17, 'class': 'pw-hit' }));
+      g.appendChild(el('circle', { cx: p[0], cy: p[1], r: it.kind === 'fert' ? 16 : 12.5 }));
+      var t = el('text', { x: p[0], y: p[1] + 4, 'text-anchor': 'middle' }); t.textContent = it.kind === 'fert' ? it.i + 1 : CAREG[it.proc]; g.appendChild(t);
+      g.onclick = function () { select(it, g); }; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(it, g); } };
+      svg.appendChild(g);
+    });
+    var nowIn = grow ? (tdoy >= c.soil10 && tdoy <= c.soilBelow10) : (td.getMonth() >= 3 && td.getMonth() <= 9), nxt = null;
+    var ferts = items.filter(function (x) { return x.kind === 'fert'; });
+    ferts.forEach(function (x) { if (!nxt && x.ang >= ta) nxt = x; });
+    if (!nxt) nxt = ferts[0];
+    $('pvHubW').innerHTML = '<div><small>dnes</small><b>' + td.getDate() + '. ' + (td.getMonth() + 1) + '.</b><span>' + (nowIn ? 'sezóna běží: půda nad 10 °C' : 'zimní klid') + '</span>' + (nxt ? '<em>další hnojení: ' + esc(nxt.d.when || '') + '</em>' : '') + '</div>';
+    var legend = '<span><i class="pw-lg K"></i>' + KLOOK.K + '</span><span><i class="pw-lg N"></i>' + KLOOK.N + '</span><span><i class="pw-lg C"></i>' + KLOOK.C + '</span><span><i class="pw-lg D"></i>' + KLOOK.D + '</span>';
+    var used = {}; items.forEach(function (x) { if (x.kind === 'care') used[x.proc] = 1; });
+    Object.keys(used).forEach(function (k) { legend += '<span><b class="pw-gl">' + CAREG[k] + '</b>' + esc(PR[k].title) + '</span>'; });
+    if (Object.keys(hasProp).length) legend += '<span><i class="pw-lg prop"></i>propichování</span>';
+    if (grow) legend += '<span><i class="pw-lg grow"></i>půda nad 10 °C: smí se do drnu</span>';
+    $('pvWLeg').innerHTML = legend;
+    $('pvWDet').innerHTML = '<span class="eyebrow">Váš rok na kruhu</span><h4>Klikněte na kterýkoli bod</h4><p class="muted">Čísla jsou hnojení, písmena zásahy do drnu. Zelený oblouk je doba, kdy u vás půda drží nad 10 °C. Bílá čára je dnešek.</p>';
+  }
+
   function taskList() {
     var t = [], tier = X.r.tier || 'x';
-    X.rows.forEach(function (d) { var k = d.key || 'C'; t.push({ id: 'd-' + tier + '-' + d.half + '-' + k, title: MONF[dm(d)].charAt(0).toUpperCase() + MONF[dm(d)].slice(1) + ': hnojení', sub: KNAME[k] + ', ' + fmt(d.doseG, 0) + ' g/m²' }); });
+    X.rows.forEach(function (d) { var k = d.key || 'C'; t.push({ fert: true, id: 'd-' + tier + '-' + d.half + '-' + k, title: MONF[dm(d)].charAt(0).toUpperCase() + MONF[dm(d)].slice(1) + ': hnojení', sub: fl(d) + ', ' + fmt(d.doseG, 0) + ' g/m²' }); });
     var PR = window.MVGreenBrain.PROC;
     X.r.care.program.forEach(function (c) { t.push({ id: 'c-' + tier + '-' + c.proc, title: PR[c.proc].title, sub: c.freq + ', ' + c.when }); });
     return t;
@@ -213,9 +284,29 @@
   function drawSeason() {
     var t = taskList(), n = t.filter(function (x) { return S.done[x.id]; }).length, pct = t.length ? n / t.length : 0, C = 2 * Math.PI * 58;
     $('pvRing').innerHTML = '<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" class="pv-rb"/><circle cx="70" cy="70" r="58" class="pv-rf" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - pct) + '"/></svg><div class="pv-rc"><b>' + n + '/' + t.length + '</b><span>hotovo</span></div>';
-    $('pvTasks').innerHTML = t.map(function (x) { return '<button type="button" class="pv-task" data-id="' + esc(x.id) + '" aria-pressed="' + !!S.done[x.id] + '"><span class="pv-box">✓</span><span class="pv-tt"><span>' + esc(x.title) + '</span><small>' + esc(x.sub) + '</small></span></button>'; }).join('');
+    // 2026-12-01 (Martin 25. 11.: „další dávka vždy za 4 týdny od skutečné aplikace“): zákazník u hotové dávky zapíše datum
+    // a plán spočítá nejdřívější termín další dávky. Data zůstávají jen v prohlížeči.
+    var DAY = 86400000, dfmt = function (ms) { var d = new Date(ms); return d.getDate() + '. ' + (d.getMonth() + 1) + '.'; }, lastMs = 0, nextNote = {};
+    t.forEach(function (x) {
+      if (!x.fert) return;
+      if (lastMs) nextNote[x.id] = lastMs + 28 * DAY;
+      var iso = S.dates[x.id]; if (S.done[x.id] && iso) { var ms = Date.parse(iso + 'T12:00:00'); if (ms) lastMs = ms; }
+    });
+    $('pvTasks').innerHTML = t.map(function (x) {
+      var row = '<button type="button" class="pv-task" data-id="' + esc(x.id) + '" aria-pressed="' + !!S.done[x.id] + '"><span class="pv-box">✓</span><span class="pv-tt"><span>' + esc(x.title) + '</span><small>' + esc(x.sub) + '</small></span></button>';
+      if (x.fert && S.done[x.id]) {
+        var iso = S.dates[x.id] || '', ms = iso ? Date.parse(iso + 'T12:00:00') : 0;
+        row += '<div class="pv-dt"><label>Kdy jste hnojili <input type="date" data-did="' + esc(x.id) + '" value="' + esc(iso) + '"></label>' + (ms ? '<small>Další dávka nejdřív ' + dfmt(ms + 28 * DAY) + ' (4 týdny po skutečné aplikaci)</small>' : '<small>Zadejte datum a spočítám, kdy hnojit příště.</small>') + '</div>';
+      } else if (x.fert && nextNote[x.id]) {
+        row += '<div class="pv-dt"><small>Podle vaší poslední aplikace nejdřív ' + dfmt(nextNote[x.id]) + ' Dřív nehnojte.</small></div>';
+      }
+      return '<div class="pv-trow">' + row + '</div>';
+    }).join('');
     Array.prototype.forEach.call($('pvTasks').querySelectorAll('.pv-task'), function (b) {
       b.onclick = function () { var id = b.getAttribute('data-id'); S.done[id] = !S.done[id]; try { localStorage.setItem('mvgSeasonDone', JSON.stringify(S.done)); } catch (e) {} drawSeason(); };
+    });
+    Array.prototype.forEach.call($('pvTasks').querySelectorAll('input[data-did]'), function (i) {
+      i.onchange = function () { S.dates[i.getAttribute('data-did')] = i.value; try { localStorage.setItem('mvgSeasonDates', JSON.stringify(S.dates)); } catch (e) {} drawSeason(); };
     });
     $('pvWin').textContent = t.length && n === t.length ? 'Sezóna je splněná. Trávník poděkuje na jaře.' : (n ? 'Dobrá práce, pokračujte.' : '');
   }
@@ -225,7 +316,7 @@
     X = ctx;
     var mh = X.r.plan && X.r.plan.mowHeight && X.r.plan.mowHeight.min; if (!S.mow || ctx.resetMow) S.mow = mh || 3;
     $('pvMowH').value = S.mow;
-    drawTop(); drawNow(); drawRibbon(); drawDetail(); drawChart(); drawShop(); drawWater(); drawMow(); drawSeason();
+    drawTop(); drawNow(); drawWheel(); drawRibbon(); drawDetail(); drawChart(); drawShop(); drawWater(); drawMow(); drawSeason();
     Array.prototype.forEach.call(document.querySelectorAll('#pv-w [data-wk]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-wk') === S.wk); b.onclick = function () { S.wk = b.getAttribute('data-wk'); Array.prototype.forEach.call(document.querySelectorAll('#pv-w [data-wk]'), function (x) { x.setAttribute('aria-pressed', x === b); }); drawWater(); }; });
     // Posuvník sečení: krok 0,1 cm a překreslení nejvýš jednou za snímek, aby na mobilu netrhal (Martin 2026-11-24: "na mobilu se to seká, není to plynulé").
     var mowRaf = 0;

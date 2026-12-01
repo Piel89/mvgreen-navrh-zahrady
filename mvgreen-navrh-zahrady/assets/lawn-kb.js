@@ -22,6 +22,10 @@
       'Poslední seč na podzim na běžnou výšku, nenechávejte do zimy dlouhou trávu (plíseň sněžná).',
     ],
     newLawn: [
+      'Výsev: od 15. dubna do 15. května nebo od 15. srpna do 15. září, když má půda aspoň 8 °C a je dost vláhy. Přesný termín závisí na poloze a počasí.',
+      'Osivo: asi 25 g na m² (čerstvé nejméně 20, nejvíc 30). Víc neznamená líp: rychle klíčící druhy by udusily pomalé a nedostanete požadovanou směs.',
+      'Rozsévejte za bezvětří, polovinu osiva jedním směrem a druhou kolmo na něj. Zapravte hráběmi jen asi 0,5 cm hluboko a povrch uválcujte.',
+      'Vzcházení: jílek za 5–8 dní, kostřava červená za 15–20, psineček za 18–21, lipnice luční za 21–28 dní (až měsíc). Do té doby povrch nenechte oschnout.',
       'Nový trávník nechte dorůst zhruba do 10 cm, teprve pak poprvé sekejte.',
       'Pak výšku postupně snižujte vždy o třetinu, až se dostanete na požadovanou výšku.',
       'Pozor: brzké sečení rotační sekačkou vysaje semena, která se ještě neuchytila.',
@@ -46,9 +50,9 @@
       'V extrémním horku a suchu klidně obden (menší dávky po 10–15 litrech). Déšť se počítá – po vydatném dešti zálivku vynechte.',
       'Chcete-li vědět, jestli je zálivka dost: po zálivce vykopněte kousek drnu – půda má být vlhká do 10–15 cm. Nebo šlápněte na trávník: když se stébla nevzpřímí, chce vodu.',
       'Vydatně a méně často je lepší než každý den trochu: kořeny jdou hlouběji a méně se daří lipnici roční.',
-      'U zavedeného trávníku netrapte stálou vlhkostí (u právě zasetého trávníku to platí obráceně): krátké časté zálivky (třeba 3 minuty ráno a 3 večer) smočí jen povrch, ke kořenům se voda nedostane a podporují plísně. Automatickou závlahu nechte seřídit na delší a řidší zálivky.',
-      'Kolik vám zálivka dává, změříte plechovkou nebo kelímkem postaveným na trávníku.',
-      'Na svahu a utužených místech zalévejte po menších dávkách, ať voda nestéká; předtím pomůže propíchnout.',
+      'Zavedený trávník zalévejte vydatně a méně často: raději jednou nebo dvakrát týdně déle než každý den krátce. Krátká zálivka (několik minut ráno a večer) smočí jen povrch, ke kořenům se voda nedostane a stálá vlhkost povrchu podporuje plísně. Automatickou závlahu nastavte na delší zálivky s většími odstupy. U právě zasetého trávníku je to naopak: tam musí být povrch pořád vlhký, viz zálivka po výsevu.',
+      'Kolik vody zálivka dává, změříte takto: postavte na různá místa trávníku (blízko postřikovače, dál od něj i u okraje) několik stejných kelímků nebo plechovek, zalévejte jako obvykle a potom změřte, kolik vody je v každém. Z toho poznáte i to, jestli zalévá rovnoměrně. 1 mm vody v kelímku odpovídá 1 litru na m².',
+      'Na svahu a utužených místech nezalévejte míň. Půdu předem propíchejte ostrým předmětem (vidle, aerifikační vidle, dlouhý hřeb), aby se voda i živiny dostaly do půdního profilu, a potom zalévejte stejně jako jinde.',
     ],
     none: 'Bez zálivky trávník v létě zežloutne a zastaví růst. Je to obranná reakce, po dešti se zazelená. V té době nehnojte a nesekejte nakrátko.',
     // Martin 2026-12-01: po výsevu nejde o množství vody, ale o stále vlhký povrch; zalévat do hloubky není třeba, aspoň 5× denně 5–8 minut.
