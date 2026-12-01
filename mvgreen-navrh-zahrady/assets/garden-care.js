@@ -40,7 +40,7 @@
  * vlastního podkladu; 2) každý úkol v měsíci má typ 'do' (udělat) / 'warn' (dát si pozor) /
  * 'avoid' (neuspěchat, počkat) a vykresluje se barevně; 3) oprava agronomické chyby: jarní
  * vertikutace se u standard/low tieru dřív nabízela už v březnu - podklad i agronomie (kapitola
- * 2 a 4 jeho dokumentu) ale jasně říkají, že se dělá až v dubnu, na půdě prohřáté nad 8-10 °C -
+ * 2 a 4 jeho dokumentu) ale jasně říkají, že se dělá až v dubnu, na půdě prohřáté nad 10 °C -
  * dřív trávníku spíš uškodí, než pomůže. Březen teď jen vyhrabává a hlídá, že se má počkat.
  *
  * Export: window.MVGreenCarePlan = { computeCarePlan, renderCarePlanHTML }
@@ -64,7 +64,7 @@
     // freq/nRange se v computeCarePlan přepíšou skutečným počtem dávek a dusíkem z tabulky hnojení
     // (2026-11-16: dřív tu stálo "8× bez srpna" a "20-30 g N", což neodpovídalo Martinovu plánu: 9 dávek, ≈35 g N).
     representative: { label: 'Anglický trávník', freq: '9× ročně (III-XI)', nRange: '≈ 35 g N/m²/rok' },
-    sportovni: { label: 'Sportovní trávník', freq: '9× ročně', nRange: '≈ 35 g N/m²/rok' },
+    sportovni: { label: 'Sportovní trávník', freq: '7× ročně', nRange: '≈ 22 g N/m²/rok' }, // 2026-12-01 (Martin: varianta B): 7 dávek, ≈ 22 g N
     // "high" zůstává jako starší alias pro reprezentativní (zpětná kompatibilita se staršími voláními,
     // co ho posílaly jako jednu kolonku "Reprezentativní / sportovní" - viz 2026-11-02 oprava níže).
     high: { label: 'Reprezentativní / sportovní', freq: '9× ročně', nRange: '≈ 35 g N/m²/rok' },
@@ -74,7 +74,7 @@
    * "reprezentativní" (vzhled, nízké opotřebení) a "sportovní" (pravidelná zátěž, časté opotřebení)
    * jsou odlišné potřeby, i když hnojivový harmonogram (schedule High) je pro obě stejný. */
   var USE_NOTES = {
-    sportovni: 'Sekejte o něco výš než u anglického trávníku (zhruba 3,5–5 cm): vyšší stéblo lépe snáší sešlap. Sportovní zátěž trávník mechanicky opotřebovává – po náročnějším víkendu nebo zápase poškozená místa co nejdřív dosejte (15-25 g osiva/m²) a aerifikaci dutými hroty plánujte podle zhutnění – univerzity radí 1× ročně, při velké zátěži a těžké půdě dvakrát (podzim, jaro).',
+    sportovni: 'Sekejte o něco výš než u anglického trávníku (zhruba 3,5–5 cm): vyšší stéblo lépe snáší sešlap. Sportovní zátěž trávník mechanicky opotřebovává – po náročnějším víkendu nebo zápase poškozená místa co nejdřív dosejte (20–30 g osiva/m², jílek vytrvalý a lipnice luční) a aerifikaci dutými hroty plánujte podle zhutnění – univerzity radí 1× ročně, při velké zátěži a těžké půdě dvakrát (podzim, jaro). Hnojí se 7× ročně (duben až říjen, asi 22 g dusíku na m², každá dávka nejvýš kolem 3,5 g) a víc draslíkem než anglický trávník; červencová a srpnová dávka jen když je závlaha nebo vydatný déšť.',
     representative: 'Anglický trávník se hnojí pravidelně cca každé 4 týdny po celou hlavní sezónu (březen až listopad, 9 dávek v tabulce níže, i v srpnu; hnojíte vždy, až přestane mrznout a tráva oschne, nikdy na mokrou trávu ani do sněhu). Je to intenzivní režim (více než 30 g dusíku na m² za rok, víc než běžná univerzitní doporučení pro domácí trávník 10–17 g; blíží se golfovým plochám) a vyžaduje závlahu – sekejte často (v sezóně zhruba co 3–4 dny, v době nejsilnějšího růstu kolem poloviny května klidně 3× týdně) na vámi zvolenou výšku, nikdy víc než třetinu stébla najednou, okraje pravidelně zarovnávejte a čerstvě posečenou plochu zbytečně nezatěžujte.',
   };
 
@@ -180,7 +180,7 @@
     standard: { mowMin: 4, mowMax: 5 },
     // 2026-11-25 (Martin): anglický trávník se sekne od 15 do 38 mm; zákazník si výšku stejně volí posuvníkem (dřív tu bylo 3–4 cm).
     high: { mowMin: 1.5, mowMax: 3.8 },
-    // sportovní: výš než anglický, vyšší stéblo lépe snáší zátěž (2026-11-25, návrh čeká na Martinovo schválení)
+    // sportovní: výš než anglický, vyšší stéblo lépe snáší zátěž (2026-11-25; schváleno 2026-12-01: „podle toho to uprav“)
     sportovni: { mowMin: 3.5, mowMax: 5 },
   };
   function tierMowFallback(tier) {
@@ -275,29 +275,47 @@
       { i: 7, tasks: [W('Hnojivo aplikujte jen na suchou trávu (nikdy na mokrou – granule se přilepí na stébla a spálí je).')], fert: { key: 'C', action: '6. dávka' } },
       { i: 8, tasks: [D('Vertikutace (prořezání plsti) a aerace trávníku.'), D('Podzimní přísev prořídlých míst – před výsevem použijte startovací hnojivo s vysokým fosforem pro rychlé zakořenění semen, ne běžné sezónní hnojivo.'), W('Zkontrolujte, jestli se trávník nedá lehce nadzvednout nebo odchlípnout jako koberec – znamení larev chroustů (ponrav) v kořenech. Pokud ano, řešte buď biologicky (hlístice do zalévané půdy) nebo přípravkem proti ponravám registrovaným v ČR pro domácí použití (ověřte na etiketě).')], fert: { key: 'N', action: '6. dávka – obnova po letním stresu' } },
       { i: 9, tasks: [D('Od poloviny října sečte jen 1× týdně a dál sekejte podle růstu trávy: dokud roste a padá do koše, sekáme.')], fert: { key: 'C', action: '7. dávka' } },
-      { i: 10, tasks: [D('Poslední seč sezóny (podle počasí), úklid spadaného listí z trávníku.'), D('Listí odklízejte do tří dnů: pod souvislou vrstvou začne trávník žloutnout a hnít.'), D('Nářadí a hadice vyklidit, aby nezmrzly.')], fert: { key: 'K', variant: 'end', action: '8. (poslední) dávka – podzimní doplnění draslíku před zimou' } },
+      { i: 10, tasks: [D('Poslední seč sezóny (podle počasí), úklid spadaného listí z trávníku.'), D('Listí odklízejte do tří dnů: pod souvislou vrstvou začne trávník žloutnout a hnít.'), D('Nářadí a hadice vyklidit, aby nezmrzly.')], fert: { key: 'K', variant: 'end', action: '8. (poslední) dávka – podzimní dávka s nízkým dusíkem' } },
       { i: 11, tasks: [A('Zimní klid – trávník nezatěžovat, nenechávat na něm hromady listí ani sníh z lopaty.')] },
     ];
+  }
+
+  /** Harmonogram pro sportovní trávník (2026-12-01, Martin: „varianta B“ z návrhu 25. 11.): 7 dávek, ≈ 22 g N, každá nejvýš ≈ 3,5 g N,
+   * víc draslíku než u anglického, fosfor jen málo (jen ve vyváženém hnojivu, jinak podle rozboru), červenec a srpen jen se závlahou.
+   * Mechanika (aerifikace 2×, dosev, bez scalpingu) je v brain.js careProgram. Hnojení anglického trávníku (scheduleHigh) se nemění. */
+  function scheduleSport() {
+    var m = scheduleHigh().map(function (x) { return { i: x.i, tasks: x.tasks, fert: null }; });
+    var F = {
+      3: { key: 'C', dose: 28, action: '1. dávka – start sezóny, když tráva začne růst' },
+      4: { key: 'D', dose: 11, action: '2. dávka – dusík na zátěž' },
+      5: { key: 'C', dose: 28, action: '3. dávka – hlavní sezóna' },
+      6: { key: 'D', dose: 11, cond: 'Jen když je závlaha nebo vydatný déšť; v suchu a vedru tuto dávku vynechte.', action: '4. dávka – jen se závlahou' },
+      7: { key: 'D', dose: 11, cond: 'Jen když je závlaha nebo vydatný déšť; v suchu a vedru tuto dávku vynechte.', action: '5. dávka – jen se závlahou' },
+      8: { key: 'C', dose: 28, action: '6. dávka – obnova po letní zátěži' },
+      9: { key: 'K', variant: 'end', dose: 20, action: '7. (poslední) dávka – podzimní dávka s vyšším draslíkem' },
+    };
+    m.forEach(function (x) { if (F[x.i]) x.fert = F[x.i]; });
+    return m.map(function (x) { var o = { i: x.i, tasks: x.tasks }; if (x.fert) o.fert = x.fert; return o; });
   }
 
   /** Harmonogram pro tier="standard" (Standardní rodinný, 3-4 hnojení/rok: duben/červen/
    * září/říjen, N 15-20 g/m²/rok, vertikutace 2x, aerifikace cca 1x za 2 roky) - odlehčená
    * verze pro běžné použití (děti, pes, chce to vypadat hezky, ale bez profi režimu).
    * 2026-11-02 oprava: jarní vertikutace přesunuta z března do dubna (až je půda prohřátá nad
-   * 8-10 °C) - dřív v chladné půdě trávníku spíš škodí, viz Martinův podklad kap. 2 a 4 i jeho
+   * 10 °C) - dřív v chladné půdě trávníku spíš škodí, viz Martinův podklad kap. 2 a 4 i jeho
    * přímé upozornění ("delat vertikutaci v obdobi kdy ma pudni profil pod 10 C jen travnik
    * zhorsi"). Březen teď jen vyhrabává a výslovně říká "ještě ne". */
   function scheduleStandard() {
     return [
       { i: 0, tasks: [A('Zimní klid – trávník nesekat, nehnojit, nevstupovat na zmrzlý nebo podmáčený povrch.')] },
       { i: 1, tasks: [D('Zimní klid, příprava na sezónu – naostřit nůž sekačky, zkontrolovat techniku.'), W('Zatím do drnu nezasahujte strojem ani osivem a nehnojte dusíkem, dokud se neobjeví čerstvé zelené přírůstky. Trávník je v klidu, zásah by se mu hojil dlouho a podpořil by lipnici roční.')] },
-      { i: 2, tasks: [D('Jarní vyhrabání napadaného listí a plsti.'), W('Na vertikutaci je ještě brzy – počkejte na duben, až bude půda trvale prohřátá nad 8-10 °C. Dřív by zásah trávníku spíš uškodil, než pomohl.')] },
-      { i: 3, tasks: [D('Jarní vertikutace (2-3 mm) na prohřáté (nad 8-10 °C) a mírně suché půdě.'), D('Pravidelné sečení – první seče o něco výš než obvykle, pak postupně na vaši výšku.')], fert: { key: 'K', variant: 'start', action: '1. dávka po oschnutí trávníku – start sezóny, posílení kořenů' } },
+      { i: 2, tasks: [D('Jarní vyhrabání napadaného listí a plsti.'), W('Na vertikutaci je ještě brzy – počkejte na duben, až bude půda trvale prohřátá nad 10 °C. Dřív by zásah trávníku spíš uškodil, než pomohl.')] },
+      { i: 3, tasks: [D('Jarní vertikutace (2-3 mm) na prohřáté (nad 10 °C) a mírně suché půdě.'), D('Pravidelné sečení – první seče o něco výš než obvykle, pak postupně na vaši výšku.')], fert: { key: 'N', dose: 15, action: '1. dávka po oschnutí trávníku – start sezóny' } },
       { i: 4, tasks: [D('Sečení cca 1x týdně, hlavní růstová sezóna.'), D('Při sečení zarovnejte i okraje podél záhonů a chodníků (hranová seč) – rychlá věc, co zlepší vzhled víc než samotné sečení.')] },
       { i: 5, tasks: [D('V polovině sezóny nůž znovu naostřete – po pár měsících sečení už spíš trhá, než řeže.')], fert: { key: 'C', action: '2. dávka' } },
       { i: 7, tasks: [W('Intenzitu zatížení (sport, grilování) v tropických vedrech trochu omezte, trávník si v tu dobu hůř regeneruje.')] },
       { i: 8, tasks: [D('Podzimní vertikutace a přísev prořídlých míst.'), W('Aerifikace se u tohoto režimu doporučuje cca 1x za 2 roky – pokud letos (nebo loni) ještě nebyla, je teď dobrý čas.'), W('Zkontrolujte, jestli se trávník nedá lehce nadzvednout – znamení larev chroustů (ponrav) v kořenech. Pokud ano, řešte biologicky (hlístice) nebo přípravkem proti ponravám registrovaným v ČR pro domácí použití (ověřte na etiketě).')], fert: { key: 'N', action: '3. dávka – obnova po letním stresu' } },
-      { i: 9, tasks: [D('Od poloviny října sečení zřeďte na 1× týdně a dál sekejte podle růstu trávy.')], fert: { key: 'K', variant: 'end', action: '4. (poslední) dávka – podzimní doplnění draslíku před zimou' } },
+      { i: 9, tasks: [D('Od poloviny října sečení zřeďte na 1× týdně a dál sekejte podle růstu trávy.')], fert: { key: 'K', variant: 'end', dose: 12, action: '4. (poslední) dávka – podzimní dávka s nízkým dusíkem a draslíkem' } },
       { i: 10, tasks: [D('Poslední seč sezóny (podle počasí), úklid spadaného listí z trávníku.'), D('Listí odklízejte do tří dnů: pod souvislou vrstvou začne trávník žloutnout a hnít.'), D('Nářadí a hadice vyklidit, aby nezmrzly.')] },
       { i: 11, tasks: [A('Zimní klid – trávník nezatěžovat, nenechávat na něm hromady listí ani sníh z lopaty.')] },
     ];
@@ -308,9 +326,9 @@
    * přesně smysl téhle úrovně. 2026-11-02: stejná oprava časování vertikutace jako u standard. */
   function scheduleLow() {
     return [
-      { i: 2, tasks: [D('Jarní vyhrabání napadaného listí.'), W('Vertikutace (u tohoto režimu volitelná, stačí 1x ročně) počká na duben, až bude půda prohřátá nad 8-10 °C – dřív trávníku spíš uškodí.')] },
-      { i: 3, tasks: [D('Volitelná jarní vertikutace (1x ročně stačí) na prohřáté a mírně suché půdě.'), D('Sečení cca 1x za 10-14 dní, na vyšší výšku (5-7 cm) – nenáročný režim.'), W('Pokud na to bude čas navíc, zarovnejte i okraje podél chodníků a záhonů (hranová seč) – u nízké údržby to není nutné, ale vzhled to zlepší nejvíc ze všeho.')], fert: { key: 'K', variant: 'start', action: 'Jediná jarní dávka – na celé jaro a léto to stačí' } },
-      { i: 8, tasks: [D('Přísev prořídlých míst, pokud je potřeba.'), W('Zkontrolujte, jestli se trávník nedá lehce nadzvednout – znamení larev chroustů (ponrav) v kořenech. Pokud ano, řešte biologicky (hlístice) nebo přípravkem proti ponravám registrovaným v ČR pro domácí použití (ověřte na etiketě).')], fert: { key: 'K', variant: 'end', action: 'tím letos hnojení končí' } },
+      { i: 2, tasks: [D('Jarní vyhrabání napadaného listí.'), W('Vertikutace (u tohoto režimu volitelná, stačí 1x ročně) počká na duben, až bude půda prohřátá nad 10 °C – dřív trávníku spíš uškodí.')] },
+      { i: 3, tasks: [D('Volitelná jarní vertikutace (1x ročně stačí) na prohřáté a mírně suché půdě.'), D('Sečení na vyšší výšku (5-7 cm), v květnu a červnu každých 7-10 dní (jinak by se porušila pravidlo třetiny), jindy cca 1x za 10-14 dní. Posečenou trávu nechte ležet (mulčování).'), W('Pokud na to bude čas navíc, zarovnejte i okraje podél chodníků a záhonů (hranová seč) – u nízké údržby to není nutné, ale vzhled to zlepší nejvíc ze všeho.')], fert: { key: 'C', dose: 25, action: 'Jediná jarní dávka – na celé jaro a léto to stačí' } },
+      { i: 8, tasks: [D('Přísev prořídlých míst, pokud je potřeba.'), W('Zkontrolujte, jestli se trávník nedá lehce nadzvednout – znamení larev chroustů (ponrav) v kořenech. Pokud ano, řešte biologicky (hlístice) nebo přípravkem proti ponravám registrovaným v ČR pro domácí použití (ověřte na etiketě).')], fert: { key: 'D', dose: 10, action: 'tím letos hnojení končí' } },
       { i: 10, tasks: [D('Poslední seč sezóny, úklid spadaného listí z trávníku.'), D('Listí odklízejte do tří dnů: pod souvislou vrstvou začne trávník žloutnout a hnít.')] },
     ];
   }
@@ -360,7 +378,7 @@
         : '';
     var slopeNote = slope === 'steep' ? ' Na svahu zalévejte pomalu a po menších dávkách, aby voda nestékala bez užitku.' : '';
 
-    var builder = (tier === 'high' || tier === 'representative' || tier === 'sportovni') ? scheduleHigh : tier === 'low' ? scheduleLow : scheduleStandard;
+    var builder = tier === 'sportovni' ? scheduleSport : (tier === 'high' || tier === 'representative') ? scheduleHigh : tier === 'low' ? scheduleLow : scheduleStandard;
     var months = builder();
 
     // Výstup zůstává v přirozeném pořadí od ledna (m.i), jen LABEL měsíce se posune podle výšky -
@@ -394,8 +412,9 @@
     kept.forEach(function (c, i) {
       var desc = String(c.fert.action).replace(/^\d+\.\s*(\(poslední\)\s*)?dávka\s*([-–]\s*)?/i, '').replace(/^Jediná jarní dávka\s*[-–]\s*/i, '');
       var last = i === kept.length - 1, num = (i + 1) + '. ' + (last ? '(poslední) ' : '') + 'dávka';
-      var origKey = c.fert.key, useKey = origKey, forceDose = 0, replacedBy = '';
-      var origN = doseData(origKey, 0, soilMult, c.fert.variant).gPerM2 * FERT[origKey].nPct / 100; // dusík z referenční dávky (stejné množství živiny bez ohledu na značku)
+      var origKey = c.fert.key, useKey = origKey, forceDose = c.fert.dose ? Math.round(c.fert.dose * soilMult) : 0, replacedBy = '';
+      var baseForce = c.fert.dose ? Math.round(c.fert.dose * soilMult) : 0;
+      var origN = doseData(origKey, 0, soilMult, c.fert.variant, undefined, baseForce).gPerM2 * FERT[origKey].nPct / 100; // dusík z referenční dávky (stejné množství živiny bez ohledu na značku)
       if ((avoid.P && FERT[origKey].hasP) || (avoid.K && FERT[origKey].hasK)) {
         // rozbor půdy: nehromadit P/K -> dusíkaté bez P a K se stejným množstvím dusíku
         useKey = 'D'; forceDose = Math.max(1, Math.round(origN / (FERT.D.nPct / 100)));
@@ -405,6 +424,7 @@
       row.when = c.when.charAt(0).toUpperCase() + c.when.slice(1); row.half = c.half;
       row.nGPerM2 = origN;
       row.key = useKey; row.origKey = origKey;
+      if (c.fert.cond) row.condition = c.fert.cond;
       if (replacedBy) row.note = 'Podle rozboru půdy je u vás ' + replacedBy + ' vysoký – proto hnojivo bez ' + (avoid.P && avoid.K ? 'P a K' : avoid.P ? 'fosforu' : 'draslíku') + ' (stejné množství dusíku).';
       fertTable.push(row);
     });

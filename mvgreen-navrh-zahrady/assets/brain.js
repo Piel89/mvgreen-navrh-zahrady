@@ -138,13 +138,13 @@
     }
     if (tier === 'sportovni') {
       // 2026-11-25 (Martin: „odlišíme sportovní od anglického“): sportovní trávník se oslabuje zátěží, ne vzhledem. Důraz na provzdušnění
-      // a rychlý dosev, bez scalpingu a bez hluboké jarní vertikutace. Návrh čeká na Martinovo schválení (dávky hnojení zatím jako u anglického).
+      // a rychlý dosev, bez scalpingu a bez hluboké jarní vertikutace. Hnojení: varianta B (2026-12-01, Martin: „podle toho to uprav“), viz scheduleSport v garden-care.js.
       P.push({ proc: 'propich', freq: '1× za měsíc', when: 'duben–říjen' });
       P.push({ proc: 'vycesani', freq: '5× ročně', when: 'v sezóně, od 10 °C v půdě do září' });
       P.push({ proc: 'vertikutace', freq: '2–3× ročně, lehce', when: spring + ', koncem srpna až v září a podle stavu plsti ještě jednou', note: 'Vždy jen lehce a jedním směrem: hluboký zásah by trávník při zátěži oslabil.' });
       P.push({ proc: 'dute', freq: '2× ročně', when: spring + ' a v září', note: 'U sportovního trávníku se půda utužuje rychle, proto aerifikaci dutými hroty dělejte pravidelně, nejen při utužení.' });
       P.push({ proc: 'pisek', freq: 'po každé aerifikaci (1 t na 100 m²)', when: 'hned po zásahu' });
-      P.push({ proc: 'dosev', freq: '2–3× ročně + po zátěži', when: 'jaro po prvním sečení, září a podle poškození', note: 'Poškozená místa po náročném víkendu nebo zápase dosejte co nejdřív (15–25 g osiva na m², na holá místa víc).' });
+      P.push({ proc: 'dosev', freq: '2–3× ročně + po zátěži', when: 'jaro po prvním sečení, září a podle poškození', note: 'Poškozená místa po náročném víkendu nebo zápase dosejte co nejdřív (20–30 g osiva na m², nejlépe jílek vytrvalý a lipnice luční, na holá místa víc).' });
     } else if (hi) {
       P.push({ proc: 'propich', freq: '1× za měsíc', when: 'duben–říjen' });
       P.push({ proc: 'vycesani', freq: '5× ročně', when: 'v sezóně, od 10 °C v půdě do září' });
@@ -187,6 +187,8 @@
     var h = num(a.mowHeightCm);
     if (h > 0) mow.unshift('Vaše výška sečení: ' + String(h).replace('.', ',') + ' cm – sekejte, když tráva doroste zhruba na ' + String(Math.round(h * 1.5 * 10) / 10).replace('.', ',') + ' cm; v horku nechte o 1–2 cm víc.');
     if (a.mower && KB.MOW.mowerNote[a.mower]) mow.push(KB.MOW.mowerNote[a.mower]);
+    // 2026-12-01 (návrh z 25. 11., Martin: „podle toho to uprav“): u rodinného trávníku a nízké údržby mulčování šetří část dusíku
+    if ((a.tier === 'standard' || a.tier === 'low') && a.mower !== 'robot') mow.push('Mimo dobu květu lipnice roční posečenou trávu nechte ležet (mulčování): vrací trávníku část dusíku a ušetří hnojivo. Když je trávy najednou moc a zůstávají chuchvalce, seberte ji do koše.');
     var water = a.irrigation === 'none' ? [KB.WATER.none].concat(KB.WATER.rules.slice(1)) : KB.WATER.rules.slice();
     var keys = {};
     (a.problems || []).forEach(function (p) { keys[p] = 1; (PROB_MAP[p] || []).forEach(function (k) { keys[k] = 1; }); });
@@ -322,7 +324,7 @@
     if (goal === 'english') {
       if (a.irrigation === 'none') {
         recommendedTier = 'standard';
-        warnings.push(msg('R1', 'high', 'Anglický trávník bez závlahy: vysoké dávky dusíku (≈ 35 g/m² za rok) bez vody trávník v suchu spíš poškodí a v létě stejně zežloutne. Doporučujeme běžný rodinný režim, nebo anglický jen se závlahou.'));
+        warnings.push(msg('R1', 'high', 'Anglický trávník bez závlahy: vysoké dávky dusíku (' + (a.tier === 'sportovni' ? '≈ 22' : '≈ 35') + ' g/m² za rok) bez vody trávník v suchu spíš poškodí a v létě stejně zežloutne. Doporučujeme běžný rodinný režim, nebo anglický jen se závlahou.'));
       } else if (!a.irrigation) missing.push('irrigation');
       var mpw = num(a.mowPerWeek);
       if (mpw >= 0 && mpw < 1) {
