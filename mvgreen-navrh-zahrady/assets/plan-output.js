@@ -10,7 +10,7 @@
   var MONF = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
   var KNAME = { K: 'Draslíkové', N: 'Rychlé dusíkaté', C: 'Celoroční vyvážené', D: 'Dusíkaté bez P a K' };
   var KLOOK = { K: 'draslíkové', N: 'rychlé dusíkaté', C: 'vyvážené', D: 'dusíkaté bez P a K' };
-  var S = { month: new Date().getMonth(), heat: false, tbl: false, mow: null, done: {} };
+  var S = { month: new Date().getMonth(), wk: (function () { var mm = new Date().getMonth(); return mm >= 5 && mm <= 7 ? 'summer' : 'spring'; })(), tbl: false, mow: null, done: {} };
   try { var sv = JSON.parse(localStorage.getItem('mvgSeasonDone') || '{}'); if (sv && typeof sv === 'object') S.done = sv; } catch (e) {}
   var X = null; // poslední kontext
 
@@ -36,7 +36,7 @@
       '<div class="pv-card" id="pv-n"><div class="pv-hd"><div><span class="eyebrow">Hnojení v číslech</span><h3>Kolik dusíku dostane trávník</h3><p class="muted pv-small" id="pvNSub"></p></div><button class="pv-link" type="button" id="pvTblBtn" aria-pressed="false">Zobrazit tabulku</button></div>' +
       '<svg id="pvChart" role="img" aria-label="Sloupcový graf: dusík na jednu dávku po měsících"></svg><div class="pv-tablewrap" id="pvTable" hidden></div></div>' +
       '<div class="pv-card" id="pv-shop"><div><span class="eyebrow">Nákup</span><h3>Co koupit na celý rok</h3><p class="muted pv-small">Značku a obchod si vyberete sami, rozhoduje složení na obalu.</p></div><div id="pvShop" class="pv-shop"></div></div>' +
-      '<div class="pv-card" id="pv-w"><div class="pv-hd"><div><span class="eyebrow">Voda</span><h3>Kolik zalévat</h3></div><button class="pv-tog" type="button" id="pvHeat" aria-pressed="false"><i></i>Tropické vedro</button></div>' +
+      '<div class="pv-card" id="pv-w"><div class="pv-hd"><div><span class="eyebrow">Voda</span><h3>Kolik zalévat</h3></div><div class="pv-segs" role="group" aria-label="Období"><button class="pv-tog" type="button" data-wk="spring" aria-pressed="false"><i></i>Jaro a podzim</button><button class="pv-tog" type="button" data-wk="summer" aria-pressed="false"><i></i>Léto</button><button class="pv-tog" type="button" data-wk="heat" aria-pressed="false"><i></i>Tropické vedro</button></div></div>' +
       '<div class="pv-water"><div><div class="pv-tank" id="pvTank"></div><p class="muted pv-small">Pruh ukazuje týdenní množství vody v litrech na m² (včetně deště). Šrafovaná oblast je rozpětí, které uvádějí zdroje.</p></div><div class="pv-facts" id="pvWFacts"></div></div></div>' +
       '<div class="pv-card" id="pv-m"><div><span class="eyebrow">Sečení</span><h3>Kdy sekat a kolik ukrojit</h3></div>' +
       '<div class="pv-mow"><div><label for="pvMowH" class="pv-lab">Výška, na kterou chcete trávník mít</label><div class="pv-range"><input id="pvMowH" type="range" min="1.5" max="8" step="0.1"><span class="pv-val" id="pvMowVal"></span></div><div class="pv-facts" id="pvMowFacts" style="margin-top:12px"></div></div><svg id="pvBlades" viewBox="0 0 320 260" role="img" aria-label="Schéma stébla a výšky sečení"></svg></div></div>' +
@@ -59,12 +59,12 @@
     $('pvScore').innerHTML = '<div><b>' + rows.length + '×</b><span>hnojení za rok</span></div><div><b>' + fmt(kg, 1) + ' kg</b><span>hnojiva na vašich ' + fmt(X.area, 0) + ' m²</span></div><div><b>' + fmt(nYear, 0) + ' g</b><span>dusíku na m² za rok</span></div>';
     var m = new Date().getMonth(), nx = rows.filter(function (d) { return dm(d) >= m; })[0] || rows[0];
     var types = {}; rows.forEach(function (d) { types[d.key || 'C'] = 1; });
-    var lw = S.heat ? 30 : 20, m3 = lw * X.area / 1000;
+    var m3s = fmt(20 * X.area / 1000, 1) + '–' + fmt(25 * X.area / 1000, 1);
     $('pvIntroP').textContent = 'Tento plán je sestavený jen pro vaši zahradu' + (p.place ? ' v obci ' + p.place : '') + ' (' + fmt(X.area, 0) + ' m², ' + String(r.tierLabel).toLowerCase() + '). Odpovědi, ze kterých vychází, vidíte v pasu trávníku. Nemusíte nic počítat, všechna čísla jsou přepočítaná na vaši plochu.';
     var it = [
       ['Zjistěte, co je na řadě', 'Karta Tento týden vám řekne, co dělat právě teď. Nejbližší hnojení: <b>' + MONF[dm(nx)] + '</b>, ' + esc(KLOOK[nx.key || 'C']) + ', ' + fmt(nx.doseG, 0) + ' g/m².'],
       ['Nakupte hnojivo', 'Na celý rok asi <b>' + fmt(kg, 1) + ' kg</b> ' + (Object.keys(types).length === 1 ? 'v 1 typu' : 've ' + Object.keys(types).length + ' typech') + '. Značku si vyberete sami, rozhoduje složení na obalu.'],
-      ['Nastavte zálivku', 'Zhruba <b>' + lw + ' l/m² týdně</b> ve dvou zálivkách brzy ráno. Na vašich ' + fmt(X.area, 0) + ' m² je to asi ' + fmt(m3, 1) + ' m³ vody.'],
+      ['Nastavte zálivku', 'Na jaře a na podzim <b>10–15 l/m² týdně</b> v 1–2 zálivkách, v létě <b>20–25 l/m²</b> ve 2–3 zálivkách, vždy brzy ráno. V létě je to na vašich ' + fmt(X.area, 0) + ' m² asi ' + m3s + ' m³ vody týdně. Hlavní je trávník pozorovat: sytě zelený = dost.'],
       ['Odškrtávejte', 'Dole je seznam úkolů pro vaši sezónu. Hotové odškrtnete a kroužek ukáže, kolik už máte za sebou.']];
     $('pvSteps').innerHTML = it.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('');
   }
@@ -176,14 +176,17 @@
   }
 
   function drawWater() {
-    var l = S.heat ? 30 : 20, max = 45, pc = function (x) { return x / max * 100; };
-    $('pvTank').innerHTML = '<div class="pv-scale"><div class="pv-band2" style="left:' + pc(20) + '%;width:' + pc(20) + '%"></div><div class="pv-fill" data-l="' + l + ' l/m²" style="width:' + pc(l) + '%"></div></div>' +
+    // Martin 2026-12-01 (vlastní praxe): jaro a podzim 10–15 l/m² týdně v 1–2 zálivkách, léto 20–25 l ve 2–3, tropy i víc; vždy sledovat trávník.
+    var W = { spring: { lo: 10, hi: 15, n: '1–2×', note: 'týdně, déšť se počítá' }, summer: { lo: 20, hi: 25, n: '2–3×', note: 'týdně, déšť se počítá' }, heat: { lo: 30, hi: 30, n: '2–3×', note: 'týdně, v extrému obden, menšími dávkami po 10–15 l/m²' } }[S.wk] || { lo: 10, hi: 15, n: '1–2×', note: 'týdně' };
+    var max = 45, pc = function (x) { return x / max * 100; }, lab = W.lo === W.hi ? W.lo + ' l/m²' : W.lo + '–' + W.hi + ' l/m²';
+    $('pvTank').innerHTML = '<div class="pv-scale">' + (W.lo !== W.hi ? '<div class="pv-band2" style="left:' + pc(W.lo) + '%;width:' + pc(W.hi - W.lo) + '%"></div>' : '') + '<div class="pv-fill" data-l="' + lab + '" style="width:' + pc(W.hi) + '%"></div></div>' +
       [0, 10, 20, 30, 40].map(function (t) { return '<span class="pv-t" style="left:' + pc(t) + '%">' + t + '</span>'; }).join('');
-    var tot = l * X.area / 1000, irr = X.prof.irrKey;
-    $('pvWFacts').innerHTML = '<div class="pv-fact"><b>' + fmt(tot, 1) + ' m³</b><span>vody týdně na ' + fmt(X.area, 0) + ' m² (asi ' + fmt(tot * 1000 / (S.heat ? 3 : 2), 0) + ' l při každé zálivce)</span></div>' +
-      '<div class="pv-fact"><b>' + (S.heat ? '2–3×' : '2×') + '</b><span>týdně, ' + (S.heat ? 'v extrému obden, menšími dávkami po 10–15 l/m²' : 'vždy po ~10 l/m²') + '</span></div>' +
+    var irr = X.prof.irrKey, tot = W.lo === W.hi ? fmt(W.lo * X.area / 1000, 1) : fmt(W.lo * X.area / 1000, 1) + '–' + fmt(W.hi * X.area / 1000, 1);
+    $('pvWFacts').innerHTML = '<div class="pv-fact"><b>' + tot + ' m³</b><span>vody týdně na ' + fmt(X.area, 0) + ' m²</span></div>' +
+      '<div class="pv-fact"><b>' + W.n + '</b><span>' + W.note + '</span></div>' +
       '<div class="pv-fact"><b>5–7 h</b><span>brzy ráno. Večer podporuje plísně.</span></div>' +
       '<div class="pv-fact"><b>10–15 cm</b><span>vlhká půda po zálivce = dost (vykopněte kousek drnu)</span></div>' +
+      '<p class="pv-note">Jsou to doporučení. Trávník pozorujte: sytě zelený je v pořádku, když žloutne, přidejte vodu, a když se objevují plísně nebo je pořád mokro, ubírejte. Každý trávník a půda jsou jiné.</p>' +
       (irr === 'none' ? '<p class="pv-note w">Uvedli jste, že nezaléváte. Bez vody v suchu trávník žloutne a hnojení v létě vynechejte (viz dávky v kalendáři).</p>' : '');
   }
 
@@ -223,7 +226,7 @@
     var mh = X.r.plan && X.r.plan.mowHeight && X.r.plan.mowHeight.min; if (!S.mow || ctx.resetMow) S.mow = mh || 3;
     $('pvMowH').value = S.mow;
     drawTop(); drawNow(); drawRibbon(); drawDetail(); drawChart(); drawShop(); drawWater(); drawMow(); drawSeason();
-    var hb = $('pvHeat'); hb.setAttribute('aria-pressed', S.heat); hb.onclick = function () { S.heat = !S.heat; hb.setAttribute('aria-pressed', S.heat); drawWater(); drawTop(); };
+    Array.prototype.forEach.call(document.querySelectorAll('#pv-w [data-wk]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-wk') === S.wk); b.onclick = function () { S.wk = b.getAttribute('data-wk'); Array.prototype.forEach.call(document.querySelectorAll('#pv-w [data-wk]'), function (x) { x.setAttribute('aria-pressed', x === b); }); drawWater(); }; });
     // Posuvník sečení: krok 0,1 cm a překreslení nejvýš jednou za snímek, aby na mobilu netrhal (Martin 2026-11-24: "na mobilu se to seká, není to plynulé").
     var mowRaf = 0;
     $('pvMowH').oninput = function (e) {

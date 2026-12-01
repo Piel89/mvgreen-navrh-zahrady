@@ -333,6 +333,7 @@ body:has(#mvg-plan){overflow-x:hidden}
 .mvg-plan .pv-bagkg{font-family:var(--f-d);font-weight:400;font-size:19px}
 .mvg-plan .pv-what{font-size:14px;color:#d0d9cd}.mvg-plan .pv-what summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--lime)}
 @container (max-width:520px){.mvg-plan .pv-bagrow{grid-template-columns:1fr auto}.mvg-plan .pv-bagrow .pv-bagbar{grid-column:1/-1;order:3}}
+.mvg-plan .pv-segs{display:flex;flex-wrap:wrap;gap:8px}
 .mvg-plan .pv-tog{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);border-radius:999px;padding:6px 14px 6px 8px;font:600 14px var(--f-b);cursor:pointer}
 .mvg-plan .pv-tog i{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
 .mvg-plan .pv-tog i::after{content:"";position:absolute;inset:2px auto 2px 2px;width:16px;border-radius:50%;background:var(--fg);transition:transform .2s}

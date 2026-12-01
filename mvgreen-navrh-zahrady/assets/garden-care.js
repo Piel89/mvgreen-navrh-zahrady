@@ -190,7 +190,7 @@
   var PROBLEM_NOTES = {
     moss: 'Mech bývá příznak stínu, utužené nebo podmáčené půdy, slabé výživy nebo kyselé půdy – nechte si udělat rozbor půdy a řešte příčinu. Železo mech jen hubí a trávu zazelení, návratu mechu ale nezabrání (Clemson); stopové železo v běžném hnojivu na mech nestačí.',
     weeds: 'Dvouděložné plevele (jetel, pampeliška apod.) jde ručně vytrhávat, nebo použít herbicid registrovaný v ČR pro neprofesionální uživatele (ověřte na etiketě) – ideálně v květnu/červnu; odstup od hnojení a sečení řiďte etiketou přípravku.',
-    bare: 'Na holá a řídká místa počítejte s přísevem při podzimní regeneraci – cca 15-25 g osiva/m², zapravit hráběmi max. 0,5 cm hluboko a první 2 týdny udržovat povrch trvale vlhký.',
+    bare: 'Na holá a řídká místa počítejte s přísevem při podzimní regeneraci – cca 15-25 g osiva/m², zapravit hráběmi max. 0,5 cm hluboko a povrch udržovat pořád vlhký (krátce a často, aspoň 5× denně 5–8 minut), dokud tráva nevzejde.',
     snowmold: 'Loni jste měli plíseň sněžnou – po polovině září proto nepoužívejte silné rychlé dusíkaté hnojivo (pozdní vysoký dusík plíseň zhoršuje), dávky snižte a dejte přednost pomalu působícímu hnojivu, pravidelně hrabejte spadané listí a strniště před zimou nenechávejte vyšší než 5 cm.',
     compaction: 'Utužená půda nebo voda, která se drží na povrchu: letos doporučujeme aerifikaci dutými hroty, i kdyby ji zvolená úroveň péče jinak nevyžadovala – jinak kořeny nemají dost vzduchu a trávník se nezlepší.',
   };

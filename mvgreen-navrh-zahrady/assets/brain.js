@@ -133,7 +133,7 @@
     var compact = has(a.problems, 'compaction') || a.soil === 'clay', thatch = has(a.problems, 'thatch');
     var P = [];
     if (a.age === 'new') {
-      P.push({ proc: 'dosev', freq: 'podle potřeby', when: 'holá místa koncem srpna až v září', note: 'První rok jen sečení a dosev holých míst; vertikutaci ne dřív než za rok (Martin). Trávník nechte dorůst asi do 10 cm a pak zkracujte vždy o třetinu.' });
+      P.push({ proc: 'dosev', freq: 'podle potřeby', when: 'holá místa koncem srpna až v září', note: 'První rok jen sečení a dosev holých míst; vertikutaci ne dřív než za rok. Trávník nechte dorůst asi do 10 cm a pak zkracujte vždy o třetinu.' });
       return P;
     }
     if (tier === 'sportovni') {
@@ -198,18 +198,18 @@
   // ===== Ověření postupů (zobrazuje se zákazníkovi u návodu – „působí ověřeně“, Martin 2026-11-16) =====
   var VERIFIED = {
     propich: 'Praxe MVGreen (1× za měsíc). Univerzity uvádějí jádrovou aerifikaci 1× ročně; plné hroty proti utužení fungují hůř (Kansas State), berte je jako doplněk.',
-    vycesani: 'Praxe MVGreen (anglický trávník 1× za 2 měsíce); v univerzitních doporučeních pro domácí trávník není.',
+    vycesani: 'Praxe MVGreen (anglický trávník 5× ročně, u robotické sekačky každý měsíc); v univerzitních doporučeních pro domácí trávník není.',
     vertikutace: 'Univerzity (Idaho, Utah State, UC IPM) radí hlavně konec srpna–září, jaro jako záloha; 2–3× ročně je praxe MVGreen.',
     dute: 'Univerzitní doporučení (Kansas State, Ohio State, University of Nebraska) a praxe českých profesionálních trávníkářů.',
     pisek: 'Praxe českých profesionálních trávníkářů a doporučení LSU AgCenter a USGA.',
     dosev: 'Univerzitní doporučení (University of Illinois Extension) a praxe MVGreen.',
-    scalping: 'Praxe MVGreen (Martin 2026-11-23): nízká seč jen před vertikutací nebo aerifikací, jinak vždy nejvýš o třetinu stébla.',
+    scalping: 'Praxe MVGreen: nízká seč jen před vertikutací nebo aerifikací, jinak vždy nejvýš o třetinu stébla.',
   };
   // Množství materiálu na plochu zákazníka (ověřená čísla – znalostní báze §15)
   function amounts(proc, areaM2) {
     var a = Number(areaM2) || 0, kg = function (x) { return String(Math.round(x * 10) / 10).replace('.', ','); };
     if (!a) return '';
-    if (proc === 'pisek') return 'Na vašich ' + a + ' m²: po aerifikaci dutými hroty asi ' + kg(a * 10) + ' kg písku, při lehkém pískování nejvýš ' + kg(a * 5) + ' kg.';
+    if (proc === 'pisek') return 'Na vašich ' + a + ' m²: po aerifikaci dutými hroty asi ' + kg(a * 10) + ' kg písku, při vertikutaci jen malé množství na jemné dorovnání.';
     if (proc === 'dosev') return 'Na vašich ' + a + ' m²: ' + kg(a * 0.015) + '–' + kg(a * 0.025) + ' kg osiva (15–25 g/m²).';
     return '';
   }
