@@ -141,7 +141,7 @@ function render(){
   if(K){var lis=function(a){return '<ul>'+a.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'};
     h+='<section class="pcard" id="p-seceni"><div class="phead"><span class="eyebrow">'+eb(4,'Sečení a zálivka')+'</span><h3>Pravidla, která drží trávník hustý</h3></div>';
     if(K.newLawn&&unlocked)h+='<div class="keys"><h4>Nový trávník</h4>'+lis(K.newLawn)+'</div>';
-    h+=unlocked?'<div class="two-col"><div><h4>Sečení</h4>'+lis(K.mow)+'</div><div><h4>Zálivka</h4>'+lis(K.water.concat([K.newSeed]))+'</div></div>':lock('Pravidla sečení a zálivky pro váš trávník');
+    h+=unlocked?'<div class="two-col"><div><h4>Sečení</h4>'+lis(K.mow)+'</div><div><h4>Zálivka</h4>'+lis(K.newSeed?K.water.concat([K.newSeed]):K.water)+'</div></div>':lock('Pravidla sečení a zálivky pro váš trávník');
     h+='</section>';
     // 6) Problémy
     var prob=function(p){return '<details class="prob"><summary>'+esc(p.name)+'</summary><dl><dt>Kdy</dt><dd>'+esc(p.when)+'</dd><dt>Jak poznat</dt><dd>'+esc(p.sign)+'</dd><dt>Prevence</dt><dd>'+esc(p.prevent)+'</dd><dt>Co dělat</dt><dd>'+esc(p.fix)+'</dd></dl></details>'};

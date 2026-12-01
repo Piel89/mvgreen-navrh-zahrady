@@ -30,7 +30,7 @@
     mowerNote: {
       reel: 'Vřetenová sekačka stříhá jako nůžky a jde nízko – nejlepší pro jemné kostřavy a anglický trávník.',
       rotary: 'Rotační sekačka: jemné kostřavy nesnesou nízký střih, držte vyšší výšku.',
-      robot: 'Robotická sekačka seče často a málo – vhodné pomalu rostoucí druhy; trávník vyčesávejte častěji (ideálně co 14 dní), jinak se tvoří plsť. Pomůže i přípravek na rozklad plsti (enzymy).',
+      robot: 'Robotická sekačka seče často a málo a posečenou trávu nesbírá, jen ji mulčuje – vhodné pomalu rostoucí druhy; trávník vyčesávejte každý měsíc, jinak se tvoří plsť. Pomůže i přípravek na rozklad plsti (enzymy).',
     },
   };
 
@@ -39,17 +39,20 @@
     rules: [
       // Martin 2026-11-16 (vlastní praxe): běžné počasí 10 l/m² týdně, v tropech 15 l/m² týdně, když trávník pořád strádá, přidat; brzy ráno 5–7 h, 2× týdně, v extrémním počasí obden, při žloutnutí přidat.
       // 2026-11-19/20 Martin: „zálivku zvyš“ (průzkum zdrojů: CZ 20–40 l/m² týdně, medián ≈ 27; na jednu zálivku medián 12,5 l) -> 20 / 30 l, ve 2 zálivkách po ~10 l.
-      'Za běžného počasí zhruba 20 litrů na m² za týden (2 zálivky po asi 10 litrech), v tropických dnech 30 litrů na m² za týden (včetně deště). Sledujte trávník – když pořád žloutne nebo vadne, přidejte.',
+      // Martin 2026-12-01 (vlastní praxe, tabulka podle období): jaro a podzim 10–15 l/m² týdně v 1–2 zálivkách, léto 20–25 l a víc ve 2–3 zálivkách; vždy sledovat trávník (sytě zelený / žloutne / plísně), vše jsou jen doporučení.
+      'Orientační množství na m² za týden (včetně deště): na jaře a na podzim 10–15 litrů ve 1–2 zálivkách, v létě 20–25 litrů ve 2–3 zálivkách, v tropických dnech i víc (kolem 30 litrů).',
+      'Hlavní je trávník pozorovat. Má být sytě zelený: když žloutne nebo vadne, přidejte vodu, když se objevují plísně nebo je pořád mokro, ubírejte. Každý trávník a každá půda jsou jiné, všechna čísla jsou jen doporučení a majitel si je musí ověřit na svém trávníku.',
       'Zalévejte brzy ráno, nejlépe mezi 5. a 7. hodinou. Večerní a odpolední zálivka podporuje plísně.',
-      'Běžně 2× týdně, v extrémním horku a suchu až obden (menší dávky po 10–15 litrech). Déšť se počítá – po vydatném dešti zálivku vynechte.',
+      'V extrémním horku a suchu klidně obden (menší dávky po 10–15 litrech). Déšť se počítá – po vydatném dešti zálivku vynechte.',
       'Chcete-li vědět, jestli je zálivka dost: po zálivce vykopněte kousek drnu – půda má být vlhká do 10–15 cm. Nebo šlápněte na trávník: když se stébla nevzpřímí, chce vodu.',
       'Vydatně a méně často je lepší než každý den trochu: kořeny jdou hlouběji a méně se daří lipnici roční.',
-      'Netrapte trávník stálou vlhkostí: krátké časté zálivky (třeba 3 minuty ráno a 3 večer) smočí jen povrch, ke kořenům se voda nedostane a podporují plísně. Automatickou závlahu nechte seřídit na delší a řidší zálivky.',
+      'U zavedeného trávníku netrapte stálou vlhkostí (u právě zasetého trávníku to platí obráceně): krátké časté zálivky (třeba 3 minuty ráno a 3 večer) smočí jen povrch, ke kořenům se voda nedostane a podporují plísně. Automatickou závlahu nechte seřídit na delší a řidší zálivky.',
       'Kolik vám zálivka dává, změříte plechovkou nebo kelímkem postaveným na trávníku.',
       'Na svahu a utužených místech zalévejte po menších dávkách, ať voda nestéká; předtím pomůže propíchnout.',
     ],
     none: 'Bez zálivky trávník v létě zežloutne a zastaví růst. Je to obranná reakce, po dešti se zazelená. V té době nehnojte a nesekejte nakrátko.',
-    newSeed: 'Po výsevu a dosevu udržujte povrch stále vlhký: krátká zálivka 2–3× denně asi 10 dní, pak postupně přejděte na vydatnější a řidší.',
+    // Martin 2026-12-01: po výsevu nejde o množství vody, ale o stále vlhký povrch; zalévat do hloubky není třeba, aspoň 5× denně 5–8 minut.
+    newSeed: 'Právě zasetý trávník: aby semena začala klíčit, nejde o množství vody, ale o to, aby povrch zůstal pořád vlhký a semena nevyschla. Do hloubky zalévat nemusíte. Zalévejte krátce a často: aspoň 5× denně zhruba 5–8 minut, rovnoměrně přes den. Dlouhé a řidší zálivky z pravidel výše platí až pro vzešlý a zapojený trávník.',
   };
 
   /**

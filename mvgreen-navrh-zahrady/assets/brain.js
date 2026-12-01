@@ -90,10 +90,10 @@
       steps: ['Den předem vydatně zalijte – půda má být vlhká, ne rozbahněná.', 'Těsně před aerifikací posekejte nízko (jediná výjimka z pravidla třetiny).', 'Aerifikujte do hloubky 5–8 cm s rozestupem 5–8 cm. Slabší stroj projeďte dvakrát, podruhé křížem.', 'Vytažené špunty nechte oschnout a shrabejte (nebo rozdrťte a zameťte zpět).', 'Do 1–2 dnů pískujte (viz pískování) a případně dosejte.', '2–3 týdny trávník nezatěžujte.'],
       avoid: 'V létě ve vedru, na zmrzlé nebo podmáčené půdě, u nového trávníku v prvním roce.' },
     pisek: { title: 'Pískování (top dressing)', tools: 'Křemičitý písek jemné zrnitosti (nejlépe 0,1–0,5 mm), kolečko, lopata, koště nebo vlečná síť.', why: 'Zlepšuje půdu, vyrovnává drobné nerovnosti a drží otvory po aerifikaci otevřené.',
-      steps: ['Kupte křemičitý písek jemné zrnitosti, nejlépe kolem 0,1–0,5 mm: dobře zapadne mezi stébla i do otvorů po aerifikaci. Hrubší písek (do 2 mm) jde také, hůř se ale zapravuje a hrubá zrna zůstávají na povrchu a otupují nože sekačky. Písek má být čistý, bez prachu, jílu a kamínků; stavební písek ze stavebnin se na trávník nehodí. Na větší plochu se vyplatí koupit volně ložený písek v pískovně nebo u dodavatele štěrků a písků.', 'Množství: po aerifikaci dutými hroty asi 10 kg/m² (100 m² ≈ 1 tuna). Jinak jen lehce, nejvýš asi 5 kg/m² (vrstva 3–4 mm).', 'Rozhrňte ho na suchý trávník.', 'Zameťte do otvorů a mezi stébla, stébla musí zůstat vidět.', 'Zalijte.'],
+      steps: ['Kupte křemičitý písek jemné zrnitosti, nejlépe kolem 0,1–0,5 mm: dobře zapadne mezi stébla i do otvorů po aerifikaci. Hrubší písek (do 2 mm) jde také, hůř se ale zapravuje a hrubá zrna zůstávají na povrchu a otupují nože sekačky. Písek má být čistý, bez prachu, jílu a kamínků; stavební písek ze stavebnin se na trávník nehodí. Hotový sušený písek v pytlích koupíte ve stavebninách, vychází ale draho. Na větší plochu je levnější volně ložený písek z pískovny nebo od dodavatele písků a štěrků; před cestou raději zavolejte, jestli ho mají skladem.', 'Množství: po aerifikaci dutými hroty asi 1 tuna na 100 m² (10 kg/m²). Při vertikutaci jde jen o jemné dorovnání povrchu a zapravení písku do trávníku, tam stačí malé množství.', 'Rozhrňte ho na suchý trávník.', 'Zameťte do otvorů a mezi stébla, stébla musí zůstat vidět.', 'Zalijte.'],
       avoid: 'Silnou vrstvu najednou – lépe méně a častěji.' },
     dosev: { title: 'Dosev', tools: 'Travní osivo stejného typu jako trávník, rozmetadlo, hrábě.', why: 'Zahustí trávník a zaplní holá místa, než je zaroste plevel.',
-      steps: ['Dosévejte hned po vertikutaci do kříže nebo po aerifikaci, kdy semena zapadnou do půdy.', 'Pohnojte startovacím hnojivem s vyšším obsahem fosforu (dávka podle obalu) – místo běžné dávky z plánu v tom měsíci.', 'Množství 15–25 g osiva na m² (řiďte se obalem), na holá místa víc.', 'Osivo rozhoďte rozmetadlem ve dvou směrech do kříže.', 'Lehce zahrabejte nebo zasypte tenkou vrstvou písku, nejvýš 0,5 cm.', 'Prvních asi 10 dní udržujte povrch stále vlhký: krátká zálivka 2–3× denně.', 'Jílek vzejde za 7–10 dní, kostřavy za 2–3 týdny. 2–3 týdny po trávníku nechoďte.'],
+      steps: ['Dosévejte hned po vertikutaci do kříže nebo po aerifikaci, kdy semena zapadnou do půdy.', 'Pohnojte startovacím hnojivem s vyšším obsahem fosforu (dávka podle obalu) – místo běžné dávky z plánu v tom měsíci.', 'Množství 15–25 g osiva na m² (řiďte se obalem), na holá místa víc.', 'Osivo rozhoďte rozmetadlem ve dvou směrech do kříže.', 'Lehce zahrabejte nebo zasypte tenkou vrstvou písku, nejvýš 0,5 cm.', 'Aby semena začala klíčit, udržujte povrch pořád vlhký. Nejde o množství vody ani o zálivku do hloubky: zalévejte krátce a často, aspoň 5× denně zhruba 5–8 minut, nejméně do vzejití.', 'Jílek vzejde za 7–10 dní, kostřavy za 2–3 týdny. 2–3 týdny po trávníku nechoďte.'],
       avoid: 'V létě ve vedru (mladá tráva se uvaří) a pozdě na podzim, kdy už nestihne zesílit. Na jaře osivo nevysévejte dřív než v dubnu po prvním sečení: v chladné půdě leží bez užitku.' },
     scalping: { title: 'Scalping (velmi nízká seč před vertikutací nebo aerifikací)', tools: 'Sekačka s nízkým nastavením a košem (vřetenová sekačka jde nejníž).', why: 'Odstraní starou hmotu, plsť a slabé přerostlé části. Je to první krok velké podzimní regenerace.',
       steps: ['Jen u zaběhlého anglického nebo sportovního trávníku, při velké regeneraci koncem srpna až v září.', 'Velmi nízká seč (scalping) se dělá jen těsně před vertikutací nebo aerifikací, nikdy samostatně. Jinak sekejte vždy tak, aby se najednou ubralo nejvýš třetinu stébla.', 'Před vertikutací nebo aerifikací posekejte nízko, na nejnižší výšku, kterou vaše sekačka dovolí.', 'Veškerou hmotu posbírejte.', 'Hned pokračujte: aerifikace dutými hroty (u utužené půdy), vertikutace do kříže, shrabání, hnojení, dosev, pískování.', '2–3 týdny bude trávník vypadat hůř.'],
@@ -140,24 +140,24 @@
       // 2026-11-25 (Martin: „odlišíme sportovní od anglického“): sportovní trávník se oslabuje zátěží, ne vzhledem. Důraz na provzdušnění
       // a rychlý dosev, bez scalpingu a bez hluboké jarní vertikutace. Návrh čeká na Martinovo schválení (dávky hnojení zatím jako u anglického).
       P.push({ proc: 'propich', freq: '1× za měsíc', when: 'duben–říjen' });
-      P.push({ proc: 'vycesani', freq: '1× za 2 měsíce', when: 'v sezóně, od 10 °C v půdě do září' });
-      P.push({ proc: 'vertikutace', freq: '1× ročně, lehce', when: 'koncem srpna až v září', note: 'Na jaře hlubokou vertikutaci nedělejte: oslabený trávník by zátěž nezvládl. Stačí vyčesání.' });
+      P.push({ proc: 'vycesani', freq: '5× ročně', when: 'v sezóně, od 10 °C v půdě do září' });
+      P.push({ proc: 'vertikutace', freq: '2–3× ročně, lehce', when: spring + ', koncem srpna až v září a podle stavu plsti ještě jednou', note: 'Vždy jen lehce a jedním směrem: hluboký zásah by trávník při zátěži oslabil.' });
       P.push({ proc: 'dute', freq: '2× ročně', when: spring + ' a v září', note: 'U sportovního trávníku se půda utužuje rychle, proto aerifikaci dutými hroty dělejte pravidelně, nejen při utužení.' });
-      P.push({ proc: 'pisek', freq: 'po každé aerifikaci (~10 kg/m²)', when: 'hned po zásahu' });
+      P.push({ proc: 'pisek', freq: 'po každé aerifikaci (1 t na 100 m²)', when: 'hned po zásahu' });
       P.push({ proc: 'dosev', freq: '2–3× ročně + po zátěži', when: 'jaro po prvním sečení, září a podle poškození', note: 'Poškozená místa po náročném víkendu nebo zápase dosejte co nejdřív (15–25 g osiva na m², na holá místa víc).' });
     } else if (hi) {
       P.push({ proc: 'propich', freq: '1× za měsíc', when: 'duben–říjen' });
-      P.push({ proc: 'vycesani', freq: '1× za 2 měsíce', when: 'v sezóně, od 10 °C v půdě do září' });
-      P.push({ proc: 'vertikutace', freq: '2× ročně', when: spring + ' a koncem srpna až v září' });
+      P.push({ proc: 'vycesani', freq: '5× ročně', when: 'v sezóně, od 10 °C v půdě do září' });
+      P.push({ proc: 'vertikutace', freq: '2–3× ročně', when: spring + ', koncem srpna až v září a podle stavu plsti ještě jednou' });
       if (compact) {
         P.push({ proc: 'dute', freq: '1× ročně', when: 'konec srpna–září, při silném utužení i na jaře', note: 'Půda je utužená nebo jílovitá – duté hroty ji postupně zlepší (s pískem).' });
-        P.push({ proc: 'pisek', freq: 'po aerifikaci (~10 kg/m²), lehce i po jarní vertikutaci', when: 'hned po zásahu' });
+        P.push({ proc: 'pisek', freq: 'po aerifikaci (1 t na 100 m²), jemně i po jarní vertikutaci', when: 'hned po zásahu' });
       } else {
-        P.push({ proc: 'pisek', freq: 'lehce po vertikutaci (do ~5 kg/m²)', when: 'hned po zásahu', note: 'Půda není utužená: místo dutých hrotů stačí plné hroty (propichování) a lehké pískování. Duté hroty až když se půda utuží.' });
+        P.push({ proc: 'pisek', freq: 'jemně po vertikutaci (dorovnání, zapravení písku)', when: 'hned po zásahu', note: 'Půda není utužená: místo dutých hrotů stačí plné hroty (propichování) a lehké pískování. Duté hroty až když se půda utuží.' });
       }
       P.push({ proc: 'dosev', freq: '1× ročně + holá místa', when: 'při podzimní regeneraci (konec srpna–září)' });
     } else if (tier === 'standard') {
-      P.push({ proc: 'vertikutace', freq: thatch ? '2× ročně' : '1–2× ročně', when: spring + ', případně i koncem srpna–září' });
+      P.push({ proc: 'vertikutace', freq: '2–3× ročně', when: spring + ', koncem srpna–září a podle stavu plsti ještě jednou' });
       P.push({ proc: 'vycesani', freq: '2× ročně', when: 'jaro (po 10 °C) a podzim' });
       P.push({ proc: 'propich', freq: compact ? '1× za měsíc na utužených místech' : '2–3× ročně', when: 'v sezóně' });
       if (compact) {
@@ -169,6 +169,11 @@
       P.push({ proc: 'vertikutace', freq: thatch ? '1× ročně' : '1× ročně, volitelně', when: 'konec srpna–září, nebo ' + spring });
       if (compact) P.push({ proc: 'propich', freq: '2–3× ročně na utužených místech', when: 'v sezóně' });
       P.push({ proc: 'dosev', freq: 'podle potřeby', when: 'holá místa koncem srpna až v září' });
+    }
+    // Martin 2026-12-01: robotická sekačka bez sběru jen mulčuje, plsť se tvoří rychleji → vyčesání každý měsíc v sezóně.
+    if (a.mower === 'robot') {
+      P = P.filter(function (p) { return p.proc !== 'vycesani'; });
+      P.push({ proc: 'vycesani', freq: '1× za měsíc', when: 'v sezóně, od 10 °C v půdě do září', note: 'Robotická sekačka trávu nesbírá, jen ji mulčuje, plsť se proto tvoří rychleji. Vyčesávejte každý měsíc.' });
     }
     return P;
   }
@@ -187,14 +192,14 @@
     (a.problems || []).forEach(function (p) { keys[p] = 1; (PROB_MAP[p] || []).forEach(function (k) { keys[k] = 1; }); });
     if (has(a.use, 'dog')) keys.dog = 1;
     var mine = KB.PROBLEMS.filter(function (p) { return keys[p.key]; });
-    return { mow: mow, newLawn: a.age === 'new' ? KB.MOW.newLawn : null, water: water, newSeed: KB.WATER.newSeed, myProblems: mine, allProblems: KB.PROBLEMS, tips: KB.SEASON_TIPS };
+    return { mow: mow, newLawn: a.age === 'new' ? KB.MOW.newLawn : null, water: water, newSeed: a.age === 'new' ? KB.WATER.newSeed : null, myProblems: mine, allProblems: KB.PROBLEMS, tips: KB.SEASON_TIPS };
   }
 
   // ===== Ověření postupů (zobrazuje se zákazníkovi u návodu – „působí ověřeně“, Martin 2026-11-16) =====
   var VERIFIED = {
     propich: 'Praxe MVGreen (1× za měsíc). Univerzity uvádějí jádrovou aerifikaci 1× ročně; plné hroty proti utužení fungují hůř (Kansas State), berte je jako doplněk.',
     vycesani: 'Praxe MVGreen (anglický trávník 1× za 2 měsíce); v univerzitních doporučeních pro domácí trávník není.',
-    vertikutace: 'Univerzity (Idaho, Utah State, UC IPM) radí hlavně konec srpna–září, jaro jako záloha; dvakrát ročně je praxe MVGreen u anglického trávníku.',
+    vertikutace: 'Univerzity (Idaho, Utah State, UC IPM) radí hlavně konec srpna–září, jaro jako záloha; 2–3× ročně je praxe MVGreen.',
     dute: 'Univerzitní doporučení (Kansas State, Ohio State, University of Nebraska) a praxe českých profesionálních trávníkářů.',
     pisek: 'Praxe českých profesionálních trávníkářů a doporučení LSU AgCenter a USGA.',
     dosev: 'Univerzitní doporučení (University of Illinois Extension) a praxe MVGreen.',
@@ -223,8 +228,8 @@
     (res.care ? res.care.program : []).forEach(function (p) {
       var t = PROC[p.proc].title, months = [];
       if (p.proc === 'propich') months = /měsíc/.test(p.freq) ? [3, 4, 5, 6, 7, 8, 9] : [4, 6, 8];
-      else if (p.proc === 'vycesani') months = /2 měsíce/.test(p.freq) ? [sp, 6, 8] : [sp, 8];
-      else if (p.proc === 'vertikutace') months = /2×|1–2×/.test(p.freq) ? [sp, 8] : [8];
+      else if (p.proc === 'vycesani') months = /měsíc/.test(p.freq) ? [3, 4, 5, 6, 7, 8, 9].filter(function (m) { return m >= sp; }) : /5×/.test(p.freq) ? [sp, 6, 7, 8, 9] : [sp, 8];
+      else if (p.proc === 'vertikutace') months = /2×|2–3×|1–2×/.test(p.freq) ? [sp, 8] : [8];
       else months = [8]; // scalping, duté hroty, písek, dosev = podzimní regenerace (konec srpna–září)
       months.forEach(function (m) { add(m, { type: 'care', proc: p.proc, title: t, detail: p.freq }); });
     });
@@ -549,7 +554,7 @@
       if (K.myProblems.length) h += '<h4>🩺 Vaše problémy a jak je řešit</h4>' + K.myProblems.map(prob).join('');
       if (K.newLawn) h += '<h4>🌱 Nový trávník</h4><ul>' + K.newLawn.map(li).join('') + '</ul>';
       h += '<details class="mg-brain-more"><summary>✂️ Sečení</summary><ul>' + K.mow.map(li).join('') + '</ul></details>';
-      h += '<details class="mg-brain-more"><summary>💧 Zálivka</summary><ul>' + K.water.map(li).join('') + li(K.newSeed) + '</ul></details>';
+      h += '<details class="mg-brain-more"><summary>💧 Zálivka</summary><ul>' + K.water.map(li).join('') + (K.newSeed ? li(K.newSeed) : '') + '</ul></details>';
       h += '<details class="mg-brain-more"><summary>📅 Návyky během roku</summary><ul>' + K.tips.map(function (t) { return '<li><strong>' + esc(t.when) + ':</strong> ' + esc(t.text) + '</li>'; }).join('') + '</ul></details>';
       h += '<details class="mg-brain-more"><summary>📖 Průvodce chorobami, plevelem a škůdci (' + K.allProblems.length + ')</summary>' + K.allProblems.map(prob).join('') + '</details>';
     }
@@ -590,8 +595,9 @@
     (res && res.care ? res.care.program : []).forEach(function (p) {
       var t = PROC[p.proc].title;
       if (p.proc === 'propich' && /měsíc/.test(p.freq)) [3, 4, 5, 6, 7, 8, 9].forEach(function (m) { mechEv.push([m, 10, t]); });
-      else if (p.proc === 'vycesani' && /2 měsíce/.test(p.freq)) [4, 6, 8].forEach(function (m) { mechEv.push([m, 20, t]); });
-      else if (p.proc === 'vertikutace') { mechEv.push([res.care.spring.month, res.care.spring.day, t + ' (jaro, půda 10 °C)']); if (/2×|1–2×/.test(p.freq)) mechEv.push([7, 25, t + ' (podzim)']); }
+      else if (p.proc === 'vycesani' && /měsíc/.test(p.freq)) [4, 5, 6, 7, 8, 9].forEach(function (m) { mechEv.push([m, 20, t]); });
+      else if (p.proc === 'vycesani' && /5×/.test(p.freq)) [res.care.spring.month, 6, 7, 8, 9].forEach(function (m) { mechEv.push([m, 20, t]); });
+      else if (p.proc === 'vertikutace') { mechEv.push([res.care.spring.month, res.care.spring.day, t + ' (jaro, půda 10 °C)']); if (/2×|2–3×|1–2×/.test(p.freq)) mechEv.push([7, 25, t + ' (podzim)']); }
       else if (p.proc === 'dute') mechEv.push([8, 1, 'Podzimní regenerace: ' + t + ', pískování, dosev']);
       else if (p.proc === 'scalping' && !res.care.program.some(function (q) { return q.proc === 'dute'; })) mechEv.push([8, 1, 'Podzimní regenerace: scalping, vertikutace, dosev, pískování']);
     });

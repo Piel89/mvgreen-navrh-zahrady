@@ -423,9 +423,9 @@
     // 2026-11-25 (Martin): rozhoduje skutečné datum dávky, ne měsíc v tabulce.
     if (isHighTier) notes.push('Termíny v tabulce jsou orientační. Dávku dejte, až to počasí dovolí (suchá tráva, bez mrazu a sněhu). Další dávka je vždy za 4 týdny od skutečné aplikace, ne podle měsíce. Když celý měsíc mrzne, dávka toho měsíce odpadá a nedohání se: dáte-li první dávku například až 4. dubna, další přijde asi za 4 týdny.');
     if (irrigation === 'auto') {
-      notes.push('Automatickou závlahu nastavte za běžného počasí na zhruba 20 l/m² za týden (2 zálivky po ~10 l), v tropech na 30 l/m² za týden; spouštějte brzy ráno mezi 5. a 7. hodinou, běžně 2× týdně a v extrémním horku až obden. Když trávník pořád žloutne, přidejte; po vydatném dešti zálivku vynechte.');
+      notes.push('Automatickou závlahu nastavte orientačně na 10–15 l/m² za týden (1–2 zálivky) na jaře a na podzim a na 20–25 l/m² za týden (2–3 zálivky) v létě, v tropech i víc; spouštějte brzy ráno mezi 5. a 7. hodinou, v extrémním horku až obden. Sledujte trávník: když žloutne, přidejte; když se objevují plísně nebo je pořád mokro, ubírejte; po vydatném dešti zálivku vynechte.');
     } else if (irrigation === 'manual') {
-      notes.push('Zalévejte za běžného počasí zhruba 20 l/m² za týden (2 zálivky po ~10 l), v tropech 30 l/m² za týden, brzy ráno mezi 5. a 7. hodinou, běžně 2× týdně a v extrémním horku až obden. Když trávník pořád žloutne, přidejte; večerní zálivka podporuje plísně.');
+      notes.push('Zalévejte orientačně 10–15 l/m² za týden (1–2 zálivky) na jaře a na podzim a 20–25 l/m² za týden (2–3 zálivky) v létě, v tropech i víc, brzy ráno mezi 5. a 7. hodinou, v extrémním horku až obden. Sledujte trávník: když žloutne, přidejte; když se objevují plísně nebo je pořád mokro, ubírejte; večerní zálivka podporuje plísně.');
     } else if (irrigation === 'none') {
       notes.push('Bez zálivky trávník v suchých vedrech přirozeně zežloutne a utlumí růst (letní dormance) – to je normální obranná reakce, ne poškození, po dešti se zase zazelená. V tomto období navíc nehnojte, dusík bez vody trávník spíš poškodí.');
     }
