@@ -64,8 +64,29 @@
     var g2 = c.createLinearGradient(0, 0, 0, 140); g2.addColorStop(.7, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,.18)'); c.fillStyle = g2; c.fillRect(0, 0, 224, 140);
     return (THUMBS[key] = cv.toDataURL('image/jpeg', .82));
   }
-  function probTile(k) { var h = PHELP[k]; return '<button type="button" class="qz-chip qz-prob" data-p="' + k + '" aria-pressed="false"><img src="' + thumb(k) + '" alt="" width="112" height="70" loading="lazy"><b>' + esc(h[0]) + '</b>' + (h[1] ? '<em>odborně: ' + esc(h[1]) + '</em>' : '') + '<span>' + esc(h[2]) + '</span></button>'; }
-  function probsHTML() { return PGROUPS.map(function (g) { return '<div class="qz-q"><span class="qz-lab">' + g[0] + '</span><div class="qz-probs">' + g[1].map(probTile).join('') + '</div></div>'; }).join('') + '<p class="qz-hint">Část obrázků jsou jen ilustrace. ' + (photoBase() ? PHOTO_CREDIT + ' ' : '') + 'Nevíte nebo nic nevidíte? Nechte prázdné, plán pak počítá s běžným stavem trávníku.</p>'; }
+  // Piktogramy potíží (Martin 2026-12-02: „Co trávník trápí? je ošklivé, neprofesionální, jsou to pár čar“): jednotný styl webu, skutečné fotky jen tam, kde je máme s licencí
+  var PIC = {
+    pale: '<path d="M12 40C12 30 13 22 17 13M22 40C22 30 23 20 27 10M32 40C32 31 33 25 36 18"/><circle cx="38" cy="9" r="4"/><path d="M38 1v2M46 9h-2M31 9h-2"/>',
+    thin: '<path d="M10 40C10 31 11 24 14 16M34 40C34 32 35 26 38 19"/><path d="M6 41h36" stroke-dasharray="4 3"/><path d="M22 36l2 2M24 32l2 2"/>',
+    bare: '<path d="M5 41h38"/><path d="M8 41C8 34 10 30 13 26M40 41C40 35 38 31 35 27"/><ellipse cx="24" cy="36" rx="11" ry="4.5"/><path d="M19 34h.1M24 36h.1M29 34h.1M26 38h.1"/>',
+    moss: '<path d="M6 38c0-7 5-9 8-6 1-8 11-8 11-1 4-4 11-2 11 5 0 3-2 4-5 4H11c-3 0-5-1-5-2z"/><path d="M14 36h.1M22 33h.1M30 35h.1"/>',
+    spots: '<circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="11" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="17" stroke-dasharray="2 5"/>',
+    dog: '<ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="11" cy="22" r="3.2"/><circle cx="19" cy="13" r="3.2"/><circle cx="29" cy="13" r="3.2"/><circle cx="37" cy="22" r="3.2"/>',
+    thatch: '<path d="M5 15c6-4 11 4 19 0s13 4 19 0"/><path d="M5 23c6-4 11 4 19 0s13 4 19 0"/><path d="M5 31c6-4 11 4 19 0s13 4 19 0"/><path d="M5 39h38"/>',
+    compaction: '<path d="M24 5v14M17 13l7 7 7-7"/><path d="M6 28h36M6 34h36M6 40h36"/><path d="M12 28v12M24 28v12M36 28v12" stroke-dasharray="2 3"/>',
+    weeds: '<circle cx="24" cy="20" r="5"/><path d="M24 15v-5M24 25v14M19 20h-6M29 20h6M20 16l-4-4M28 16l4-4"/><path d="M14 40c4-3 6-3 10-3s6 0 10 3"/>',
+    poa: '<path d="M14 40V18M24 40V8M34 40V16"/><path d="M12 22l2-4 2 4M22 14l2-6 2 6M32 20l2-4 2 4"/>',
+    crabgrass: '<path d="M24 38C24 24 24 16 24 10M24 38C20 28 14 22 8 20M24 38C28 28 34 22 40 20M24 38C18 33 12 31 6 31M24 38C30 33 36 31 42 31"/>',
+    snowmold: '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7" stroke-dasharray="3 3"/><path d="M24 6V2M24 46v-4M6 24H2M46 24h-4"/>',
+    grubs: '<path d="M10 28c0-6 5-10 12-10s12 4 12 10-5 8-12 8"/><path d="M10 28c-2 3-1 6 2 7"/><circle cx="30" cy="24" r="1.2"/><path d="M6 12l4 4M14 8l2 5M40 14l-4 4"/>'
+  };
+  function probTile(k) {
+    var h = PHELP[k], ph = PHOTO[k] && photoBase();
+    var media = ph ? '<span class="qz-media"><img src="' + photoBase() + PHOTO[k] + '.jpg" alt="" width="96" height="72" loading="lazy"></span>'
+      : '<span class="qz-media qz-ico"><svg viewBox="0 0 48 48" aria-hidden="true">' + (PIC[k] || '<path d="M8 40c4-12 10-20 32-30-6 22-14 28-32 30zM8 40L26 22"/>') + '</svg></span>';
+    return '<button type="button" class="qz-chip qz-prob" data-p="' + k + '" aria-pressed="false">' + media + '<span class="qz-ptx"><b>' + esc(h[0]) + '</b>' + (h[1] ? '<em>odborně: ' + esc(h[1]) + '</em>' : '') + '<small>' + esc(h[2]) + '</small></span><i class="qz-ck" aria-hidden="true"></i></button>';
+  }
+  function probsHTML() { return PGROUPS.map(function (g) { return '<div class="qz-q"><span class="qz-lab qz-grp">' + g[0] + '</span><div class="qz-probs">' + g[1].map(probTile).join('') + '</div></div>'; }).join('') + '<p class="qz-hint">Nevíte nebo nic nevidíte? Nechte prázdné, plán pak počítá s běžným stavem trávníku.' + (photoBase() ? ' <span class="qz-cr">' + PHOTO_CREDIT + '</span>' : '') + '</p>'; }
   var KEYNAME = { K: 'draslíkové', N: 'rychlé dusíkaté', C: 'vyvážené', D: 'dusíkaté bez P a K' };
   var SAY = {
     tier: { low: 'Nízká údržba: nejméně hnojení a nejméně starostí.', standard: 'Rodinný trávník: pár hnojení rozložených mezi jaro a podzim.', representative: 'Anglický trávník: hnojení zhruba každý měsíc v sezóně, největší nároky na péči.', sportovni: 'Sportovní trávník: důraz na zátěž a rychlou obnovu.' },

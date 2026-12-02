@@ -930,3 +930,83 @@ html:has(#mvg-plan),body:has(#mvg-plan){overflow-x:clip}
 @media print{#res .pv-edit{display:none!important}}
 #pvRoot.v-cal #pvScore{display:none}
 #res .pv-view{margin-top:2px}
+
+/* ===== Dotazník ve vzhledu webu (2026-12-02, Martin: „tabulku do podobného stylu jako web, barvy a vše kolem“; „Co trávník trápí? předělat“) ===== */
+.mvg-plan .qz{--panel:#12261c;--panel2:#173022;--fg:#efebe0;--muted:#a9b8ab;--line:rgba(239,235,224,.14);--lime:#c8e07a;--ink:#10200f;--note:#f0c46a;--warn:#f0a28a;color:#efebe0;background:linear-gradient(150deg,rgba(24,50,36,.82),rgba(11,26,18,.8));border:1px solid rgba(239,235,224,.11);border-radius:28px;box-shadow:0 26px 54px -32px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07)}
+.mvg-plan .qz h3{color:#efebe0}
+#mvg-plan .qz h3{color:#efebe0}
+.mvg-plan .qz-scenebox{border:1px solid rgba(239,235,224,.12);background:#0b1711;box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+.mvg-plan .qz-bubble{background:rgba(9,22,15,.82);color:#efebe0;border:1px solid rgba(239,235,224,.12)}
+.mvg-plan .qz-panel,.mvg-plan .qz-card{background:linear-gradient(150deg,rgba(28,58,41,.7),rgba(13,30,21,.72));border:1px solid rgba(239,235,224,.11);color:#efebe0;box-shadow:0 22px 46px -30px rgba(0,0,0,.8)}
+.mvg-plan .qz-score b{color:#c8e07a}
+.mvg-plan .qz-score span,.mvg-plan .qz-hint,.mvg-plan .qz-stepno{color:#a9b8ab}
+.mvg-plan .qz-hint.ok{color:#c8e07a}.mvg-plan .qz-hint.err{color:#f0a28a}
+.mvg-plan .qz-strip{border:1px solid rgba(239,235,224,.12)}
+.mvg-plan .qz-peg{border-color:#0b1711}
+.mvg-plan .qz-prog button{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 10px,rgba(255,255,255,.04) 10px 20px);color:#a9b8ab}
+.mvg-plan .qz-prog button[data-s=done]{background:repeating-linear-gradient(90deg,#2d6a2a 0 10px,#357a31 10px 20px);color:#efebe0}
+.mvg-plan .qz-prog button[aria-current=step]{background:#c8e07a;color:#10200f;outline:0;box-shadow:0 0 0 2px rgba(200,224,122,.35)}
+.mvg-plan .qz-lab{color:#efebe0}
+.mvg-plan .qz-tile{background:rgba(255,255,255,.05);color:#efebe0;border:1.5px solid rgba(239,235,224,.16)}
+.mvg-plan .qz-tile:hover{border-color:#c8e07a}
+.mvg-plan .qz-tile[aria-pressed=true]{border-color:#c8e07a;background:rgba(200,224,122,.12)}
+.mvg-plan .qz-tile[aria-pressed=true]::after{background:#c8e07a;color:#10200f}
+.mvg-plan .qz-tile small{color:#a9b8ab}
+.mvg-plan .qz-chip{background:rgba(255,255,255,.05);color:#efebe0;border:1.5px solid rgba(239,235,224,.18)}
+.mvg-plan .qz-chip[aria-pressed=true]{background:#c8e07a;color:#10200f;border-color:#c8e07a}
+.mvg-plan .qz input[type=text],.mvg-plan .qz input[type=number],.mvg-plan .qz select,#mvg-plan .qz input[type=text],#mvg-plan .qz input[type=number]{background:rgba(7,18,12,.62);color:#efebe0;border:1.5px solid rgba(239,235,224,.22);color-scheme:dark}
+.mvg-plan .qz input::placeholder{color:#7f9285}
+.mvg-plan .qz input:focus{border-color:#c8e07a;outline:none}
+.mvg-plan .qz-range input[type=range]{accent-color:#c8e07a}
+.mvg-plan .qz-val{color:#efebe0}
+.mvg-plan .qz-btn{background:#c8e07a;color:#10200f;box-shadow:0 12px 30px -14px rgba(200,224,122,.6)}
+.mvg-plan .qz-btn:hover{background:#d8ec97}
+.mvg-plan .qz-btn.ghost{background:transparent;color:#efebe0;border:1.5px solid rgba(239,235,224,.28);box-shadow:none}
+.mvg-plan .qz-btn.mark{background:#c8e07a;color:#10200f}
+.mvg-plan .qz-pass{border:1px solid rgba(239,235,224,.12);background:rgba(9,22,15,.6)}
+.mvg-plan .qz-band{border-bottom:0;background:repeating-linear-gradient(90deg,#2d6a2a 0 34px,#3f8a3b 34px 68px)}
+.mvg-plan .qz-pg div{border-bottom:1px dashed rgba(239,235,224,.16)}
+.mvg-plan .qz-pg dt{color:#a9b8ab}.mvg-plan .qz-pg dd{color:#efebe0}
+.mvg-plan .qz-pm{background:rgba(255,255,255,.06);border:1.5px solid rgba(239,235,224,.22);color:#efebe0}
+.mvg-plan .qz-pm:hover{border-color:#c8e07a;color:#c8e07a}
+.mvg-plan .qz-tile:focus-visible,.mvg-plan .qz-chip:focus-visible,.mvg-plan .qz-btn:focus-visible,.mvg-plan .qz-prog button:focus-visible{outline:3px solid #c8e07a;outline-offset:2px}
+.mvg-plan .qz-clim h4,.mvg-plan .qz-season label span{color:#efebe0}
+.mvg-plan .qz-clim h4 span{color:#a9b8ab}
+.mvg-plan .qz-season input[type=range]{accent-color:#c8e07a}
+.mvg-plan .qz-clim{color:#efebe0}
+
+/* Co trávník trápí: karty s velkým obrázkem nebo piktogramem, jasný výběr */
+.mvg-plan .qz-grp{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c8e07a;font-weight:800;padding-bottom:6px;border-bottom:1px solid rgba(239,235,224,.14)}
+.mvg-plan .qz-probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.mvg-plan .qz-chip.qz-prob{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) 26px;align-items:center;gap:14px;text-align:left;border-radius:18px;padding:10px 14px 10px 10px;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.03));color:#efebe0;border:1.5px solid rgba(239,235,224,.16);transition:border-color .2s,transform .2s,background .2s}
+.mvg-plan .qz-chip.qz-prob:hover{border-color:rgba(200,224,122,.7);transform:translateY(-2px)}
+.mvg-plan .qz-media{display:block;width:84px;height:76px;border-radius:12px;overflow:hidden;background:#0b1711;flex:none}
+.mvg-plan .qz-media img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0}
+.mvg-plan .qz-ico{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(200,224,122,.22),transparent 60%),linear-gradient(160deg,#1c4a33,#0f2a1d)}
+.mvg-plan .qz-ico svg{width:50px;height:50px;fill:none;stroke:#c8e07a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mvg-plan .qz-ptx{display:grid;gap:3px;min-width:0;padding:0}
+.mvg-plan .qz-ptx b{font:700 15.5px/1.25 var(--f-b);padding:0;color:#efebe0}
+.mvg-plan .qz-ptx em{font:700 11.5px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#c8e07a;font-style:normal;padding:0}
+.mvg-plan .qz-ptx small{font:400 13px/1.4 var(--f-b);color:#a9b8ab;padding:0}
+.mvg-plan .qz-ck{width:24px;height:24px;border-radius:50%;border:2px solid rgba(239,235,224,.3);display:block;position:relative}
+.mvg-plan .qz-chip.qz-prob[aria-pressed=true]{background:linear-gradient(150deg,rgba(200,224,122,.2),rgba(200,224,122,.08));border-color:#c8e07a;color:#efebe0;box-shadow:0 0 0 1px #c8e07a inset}
+.mvg-plan .qz-chip.qz-prob[aria-pressed=true] b::before{content:none}
+.mvg-plan .qz-chip.qz-prob[aria-pressed=true] .qz-ck{background:#c8e07a;border-color:#c8e07a}
+.mvg-plan .qz-chip.qz-prob[aria-pressed=true] .qz-ck::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #10200f;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.mvg-plan .qz-cr{display:block;margin-top:6px;font-size:11.5px;color:#8ea195}
+@media (max-width:560px){.mvg-plan .qz-chip.qz-prob{grid-template-columns:72px minmax(0,1fr) 24px;gap:12px}.mvg-plan .qz-media{width:72px;height:68px}.mvg-plan .qz-ico svg{width:44px;height:44px}}
+
+/* záře za výsledkem nesmí mít tvrdou horní hranu (překrývala spodek dotazníku) */
+#res::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 220px,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 220px,#000 70%,transparent 100%)}
+/* zbytek dotazníku do tmavé: posuvník roku, podnebí, piktogramy větší */
+.mvg-plan .qz-scenebox .qz-season{background:rgba(9,22,15,.82);border-top:1px solid rgba(239,235,224,.12)}
+.mvg-plan .qz-season label,.mvg-plan .qz-season{color:#dfe6d6}
+.mvg-plan .qz-yb{background:rgba(255,255,255,.08)}
+.mvg-plan .qz-clim h4,#mvg-plan .qz-clim h4{color:#efebe0}
+.mvg-plan .qz-cl{color:#a9b8ab}
+.mvg-plan .qz-clim,.mvg-plan .qz-clim *{--fg:#efebe0}
+.mvg-plan .qz-clim p,.mvg-plan .qz-clim div,.mvg-plan .qz-clim dd,.mvg-plan .qz-clim b{color:#efebe0}
+.mvg-plan .qz-clim dt,.mvg-plan .qz-clim small{color:#a9b8ab}
+.mvg-plan .qz-ico svg{width:58px;height:58px}
+.mvg-plan .qz-clink{color:#c8e07a}
+.mvg-plan .qz-ico svg{stroke-width:2.3}

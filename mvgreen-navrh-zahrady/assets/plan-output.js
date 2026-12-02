@@ -481,7 +481,7 @@
       if (k === 'hnoj' && window.requestAnimationFrame) window.requestAnimationFrame(function () { try { drawChart(); } catch (e) {} });
     }
     function setView(v) {
-      S.view = v; try { localStorage.setItem('mvgView', v); } catch (e) {}
+      S.view = v; try { localStorage.setItem('mvgView2', v); } catch (e) {}
       root.classList.remove('v-wheel', 'v-all', 'v-cal'); root.classList.add('v-' + v);
       Array.prototype.forEach.call(vw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
       if (v === 'all') Array.prototype.forEach.call(panels.children, function (w) { w.hidden = false; w.classList.add('pin'); });
@@ -505,7 +505,7 @@
     });
     svg.appendChild(el('circle', { r: 104, 'class': 'mn-core' }));
     pick(cur, false);
-    var sv = 'all'; try { sv = localStorage.getItem('mvgView') || 'all'; } catch (e) {}
+    var sv = 'all'; try { sv = localStorage.getItem('mvgView2') || 'all'; } catch (e) {}
     setView(sv === 'wheel' || sv === 'cal' ? sv : 'all');
   }
 
