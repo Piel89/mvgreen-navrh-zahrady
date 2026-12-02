@@ -29,7 +29,7 @@
 
   function html(ctx) {
     return '<div class="pv" id="pvRoot">' +
-      '<div class="pv-top"><div class="pv-hero"><span class="eyebrow">Váš plán · zaplaceno</span><h2>Váš trávníkový rok</h2><p class="lead" id="pvLead"></p></div><figure class="pv-fig"><img src="' + ((window.MVGreenPlanPage || {}).img || '') + '20240708_192206.jpg" alt="Anglický trávník, který jsme založili a pečujeme o něj podle stejného plánu" loading="lazy"><figcaption>Naše zahrada v Domažlicích, červenec 2024. Stejný postup je v tomto plánu.</figcaption></figure><div class="pv-pass" id="pvPass"></div></div>' +
+      '<div class="pv-top"><div class="pv-hero"><span class="eyebrow">Váš plán · zaplaceno</span><h2>Váš trávníkový rok</h2><p class="lead" id="pvLead"></p></div><div class="pv-cal" id="pvCal"></div><div class="pv-pass" id="pvPass"></div></div>' +
       '<div class="pv-score" id="pvScore"></div>' +
       '<div class="pv-card pv-intro"><div class="pv-ih"><span class="eyebrow">Úvod do vašeho plánu</span><h3>Nemusíte číst všechno. Začněte čtyřmi kroky.</h3><p class="muted" id="pvIntroP"></p></div>' +
       '<ol class="pv-steps" id="pvSteps"></ol>' +
@@ -241,6 +241,7 @@
     var byM = {};
     months.forEach(function (mo) { (mo.items || []).forEach(function (it) { if (it.type === 'care' && CAREG[it.proc]) { (byM[mo.m] = byM[mo.m] || []).push(it.proc); } }); });
     Object.keys(byM).forEach(function (m) { var arr = byM[m], n = arr.length; arr.forEach(function (pr, k) { items.push({ kind: 'care', proc: pr, ang: m * 30 + 15 + (k - (n - 1) / 2) * 9, rr: 112 + (k % 2) * 18 }); }); });
+    function openTo(id) { if (S.openTo) S.openTo(id); else { var e = document.getElementById(id); if (e && e.tagName === 'DETAILS') e.open = true; if (e) e.scrollIntoView(); } }
     function select(it, g) {
       Array.prototype.forEach.call(svg.querySelectorAll('.pw-pt'), function (x) { x.classList.remove('sel'); }); g.classList.add('sel');
       var h;
@@ -252,7 +253,7 @@
         h = '<span class="eyebrow">Zásah do trávníku</span><h4>' + esc(pr.title) + '</h4><div class="pw-big"><b>' + esc(cp.freq || '') + '</b><span>' + esc(cp.when || '') + '</span></div><p class="muted">' + esc(pr.why) + '</p><a class="pv-link" href="#n-' + it.proc + '" data-open="n-' + it.proc + '">Postup krok za krokem →</a>';
       }
       $('pvWDet').innerHTML = h;
-      var a = $('pvWDet').querySelector('[data-open]'); if (a) a.onclick = function () { var e = document.getElementById(a.getAttribute('data-open')); if (e && e.tagName === 'DETAILS') e.open = true; };
+      var a = $('pvWDet').querySelector('[data-open]'); if (a) a.onclick = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); openTo(a.getAttribute('data-open')); };
     }
     items.forEach(function (it) {
       var r = it.kind === 'fert' ? 157 : it.rr, p = pt(r, it.ang), g = el('g', { 'class': 'pw-pt ' + (it.kind === 'fert' ? (it.d.key || 'C') : 'care'), tabindex: 0, role: 'button', 'aria-label': it.kind === 'fert' ? (it.i + 1) + '. dávka hnojení' : PR[it.proc].title });
@@ -337,6 +338,11 @@
     { k: 'prob', l: 'Choroby', i: 'leaf', ids: ['p-problemy'], b: '#55302a', a: '#e4806a' },
     { k: 'pod', l: 'Podnebí', i: 'cloud', ids: ['p-souhrn', 'p-zdroje'], b: '#34384a', a: '#8d96c6' }
   ];
+  // všechny odkazy „Návod“ / „Jak na to“ (#n-…) otevřou správný panel i kartu
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#n-"]') : null;
+    if (a && S.openTo) { ev.preventDefault(); S.openTo(a.getAttribute('href').slice(1)); }
+  });
   function unify() {
     var root = $('pvRoot'); if (!root || !X) return;
     var old = $('pvMenu'); if (old) old.parentNode.removeChild(old);
@@ -378,6 +384,13 @@
     var td = new Date(), tdoy = Math.floor((td - new Date(td.getFullYear(), 0, 0)) / 86400000), tp = pt(259, tdoy / 365 * 360);
     svg.appendChild(el('circle', { cx: tp[0], cy: tp[1], r: 5, 'class': 'mn-today' }));
     var cur = S.tp || 'rok', segs = {};
+    // Odkaz „Postup krok za krokem“ (Martin 2026-12-02: „na kliknutí nikam to nevede“): karta leží v jiném, skrytém panelu, proto se nejdřív přepne panel
+    S.openTo = function (id) {
+      var e = $(id); if (!e) return;
+      var w = e.closest ? e.closest('.pv-tp') : null; if (w) pick(w.getAttribute('data-tp'), false);
+      if (e.tagName === 'DETAILS') e.open = true;
+      setTimeout(function () { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    };
     function hub(t) {
       var nowIn = c.soil10 && c.soilBelow10 ? (tdoy >= c.soil10 && tdoy <= c.soilBelow10) : (td.getMonth() >= 3 && td.getMonth() <= 9);
       $('pvMenuHub').innerHTML = '<div><small>' + td.getDate() + '. ' + (td.getMonth() + 1) + '. · ' + (nowIn ? 'sezóna běží' : 'zimní klid') + '</small><b>' + esc(t.l === 'Drn' ? 'Péče o trávník' : t.l) + '</b><span>' + esc(SUM[t.k]) + '</span></div>';
@@ -407,12 +420,117 @@
     pick(cur, false);
   }
 
+
+  // Trávníkový kalendář (Martin 2026-12-02): majitel nahraje každý měsíc fotku trávníku, vidí datum a měsíc a rozdíl.
+  // Fotky zůstávají jen v prohlížeči zákazníka (IndexedDB), nikam se neodesílají a nejsou v repozitáři ani na serveru.
+  var CALM = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];
+  var CALS = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
+  var CAL = { y: new Date().getFullYear(), sel: null, cmp: false, ph: {}, target: null, mem: false, db: null };
+  function calKey(y, m) { return y + '-' + (m < 9 ? '0' : '') + (m + 1); }
+  function calDb(cb) {
+    if (CAL.db) return cb(CAL.db);
+    try {
+      var rq = indexedDB.open('mvgLawnCal', 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('p'); };
+      rq.onsuccess = function () { CAL.db = rq.result; cb(CAL.db); };
+      rq.onerror = function () { CAL.mem = true; cb(null); };
+    } catch (e) { CAL.mem = true; cb(null); }
+  }
+  function calSave(k, rec) {
+    if (rec) CAL.ph[k] = rec; else delete CAL.ph[k];
+    calDb(function (db) {
+      if (!db) return;
+      try { var st = db.transaction('p', 'readwrite').objectStore('p'); if (rec) st.put(rec, k); else st['delete'](k); } catch (e) {}
+    });
+  }
+  function calLoad() {
+    calDb(function (db) {
+      if (!db) { drawCal(); return; }
+      try {
+        var out = {}, rq = db.transaction('p').objectStore('p').openCursor();
+        rq.onsuccess = function () { var c = rq.result; if (c) { out[c.key] = c.value; c['continue'](); } else { CAL.ph = out; drawCal(); } };
+        rq.onerror = function () { drawCal(); };
+      } catch (e) { drawCal(); }
+    });
+  }
+  function calShrink(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var M = 900, r = Math.min(1, M / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.72));
+      };
+      im.onerror = function () { cb(null); };
+      im.src = fr.result;
+    };
+    fr.onerror = function () { cb(null); };
+    fr.readAsDataURL(file);
+  }
+  function calLabel(rec, k) {
+    var p = k.split('-'), m = +p[1] - 1, d = rec && rec.d ? new Date(rec.d + 'T12:00:00') : null;
+    return CALM[m] + ' ' + p[0] + (d && !isNaN(d) ? ' · ' + d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear() : '');
+  }
+  function drawCal() {
+    var box = $('pvCal'); if (!box) return;
+    var keys = Object.keys(CAL.ph).sort(), now = new Date();
+    if (!CAL.sel) { var inY = keys.filter(function (k) { return k.indexOf(CAL.y + '-') === 0; }); CAL.sel = inY.length ? inY[inY.length - 1] : calKey(CAL.y, CAL.y === now.getFullYear() ? now.getMonth() : 0); }
+    var rec = CAL.ph[CAL.sel], first = keys.length ? keys[0] : null;
+    var tiles = '';
+    for (var m = 0; m < 12; m++) {
+      var k = calKey(CAL.y, m), r = CAL.ph[k];
+      tiles += '<button type="button" class="pc-t' + (r ? ' has' : '') + (k === CAL.sel ? ' on' : '') + '" data-k="' + k + '" aria-label="' + CALM[m] + ' ' + CAL.y + (r ? ', fotka uložena' : ', přidat fotku') + '">' +
+        (r ? '<img src="' + r.u + '" alt="">' : '<span class="pc-plus">+</span>') + '<span class="pc-m">' + CALS[m] + '</span></button>';
+    }
+    var view, p = CAL.sel.split('-');
+    if (CAL.cmp && rec && first && first !== CAL.sel) {
+      var f = CAL.ph[first];
+      view = '<div class="pc-two"><figure><img src="' + f.u + '" alt="První fotka"><figcaption>' + esc(calLabel(f, first)) + '</figcaption></figure><figure><img src="' + rec.u + '" alt="Vybraná fotka"><figcaption>' + esc(calLabel(rec, CAL.sel)) + '</figcaption></figure></div>';
+    } else if (rec) {
+      view = '<figure class="pc-one"><img src="' + rec.u + '" alt="Trávník, ' + CALM[+p[1] - 1] + ' ' + p[0] + '"><figcaption>' + esc(calLabel(rec, CAL.sel)) + '</figcaption></figure>';
+    } else {
+      view = '<figure class="pc-one pc-demo"><img src="' + ((window.MVGreenPlanPage || {}).img || '') + '20240708_192206.jpg" alt="Ukázka: anglický trávník v Domažlicích" loading="lazy"><figcaption>Ukázka: naše zahrada v Domažlicích, červenec 2024. Vyberte měsíc a přidejte fotku svého trávníku.</figcaption></figure>';
+    }
+    var act = '<button type="button" class="pc-b pc-add" data-a="add">' + (rec ? 'Vyměnit fotku' : 'Přidat fotku za ' + CALM[+p[1] - 1].toLowerCase()) + '</button>';
+    if (rec) act += '<label class="pc-d">Datum <input type="date" id="pcDate" value="' + esc(rec.d || '') + '"></label>' + (first && first !== CAL.sel ? '<button type="button" class="pc-b" data-a="cmp" aria-pressed="' + CAL.cmp + '">' + (CAL.cmp ? 'Jedna fotka' : 'Porovnat s první') + '</button>' : '') + '<button type="button" class="pc-b pc-del" data-a="del">Smazat</button>';
+    box.innerHTML = '<div class="pc-head"><div><span class="eyebrow">Trávníkový kalendář</span><h3>Jak se váš trávník mění</h3></div><div class="pc-yr"><button type="button" data-y="-1" aria-label="Předchozí rok">‹</button><b>' + CAL.y + '</b><button type="button" data-y="1" aria-label="Další rok">›</button></div></div>' +
+      view + '<div class="pc-strip">' + tiles + '</div><div class="pc-act">' + act + '</div>' +
+      '<p class="pc-note">Fotky zůstávají jen ve vašem prohlížeči v tomto zařízení, nikam se neodesílají. Po vymazání dat prohlížeče zmizí.' + (CAL.mem ? ' Tento prohlížeč ukládání nepovoluje, fotky vydrží jen do zavření stránky.' : '') + '</p>' +
+      '<input type="file" id="pcFile" accept="image/*" hidden>';
+    var fi = $('pcFile');
+    var pick = function (k) { CAL.target = k; fi.value = ''; fi.click(); };
+    Array.prototype.forEach.call(box.querySelectorAll('.pc-t'), function (b) {
+      b.onclick = function () { var k = b.getAttribute('data-k'); CAL.sel = k; if (!CAL.ph[k]) { drawCal(); pick(k); } else drawCal(); };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-y]'), function (b) { b.onclick = function () { CAL.y += +b.getAttribute('data-y'); CAL.sel = null; drawCal(); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-a]'), function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-a');
+        if (a === 'add') pick(CAL.sel);
+        else if (a === 'cmp') { CAL.cmp = !CAL.cmp; drawCal(); }
+        else if (a === 'del') { calSave(CAL.sel, null); CAL.cmp = false; drawCal(); }
+      };
+    });
+    var dd = $('pcDate'); if (dd) dd.onchange = function () { var r = CAL.ph[CAL.sel]; if (r) { r.d = dd.value; calSave(CAL.sel, r); drawCal(); } };
+    fi.onchange = function () {
+      var f = fi.files && fi.files[0], k = CAL.target; if (!f || !k) return;
+      calShrink(f, function (u) {
+        if (!u) { alert('Fotku se nepodařilo načíst. Zkuste jiný soubor.'); return; }
+        var lm = new Date(f.lastModified || Date.now()), mk = calKey(lm.getFullYear(), lm.getMonth()), d = new Date();
+        var iso = mk === k ? lm.toISOString().slice(0, 10) : k + '-' + (k === calKey(d.getFullYear(), d.getMonth()) ? ('0' + d.getDate()).slice(-2) : '15');
+        calSave(k, { u: u, d: iso }); CAL.sel = k; drawCal();
+      });
+    };
+  }
+
   var rz;
   function mount(ctx) {
     X = ctx;
     var mh = X.r.plan && X.r.plan.mowHeight && X.r.plan.mowHeight.min; if (!S.mow || ctx.resetMow) S.mow = mh || 3;
     $('pvMowH').value = S.mow;
-    drawTop(); drawNow(); drawWheel(); drawRibbon(); drawDetail(); drawChart(); drawShop(); drawWater(); drawMow(); drawSeason();
+    drawTop(); drawNow(); drawWheel(); drawRibbon(); drawDetail(); drawChart(); drawShop(); drawWater(); drawMow(); drawSeason(); if (!CAL.loaded) { CAL.loaded = true; calLoad(); } else drawCal();
     Array.prototype.forEach.call(document.querySelectorAll('#pv-w [data-wk]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-wk') === S.wk); b.onclick = function () { S.wk = b.getAttribute('data-wk'); Array.prototype.forEach.call(document.querySelectorAll('#pv-w [data-wk]'), function (x) { x.setAttribute('aria-pressed', x === b); }); drawWater(); }; });
     // Posuvník sečení: krok 0,1 cm a překreslení nejvýš jednou za snímek, aby na mobilu netrhal (Martin 2026-11-24: "na mobilu se to seká, není to plynulé").
     var mowRaf = 0;

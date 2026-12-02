@@ -771,3 +771,31 @@ html:has(#mvg-plan),body:has(#mvg-plan){overflow-x:clip}
 /* výsledek má vlastní světlé pozadí na každé šířce (na mobilu dřív chybělo a tmavý text splynul s pozadím) */
 #res{background:#f1f4ea;border-radius:24px;padding:clamp(12px,3vw,24px)}
 @media (max-width:560px){#res{border-radius:18px;margin-inline:-6px}}
+/* Trávníkový kalendář s fotkami (2026-12-02) */
+#res .pv-cal{grid-area:fig;background:#fff;border-radius:20px;padding:14px;display:grid;gap:10px;align-content:start;box-shadow:0 14px 34px -22px rgba(16,48,31,.5);min-width:0}
+#res .pc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#res .pc-head h3{margin:2px 0 0;font-family:var(--f-d);font-weight:400;font-size:21px;line-height:1.15;color:#17321f}
+#res .pc-yr{display:flex;align-items:center;gap:6px;color:#17321f}
+#res .pc-yr button{width:34px;height:34px;border-radius:50%;border:1px solid #cbd8c3;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#17321f}
+#res .pc-one,#res .pc-two figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#e4ebdc}
+#res .pc-one img,#res .pc-two img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#res .pc-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#res .pc-one figcaption,#res .pc-two figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(8,24,15,.8));color:#f3f7ef;font-size:12.5px;line-height:1.3}
+#res .pc-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#res .pc-t{position:relative;aspect-ratio:1;border-radius:10px;border:1.5px dashed #b9c9b0;background:#f3f6ee;cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#4b6b55;font:inherit}
+#res .pc-t.has{border-style:solid;border-color:transparent}
+#res .pc-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#res .pc-t.on{outline:3px solid #d99a2b;outline-offset:1px}
+#res .pc-plus{font-size:20px;line-height:1}
+#res .pc-m{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 0;background:rgba(255,255,255,.85);color:#17321f;text-align:center}
+#res .pc-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#res .pc-b{min-height:40px;border-radius:999px;border:1px solid #cbd8c3;background:#fff;padding:0 14px;font:inherit;font-size:14px;font-weight:700;color:#17321f;cursor:pointer}
+#res .pc-add{background:#1d4a33;color:#fff;border-color:#1d4a33}
+#res .pc-b[aria-pressed="true"]{background:#eef3e9}
+#res .pc-del{color:#a33}
+#res .pc-d{font-size:13.5px;font-weight:700;color:#17321f}
+#res .pc-d input{font:inherit;min-height:38px;border-radius:10px;border:1px solid #cbd8c3;padding:2px 8px;margin-left:4px}
+#res .pc-note{margin:0;font-size:12.5px;color:#5a6e5f;line-height:1.45}
+@container (max-width:719px){#res .pv-cal{grid-area:auto}}
+@media (max-width:480px){#res .pc-strip{grid-template-columns:repeat(4,1fr)}}
+#res .pc-d input{background:#fff;color:#17321f;color-scheme:light}
