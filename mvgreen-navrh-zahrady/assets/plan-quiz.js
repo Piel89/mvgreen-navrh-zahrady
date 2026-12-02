@@ -166,7 +166,7 @@
       '<div class="qz-q"><span class="qz-lab">Jak je trávník starý?</span><div class="qz-tiles">' + tile('age', 'established', 'Starší než rok', '') + tile('age', 'new', 'Nový (do roku)', '') + '</div></div>' +
       '<div class="qz-q"><span class="qz-lab">Travní směs</span><div class="qz-tiles">' + tile('grass', 'fescue', 'Kostřavy', '') + tile('grass', 'rye', 'Jílek', '') + tile('grass', 'mix', 'Směs', '') + tile('grass', '', 'Nevím', '') + '</div></div>' +
       '<div class="qz-q"><span class="qz-lab">Jak chcete hnojit?</span><div class="qz-tiles two">' + tile('mode', 'preventive', 'Pravidelně podle plánu', 'všechny dávky na celý rok') + tile('mode', 'thrifty', 'Jen když trávník potřebuje', 'poznáte podle znaků') + '</div></div>';
-    if (n === 5) h = '<h3>Váš plán je sestavený</h3><div id="qPass"></div><p class="qz-hint">Odpovědi můžete kdykoli opravit, plán se hned přepočítá. Kliknutím na číslo kroku nahoře se k nim vrátíte.</p><div><a class="qz-btn mark" href="#res" id="qGo">Ukázat můj plán</a></div>';
+    if (n === 5) h = '<h3>Váš plán je sestavený</h3><div id="qPass"></div><p class="qz-hint">Odpovědi můžete kdykoli opravit, plán se hned přepočítá. Kliknutím na číslo kroku nahoře se k nim vrátíte.</p><div><a class="qz-btn mark" href="#res" id="qGo">' + (window.MVGreenPlanBuy && window.MVGreenPlanBuy.isLocked() ? 'Pokračovat k objednávce' : 'Ukázat můj plán') + '</a></div>';
     return h;
   }
   function renderStep() {
@@ -229,7 +229,7 @@
     // Martin 2026-12-02: „na kolik sečeš, ať jde po 0,1 zvyšovat a snižovat“
     [['qMowM', -0.1], ['qMowP', 0.1]].forEach(function (b) { var bt = $(b[0]); if (bt) bt.onclick = function () { var m = $('qMowH'); if (!m) return; var v = Math.round((+m.value + b[1]) * 10) / 10; v = Math.min(+m.max, Math.max(+m.min, v)); m.value = v; m.dispatchEvent(new Event('input', { bubbles: true })); }; });
     var mh = $('qMowH'); if (mh) mh.oninput = function () { var h = +mh.value; S.mowh = h; S.mowhSet = true; $('qMowV').textContent = fmt(h, 1) + ' cm'; Q.scene.update(S); say(h <= 3 ? '<b>' + fmt(h, 1) + ' cm</b>: nízký střih, jemný hustý trávník, vyžaduje častější sečení.' : h >= 6 ? '<b>' + fmt(h, 1) + ' cm</b>: vysoký trávník, hrubší a méně hustý.' : '<b>' + fmt(h, 1) + ' cm</b>: běžná výška pro rodinný trávník.'); later(function () { setField('mowh', h, 'input'); }); };
-    var go = $('qGo'); if (go) go.onclick = function (e) { e.preventDefault(); var r = $('res'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    var go = $('qGo'); if (go) go.onclick = function (e) { e.preventDefault(); if (window.MVGreenPlanBuy && window.MVGreenPlanBuy.isLocked()) { window.MVGreenPlanBuy.open(); return; } var r = $('res'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   }
   /* zpráva o obci z původního (skrytého) pole se zrcadlí do nového vzhledu */
   function mirrorMsg() {

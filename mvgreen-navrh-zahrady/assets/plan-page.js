@@ -62,7 +62,7 @@ var st=document.getElementById('sticky');if(st&&'IntersectionObserver' in window
 
 if(MODE==='uvod')return; // prodejní stránka dál nic nepotřebuje
 var B=window.MVGreenBrain, res=document.getElementById('res'), form=document.getElementById('q');
-var unlocked=!!CFG.admin, paid=false, climate=null, lastRes=null;
+var unlocked=!!CFG.admin, paid=false, climate=null, lastRes=null; var bmEl=null, bmLast=null;
 try{var sc=localStorage.getItem('mvgPlanCode');if(sc)checkCode(sc,true)}catch(e){}
 var CAT=[['','Neuvedeno'],['nizka','nízká'],['vyhovujici','vyhovující'],['optimalni','optimální'],['vysoka','vysoká'],['nadlimitni','nadlimitní']];
 ['st-ph','st-p','st-k','st-mg'].forEach(function(id){document.getElementById(id).innerHTML=CAT.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')});
@@ -171,11 +171,16 @@ function render(){
   h+='</section>'}
   // 8) Zdroje
   h+='<section class="pcard" id="p-zdroje"><div class="phead"><span class="eyebrow">Z čeho plán vychází</span><h3>Ověřené postupy, ne obecné rady</h3></div><ul class="src"><li><b>Praxe MVGreen</b> – plán hnojení a péče, podle kterého od roku 2024 roste naše anglická zahrada v Domažlicích.</li><li><b>Univerzitní doporučení</b> – americké zemědělské univerzity (např. Purdue, Kansas State, Penn State, Illinois) pro dávky dusíku, aerifikaci, dosev, zálivku a choroby.</li><li><b>Čeští profesionální trávníkáři</b> – praxe z hřišť a okrasných trávníků (pískování, vertikutace, lipnice roční).</li><li>U každého návodu je uvedeno, z čeho je ověřený. Kde se zdroje rozcházejí nebo jde o naši vlastní praxi, píšeme to otevřeně.</li></ul></section>';
-  if(!unlocked)h+='<div class="paywall" id="koupit-plan"><span class="eyebrow">Co v plánu je</span><h3>Celý plán za 499 Kč</h3><ul class="pw-list"><li>Kalendář na 12 měsíců s termíny pro vaši obec, k vytištění i do mobilu</li><li>'+(thrifty?'Hnojení podle potřeby':rows.length+' dávek hnojiva')+' se složením a množstvím na vaši plochu</li><li>Návody krok za krokem: vertikutace, aerifikace, dosev, pískování</li><li>Pravidla sečení a zálivky, údržba sekačky a upozornění na vedra</li><li>Průvodce potížemi: choroby, plevele, škůdci</li><li>Nákupní seznam v kilogramech pro vaši zahradu</li></ul>'+
+  // Objednávka v okně (Martin 2026-12-02: „poslední krok plánovače, nebo vyskočí okno, ne někde na stránce“)
+  var pwList='<ul class="pw-list"><li>Kalendář na 12 měsíců s termíny pro vaši obec, k vytištění i do mobilu</li><li>'+(thrifty?'Hnojení podle potřeby':rows.length+' dávek hnojiva')+' se složením a množstvím na vaši plochu</li><li>Návody krok za krokem: vertikutace, aerifikace, dosev, pískování</li><li>Pravidla sečení a zálivky, údržba sekačky a upozornění na vedra</li><li>Průvodce potížemi: choroby, plevele, škůdci</li><li>Nákupní seznam v kilogramech pro vaši zahradu</li></ul>';
+  if(!unlocked){
+    h+='<div class="paywall" id="koupit-plan"><span class="eyebrow">Co v plánu je</span><h3>Celý plán za 499 Kč</h3>'+pwList+'<p style="margin:16px 0 0"><button type="button" class="btn" id="openBuy">Objednat celý plán – 499 Kč</button></p></div>';
+    setBuyModal('<span class="eyebrow">Objednávka</span><h3 id="bmT">Roční plán péče za 499 Kč</h3><p class="bm-sum" id="bmSum">'+esc(r.tierLabel)+' · '+esc(area)+' m² · '+(thrifty?'hnojení podle potřeby':rows.length+' dávek hnojiva za rok')+'</p>'+
     '<div class="buybox"><label for="buyEmail" class="muted" style="font-size:14px">Váš e-mail (pošleme na něj kód k plánu)</label><input type="email" id="buyEmail" autocomplete="email" placeholder="vas@email.cz">'+
-    '<label style="font-size:13px;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="buyConsent" style="margin-top:3px"><span>Souhlasím, aby plnění začalo ihned po zaplacení, a beru na vědomí, že tím ztrácím právo na odstoupení do 14 dnů. <a href="'+esc(CFG.terms)+'" target="_blank" rel="noopener" style="color:var(--lime)">Obchodní podmínky</a></span></label>'+
+    '<label style="font-size:13.5px;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="buyConsent" style="margin-top:3px"><span>Souhlasím, aby plnění začalo ihned po zaplacení, a beru na vědomí, že tím ztrácím právo na odstoupení do 14 dnů. <a href="'+esc(CFG.terms)+'" target="_blank" rel="noopener" style="color:var(--lime)">Obchodní podmínky</a></span></label>'+
     '<button type="button" class="btn" id="buyBtn">Objednat s povinností platby – 499 Kč</button>'+
-    '<label for="codeIn" class="muted" style="font-size:14px;margin-top:6px">Už máte kód z e-mailu?</label><div class="lookup"><input type="text" id="codeIn" maxlength="11" autocomplete="off" placeholder="Např. AB12C-3DE45"><button type="button" class="btn small ghost" id="codeBtn">Odemknout</button></div><p class="msg" id="payMsg" aria-live="polite"></p></div></div>';
+    '<label for="codeIn" class="muted" style="font-size:14px;margin-top:6px">Už máte kód z e-mailu?</label><div class="lookup"><input type="text" id="codeIn" maxlength="11" autocomplete="off" placeholder="Např. AB12C-3DE45"><button type="button" class="btn small ghost" id="codeBtn">Odemknout</button></div><p class="msg" id="payMsg" aria-live="polite"></p></div>');
+  } else setBuyModal('');
   // Celý rok pro tisk (Martin 2026-11-23): na obrazovce je vidět jen jeden měsíc, vytištěný plán má mít všech 12. Na obrazovce skryté.
   if(unlocked&&r.months&&r.months.length)h+='<section class="prt-cal"><h3>Celý rok měsíc po měsíci</h3>'+r.months.map(function(m){var it=(m.items||[]);return '<div class="prt-m"><b>'+esc(m.name)+'</b>'+(it.length?'<ul>'+it.map(function(i){return '<li><b>'+esc(i.title)+'</b>'+(i.detail?' – '+esc(i.detail):'')+(i.cond?' <i>'+esc(i.cond)+'</i>':'')+'</li>'}).join('')+'</ul>':'<p>Trávník odpočívá.</p>')+'</div>'}).join('')+'</section>';
   res.innerHTML=h;
@@ -254,11 +259,23 @@ window.MVGreenPlanGeo=geoLookup;
 function checkCode(code,silent){code=(code||'').trim().toUpperCase();if(!code){setMsg('payMsg','err','Zadejte prosím kód z e-mailu.');return}
   return ajax('mvgreen_kod_check',{code:code}).then(function(d){if((d.grants||[]).indexOf('care')===-1)throw new Error('Tento kód neobsahuje roční plán péče.');
     if(d.form&&!(Number(v('area'))>0)){applyForm(d.form);saveForm()}
-    unlocked=true;paid=true;try{localStorage.setItem('mvgPlanCode',code)}catch(e){}render();return true})
+    unlocked=true;paid=true;try{localStorage.setItem('mvgPlanCode',code)}catch(e){}closeBuy();render();return true})
   .catch(function(e){if(!silent)setMsg('payMsg','err',e.message);else{try{localStorage.removeItem('mvgPlanCode')}catch(x){}}return false})}
+function ensureModal(){if(bmEl)return bmEl;bmEl=document.createElement('div');bmEl.className='bm';bmEl.id='buyModal';bmEl.setAttribute('aria-hidden','true');
+  bmEl.innerHTML='<div class="bm-bg" data-bm-close></div><div class="bm-box paywall" role="dialog" aria-modal="true" aria-labelledby="bmT"><button type="button" class="bm-x" aria-label="Zavřít okno" data-bm-close>×</button><div id="bmBody"></div></div>';
+  root.appendChild(bmEl);bmEl.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-bm-close]'))closeBuy()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bmEl.classList.contains('open'))closeBuy()});return bmEl}
+function setBuyModal(html){var m=ensureModal(),b=m.querySelector('#bmBody');if(!html){closeBuy();b.innerHTML='';return}
+  if(m.classList.contains('open')){var s=b.querySelector('#bmSum'),n=document.createElement('div');n.innerHTML=html;var ns=n.querySelector('#bmSum');if(s&&ns)s.textContent=ns.textContent;return}
+  b.innerHTML=html}
+function openBuy(){if(unlocked)return;var m=ensureModal();if(!m.querySelector('#buyEmail'))return;bmLast=document.activeElement;m.classList.add('open');m.setAttribute('aria-hidden','false');document.documentElement.classList.add('bm-lock');setTimeout(function(){var e=m.querySelector('#buyEmail');if(e)e.focus()},50)}
+function closeBuy(){if(!bmEl||!bmEl.classList.contains('open'))return;bmEl.classList.remove('open');bmEl.setAttribute('aria-hidden','true');document.documentElement.classList.remove('bm-lock');if(bmLast&&bmLast.focus)try{bmLast.focus()}catch(e){}}
+window.MVGreenPlanBuy={open:openBuy,close:closeBuy,isLocked:function(){return !unlocked}};
+// každé tlačítko „Koupit / Odemknout / Objednat“ otevře okno, nikam se neposouvá
+root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#koupit-plan"],#openBuy');if(a&&!unlocked){e.preventDefault();openBuy()}});
 function bindPay(){
-  var cb=document.getElementById('codeBtn');if(cb)cb.addEventListener('click',function(){checkCode(v('codeIn'))});
-  var bb=document.getElementById('buyBtn');if(bb)bb.addEventListener('click',function(){
+  var cb=document.getElementById('codeBtn');if(cb&&!cb.__b){cb.__b=1;cb.addEventListener('click',function(){checkCode(v('codeIn'))})}
+  var bb=document.getElementById('buyBtn');if(bb&&!bb.__b){bb.__b=1;bb.addEventListener('click',function(){
     var em=v('buyEmail').trim();if(!em){setMsg('payMsg','err','Zadejte prosím e-mail.');return}
     if(!document.getElementById('buyConsent').checked){setMsg('payMsg','err','Potvrďte prosím souhlas se zahájením plnění.');return}
     if(bb.disabled)return;bb.disabled=true;bb.classList.add('busy');bb.innerHTML='<span class="spin" aria-hidden="true"></span>Přesměrovávám na platbu…';setMsg('payMsg','','');
@@ -267,7 +284,7 @@ function bindPay(){
     ov.innerHTML='<div class="payov-box"><span class="spin big" aria-hidden="true"></span><b>Přesměrovávám vás na zabezpečenou platbu</b><span>Může to trvat až několik sekund. Nezavírejte prosím okno a neklikejte znovu.</span><span class="payov-slow" style="display:none">Trvá to déle než obvykle, platba se pořád připravuje. Vyčkejte prosím.</span></div>';
     document.body.appendChild(ov);var slow=setTimeout(function(){var el=ov.querySelector('.payov-slow');if(el)el.style.display='block'},12000);
     var stopBusy=function(){clearTimeout(slow);ov.remove();bb.disabled=false;bb.classList.remove('busy');bb.textContent='Objednat s povinností platby – 499 Kč'};
-    ajax('mvgreen_kod_buy',{email:em,consent:'1',package:'care',form:JSON.stringify(collectForm())}).then(function(d){location.href=d.redirect}).catch(function(e){stopBusy();setMsg('payMsg','err',e.message)})});
+    ajax('mvgreen_kod_buy',{email:em,consent:'1',package:'care',form:JSON.stringify(collectForm())}).then(function(d){location.href=d.redirect}).catch(function(e){stopBusy();setMsg('payMsg','err',e.message)})})}
   var pb=document.getElementById('prtBtn');if(pb)pb.addEventListener('click',function(){window.print()});
   var ib=document.getElementById('icsBtn');if(ib&&lastRes)ib.addEventListener('click',function(){
     var blob=new Blob([B.buildICS(lastRes)],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='trávník-připomínky.ics';
