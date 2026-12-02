@@ -287,7 +287,8 @@
   function climateSummary(c) {
     if (!c || !c.years) return null;
     var rows = [];
-    if (c.elevation != null) rows.push(['Nadmořská výška', Math.round(c.elevation) + ' m']);
+    if (c.elevation != null) rows.push(['Nadmořská výška' + (c.altShift ? ' vaší zahrady' : ''), Math.round(c.elevation) + ' m']);
+    if (c.altShift) rows.push(['Úprava termínů podle výšky', (c.altShift > 0 ? '+' : '') + c.altShift + ' dní (odhad: 3,5 dne na 100 m rozdílu oproti středu obce)']);
     if (c.lastSpringFrost) rows.push(['Poslední jarní mráz', 'v průměru ' + doyLabel(c.lastSpringFrost)]);
     if (c.firstAutumnFrost) rows.push(['První podzimní mráz', 'v průměru ' + doyLabel(c.firstAutumnFrost)]);
     if (c.soil10) rows.push(['Půda 10 °C (start vertikutace, aerifikace, dosevu)', 'v průměru ' + doyLabel(c.soil10)]);
