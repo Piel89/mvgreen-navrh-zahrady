@@ -383,7 +383,7 @@ body:has(#mvg-plan){overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){.mvg-plan .pv *{transition:none!important}}
 
 /* 2026-11-20: dotazník s živým obrázkem a světlý vzhled výsledku (jako schválený návrh „Trávníkový rok“); úvod stránky zůstává tmavý */
-.mvg-plan .qz,.mvg-plan .res{--panel:#fcfcfb;--panel2:#eef2e6;--fg:#1b2515;--muted:#5d6955;--line:#d6dccb;--lime:#2d6a2a;--ink:#ffffff;--note:#8a5a00;--warn:#b4451f;--K:#2a78d6;--N:#eb6834;--C:#1baf7a;--D:#8a5cc7;color:var(--fg)}
+.mvg-plan .qz{--panel:#fcfcfb;--panel2:#eef2e6;--fg:#1b2515;--muted:#5d6955;--line:#d6dccb;--lime:#2d6a2a;--ink:#ffffff;--note:#8a5a00;--warn:#b4451f;--K:#2a78d6;--N:#eb6834;--C:#1baf7a;--D:#8a5cc7;color:var(--fg)}
 .mvg-plan .qhid{display:none}
 .mvg-plan .tool{grid-template-columns:minmax(0,1fr)}
 .mvg-plan form.q{background:transparent;border:0;padding:0;position:static;display:block}
@@ -457,33 +457,8 @@ body:has(#mvg-plan){overflow-x:hidden}
 .mvg-plan .qz-tile:focus-visible,.mvg-plan .qz-chip:focus-visible,.mvg-plan .qz-btn:focus-visible,.mvg-plan .qz-prog button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
 
 /* výsledek ve světlém vzhledu: opravy pevných barev ze starého tmavého vzhledu */
-.mvg-plan .res .pcard,.mvg-plan .res .pv-card{box-shadow:0 8px 24px -14px rgba(27,37,21,.3)}
-.mvg-plan .res .keys li.high{color:#b4451f}.mvg-plan .res .keys li.medium{color:#7a4b00}
-.mvg-plan .res .ptease,.mvg-plan .res .pv-chips span,.mvg-plan .res .pv-bagbar,.mvg-plan .res .pv-scale{background:#eef2e6}
-.mvg-plan .res .pv-steps span,.mvg-plan .res .pv-what,.mvg-plan .res .pv-cl,.mvg-plan .res #pvChart text{color:#47523f;fill:#47523f}
-.mvg-plan .res #pvChart .pv-vlab{fill:#1b2515}
-.mvg-plan .res #pvChart .pv-klab{fill:#fff}
-.mvg-plan .res #pvChart text.pv-captx{fill:#b4451f}
-.mvg-plan .res .pv .lead{color:#47523f}
-.mvg-plan .res .pv-fill::after{color:#0d2a44}
-.mvg-plan .res .pv-now{color:#f4f7ec;background:#27541f}
-.mvg-plan .res .pv-now h3,.mvg-plan .res .pv-now .eyebrow{color:#f4f7ec}
-.mvg-plan .res .pv-now .eyebrow{color:#c9d5bb}
-.mvg-plan .res .proc .freq,.mvg-plan .res .pv-steps li::before,.mvg-plan .res .pv-badge.care{color:#fff}
-.mvg-plan .res .pv-box{color:transparent}.mvg-plan .res .pv-task[aria-pressed=true] .pv-box{color:#fff}
-.mvg-plan .res .pv-tog[aria-pressed=true] i::after{background:#fff}
-.mvg-plan .res .pv-mon,.mvg-plan .res .pv-mon .pv-mn{color:#f5f8ee}
-.mvg-plan .res .toc{background:#eef2e6}
-.mvg-plan .res .paywall{--fg:#efebe0;--muted:#a9b8ab;--lime:#c6e36c;--ink:#10200f;--line:rgba(239,235,224,.18);color:#efebe0}
-.mvg-plan .res .paywall input[type=email],.mvg-plan .res .paywall input[type=text]{background:#0b1711;color:#efebe0}
-.mvg-plan .res .lockbox{background:#fcfcfb}
-.mvg-plan .res .btn{background:#2d6a2a;color:#fff}
-.mvg-plan .res .paywall .btn{background:#c6e36c;color:#10200f}
 #mvg-plan .qz input[type=text],#mvg-plan .qz input[type=number]{background:#eef2e6;color:#1b2515;border:2px solid #d6dccb}
 #mvg-plan .qz h3{color:#1b2515}
-.mvg-plan .res{background:#eef2e6;border-radius:24px;padding:18px;border:2px solid #f7f9f2}
-#mvg-plan .res .pv-now h3{color:#f4f7ec}
-#mvg-plan .res .pv-hero h2{color:#1b2515}
 
 /* 2026-11-22: oprava přetékání dotazníku na mobilu (sloupec 1fr se roztáhl podle obsahu) a lišta pro správce */
 .mvg-plan .qz-grid,.mvg-plan .qz-steps,.mvg-plan .qz-card,.mvg-plan .qz-live{min-width:0;max-width:100%}
@@ -724,78 +699,217 @@ html:has(#mvg-plan),body:has(#mvg-plan){overflow-x:clip}
 .mvg-plan .pv-mhub span{font-size:clamp(10px,1.9vw,13px);color:#b9cdbf;line-height:1.25}
 .mvg-plan .pv-panels{display:grid;gap:14px;scroll-margin-top:12px}
 .mvg-plan .pv-tp{display:grid;gap:14px}.mvg-plan .pv-tp[hidden]{display:none}
-.mvg-plan .pv-tp.in{animation:pvIn .35s ease both}
+.mvg-plan .pv-tp.pin{animation:pvIn .35s ease both}
 @keyframes pvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mvg-plan .pv-tp.in{animation:none}.mvg-plan .mn-seg{transition:none}}
+@media (prefers-reduced-motion:reduce){.mvg-plan .pv-tp.pin{animation:none}.mvg-plan .mn-seg{transition:none}}
 .mvg-plan .pv-back{justify-self:start;background:#143a27;border:1px solid rgba(198,227,108,.35);border-radius:99px;padding:6px 14px;font:600 14px var(--f-b);color:#eaf6df;cursor:pointer;min-height:40px}
 .mvg-plan .pv-jump{display:none}
 @media print{.mvg-plan .pv-menu,.mvg-plan .pv-back{display:none}.mvg-plan .pv-tp[hidden]{display:grid!important}}
 @media (max-width:560px){.mvg-plan .mn-t{font-size:19px}.mvg-plan .pv-mhub b{font-size:22px}}
 /* 2026-12-01: popisky u posuvníku sečení byly světlé na světlém pozadí výsledku */
-#res .pv-lab{color:#4a5a4f}#res #pvBlades .pv-t1{fill:#4a5a4f;font-weight:700}#res #pvBlades .pv-trig{stroke:#6f8274}#res #pvBlades .pv-t3{fill:#b5482d}
 
-/* ===== Skin v2 (2026-12-01, Martin: „jako by ho dělal webový designer, kompaktní, poměr textu a obrázku“) =====
-   Zásady převzaté z prohlídky webů s nejlepšími plánovači (hlavně Sunday): jeden sloupec, jeden akcent, velké nadpisy,
-   krátké texty (do ~25 slov), obrázek vedle textu, sjednocené karty bez rámečků, střídání světlých pásů. */
-#res{--sk-ink:#10301f;--sk-card:#ffffff;--sk-band:#eef3e9;--sk-amber:#f2b84b;--sk-amber-d:#d99a1c;--sk-line:rgba(16,48,31,.09);gap:24px}
-/* hero: text vlevo, fotka vpravo, pas pod textem */
-#res .pv-top{grid-template-columns:1fr;gap:16px}
-@container (min-width:720px){#res .pv-top{grid-template-columns:1.05fr 1fr;grid-template-areas:"hero fig" "pass fig";align-items:stretch}#res .pv-hero{grid-area:hero;align-content:start}#res .pv-fig{grid-area:fig}#res .pv-pass{grid-area:pass}}
-#res .pv-fig{margin:0;position:relative;border-radius:20px;overflow:hidden;min-height:260px;box-shadow:0 14px 34px -18px rgba(16,48,31,.55)}
-#res .pv-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#res .pv-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(transparent,rgba(8,24,15,.78));color:#f3f7ef;font-size:13px;line-height:1.35}
-#res .pv-hero h2{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.01em}
-#res .pv-hero .lead{font-size:17px;max-width:46ch;color:#47523f}
-/* karty: jedna rodina */
-#res .pv-card:not(.pv-menu):not(.pv-stage),#res .pcard,#res .proc,#res .rc,#res .prob{background:var(--sk-card);border:1px solid var(--sk-line);border-radius:18px;box-shadow:0 1px 2px rgba(16,48,31,.05),0 14px 28px -20px rgba(16,48,31,.35)}
-#res .pv-card:not(.pv-stage):not(.pv-menu){padding:22px}
-#res .pv-card h3,#res .pcard h3{font-size:clamp(22px,3.2vw,30px);line-height:1.12;margin:2px 0 4px}
-#res .eyebrow{letter-spacing:.14em}
+/* ===== Skin v3 (2026-12-02, Martin: „plán z 90. let, chce to nejnovější webové trendy, použij barvy jako na mvgreen.cz“) =====
+   Barvy a písma převzaté z webu mvgreen.cz (tmavý les #0c1a13/#12261b, krémová #efebe0, limetka #c8e07a, Young Serif + Schibsted Grotesk).
+   Trendy: skleněné karty, světelné přechody v pozadí, velká čísla v serifu, lepicí hlavička panelu, jemné objevování při posunu. */
+#res{--lime:#c8e07a;--ink:#10200f;--gl:linear-gradient(150deg,rgba(28,58,41,.78),rgba(13,30,21,.74));--gl-b:rgba(239,235,224,.11);--gl-s:0 26px 54px -32px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07);position:relative;isolation:isolate;gap:26px;background:transparent;padding:0;border:0}
+#res::before{content:"";position:absolute;left:-6%;right:-6%;top:-60px;height:900px;z-index:-1;pointer-events:none;background:radial-gradient(540px 340px at 10% 4%,rgba(200,224,122,.15),transparent 70%),radial-gradient(640px 420px at 94% 14%,rgba(63,154,94,.24),transparent 70%),radial-gradient(700px 500px at 50% 60%,rgba(31,90,58,.18),transparent 75%)}
+#res h2,#res h3,#res h4{color:#efebe0}
+#res .eyebrow{color:var(--lime);letter-spacing:.16em}
+#res .muted,#res .pv-small{color:#a9b8ab}
+
+/* hlavní blok: fotka zahrady, velký nadpis, skleněné karty */
+#res .pv-top{position:relative;overflow:hidden;border-radius:30px;padding:clamp(18px,4vw,44px);display:grid;gap:18px;border:1px solid var(--gl-b);background:linear-gradient(180deg,rgba(7,18,12,.55) 0%,rgba(7,18,12,.9) 70%),var(--hero) center 40%/cover;box-shadow:var(--gl-s)}
+@container (min-width:760px){#res .pv-top{grid-template-columns:1.08fr 1fr;grid-template-areas:"hero cal" "pass cal";align-items:start;gap:22px 28px}#res .pv-hero{grid-area:hero}#res .pv-cal{grid-area:cal}#res .pv-pass{grid-area:pass}}
+#res .pv-hero h2{font-size:clamp(42px,7vw,76px);line-height:1;letter-spacing:-.015em;margin:6px 0 12px}
+#res .pv-hero h2 em{font-style:normal;color:var(--lime);display:block}
+#res .pv-hero .lead{font-size:clamp(16px,2vw,19px);max-width:44ch;color:#dfe6d6}
+#res .pv-pass,#res .pv-cal{background:rgba(9,22,15,.58);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--gl-b);border-radius:22px;box-shadow:var(--gl-s);overflow:hidden;color:#efebe0}
+#res .pv-pass{padding:0}
+#res .pv-pass .pv-pb{padding:16px 18px;display:grid;gap:12px}
+#res .pv-band{height:10px;background:repeating-linear-gradient(90deg,#2d6a2a 0 26px,#3f8a3b 26px 52px)}
+#res .pv-stamp{background:var(--lime);color:var(--ink);border-radius:99px;font-weight:800;letter-spacing:.08em}
+#res .pv-place{font-family:var(--f-d);font-size:clamp(26px,3.6vw,36px);color:#efebe0;line-height:1.1}
+#res .pv-sub{color:#a9b8ab}
+#res .pv-grid dt{color:#a9b8ab;letter-spacing:.1em}
+#res .pv-grid dd{color:#efebe0}
+#res .pv-grid>div{border-bottom:1px solid rgba(239,235,224,.12)}
+#res .pv-area{font-family:var(--f-d);font-size:26px;color:var(--lime)}
+#res .pv-chips span{background:rgba(200,224,122,.14);color:#e8f1c9;border-radius:99px}
+
+/* tři velká čísla */
+#res .pv-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;background:transparent;border:0;padding:0}
+#res .pv-score>div{background:var(--gl);border:1px solid var(--gl-b);border-radius:22px;padding:18px 20px;box-shadow:var(--gl-s)}
+#res .pv-score b{display:block;font-family:var(--f-d);font-weight:400;font-size:clamp(40px,6.5vw,68px);line-height:1;background:linear-gradient(120deg,#c8e07a,#efebe0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#res .pv-score span{display:block;margin-top:6px;color:#a9b8ab;font-size:14px}
+#res .pv-intro,#res #pv-wheel{display:none!important}
+
+/* karty: jedna rodina, sklo */
+#res .pv-card:not(.pv-menu),#res .pcard,#res .proc,#res .rc,#res .prob,#res .pv-now,#res #pvRules{background:var(--gl);border:1px solid var(--gl-b);border-radius:22px;box-shadow:var(--gl-s);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#efebe0}
+#res .pv-card:not(.pv-menu){padding:clamp(18px,2.6vw,28px)}
+#res .pv-card h3,#res .pcard h3{font-size:clamp(24px,3.4vw,34px);line-height:1.08;margin:2px 0 6px}
 #res .pv-card .muted,#res .pcard .muted,#res .rc>p,#res .pv-small{max-width:64ch}
-#res .pv-score{background:transparent;border:0;border-top:3px solid var(--sk-ink);border-radius:0;padding:14px 0 0;box-shadow:none;gap:16px}
-#res .pv-score b{font-size:clamp(28px,5vw,44px);color:var(--sk-ink)}
-/* úvod: čtyři kroky jsou nadbytečné, nahrazuje je kolo; zůstává jen pruh „Vždy platí“ */
-#res .pv-intro{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#res .pv-intro .pv-ih,#res .pv-intro .pv-steps,#res .pv-intro .pv-jump{display:none}
-#res .pv-intro .pv-rules{background:var(--sk-band);border-radius:14px;padding:12px 16px;border:0}
-/* panely na pastelovém pásu */
-#res .pv-panels{background:var(--sk-band);border-radius:26px;padding:clamp(12px,2.5vw,24px);margin-inline:calc(-1 * clamp(0px,1vw,10px))}
-#res .pv-tp{gap:18px}
-/* akcent: jantarová pro aktivní prvky */
-#res .pv-tog[aria-pressed=true] i{background:var(--sk-amber)}
-#res .pv-tog[aria-pressed=true]{border-color:var(--sk-amber-d)}
-#res .btn,#res .pv-cta{background:var(--sk-amber);color:#10301f}
-#res .pv-back{background:var(--sk-ink)}
-#res .pv-panels{justify-items:stretch}#res .pv-tp{width:100%;min-width:0}#res .pv-menu{box-shadow:0 20px 44px -26px rgba(8,24,15,.75)}
-.mvg-plan .nvd{display:grid;gap:8px;background:#eef3e9;border-radius:14px;padding:12px 14px}.mvg-plan .nvd label{font-weight:700;font-size:15px}.mvg-plan .nvd input{font:inherit;min-height:42px;border-radius:10px;border:1px solid #cbd8c3;padding:4px 10px;margin-left:8px}.mvg-plan .nvo{font-size:14.5px;line-height:1.6}
-/* výsledek má vlastní světlé pozadí na každé šířce (na mobilu dřív chybělo a tmavý text splynul s pozadím) */
-#res{background:#f1f4ea;border-radius:24px;padding:clamp(12px,3vw,24px)}
-@media (max-width:560px){#res{border-radius:18px;margin-inline:-6px}}
-/* Trávníkový kalendář s fotkami (2026-12-02) */
-#res .pv-cal{grid-area:fig;background:#fff;border-radius:20px;padding:14px;display:grid;gap:10px;align-content:start;box-shadow:0 14px 34px -22px rgba(16,48,31,.5);min-width:0}
+#res #pvRules{border-left:4px solid var(--lime);padding:14px 18px;gap:6px 22px}
+#res #pvRules b{color:var(--lime)}
+#res .pv-now{background:linear-gradient(135deg,rgba(63,154,94,.38),rgba(24,62,40,.62));border-color:rgba(200,224,122,.32);grid-template-columns:auto 1fr!important;padding:20px}
+#res .pv-now .pv-date{width:68px;min-width:68px;background:var(--lime);color:var(--ink);border-radius:18px}
+#res .pv-now h3{color:#fff}
+#res .pv-now li::before{background:var(--lime)}
+
+/* panely a lepicí hlavička */
+#res .pv-panels{background:transparent;padding:0;margin:0;justify-items:stretch}
+#res .pv-tp{width:100%;min-width:0;gap:18px}
+#res .pv-ph{position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;background:rgba(9,22,15,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--gl-b);box-shadow:0 14px 34px -22px rgba(0,0,0,.8)}
+#res .pv-pi{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--gl-b)}
+#res .pv-pi svg{width:28px;height:28px;fill:none;stroke:var(--a,#c8e07a);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#res .pv-pt{display:grid;gap:1px;min-width:0;flex:1}
+#res .pv-pt b{font-family:var(--f-d);font-weight:400;font-size:24px;line-height:1.1;color:#efebe0}
+#res .pv-pt small{font-size:13.5px;color:#a9b8ab}
+#res .pv-back{margin-left:auto;flex:none;background:rgba(200,224,122,.14);color:var(--lime);border:1px solid rgba(200,224,122,.35);border-radius:99px;padding:8px 14px;font:700 14px var(--f-b);min-height:40px;cursor:pointer;transition:background .2s,transform .2s}
+#res .pv-back:hover{background:rgba(200,224,122,.26);transform:translateY(-1px)}
+
+/* tlačítka a přepínače */
+#res .btn,#res .pv-cta{background:var(--lime);color:var(--ink);box-shadow:0 12px 30px -14px rgba(200,224,122,.6);transition:transform .2s,box-shadow .2s}
+#res .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(200,224,122,.75)}
+#res .pv-tog[aria-pressed=true]{border-color:var(--lime)}
+#res .pv-tog[aria-pressed=true] i{background:var(--lime)}
+#res .pv-link{color:var(--lime)}
+
+/* nový trávník: pole s datem */
+#res .nvd{display:grid;gap:8px;background:rgba(200,224,122,.08);border:1px solid rgba(200,224,122,.22);border-radius:16px;padding:14px 16px}
+#res .nvd label{font-weight:700;font-size:15px;color:#efebe0}
+#res .nvd input,#res .pv-dt input,#res .pc-d input{font:inherit;min-height:42px;border-radius:12px;border:1px solid rgba(239,235,224,.22);background:rgba(7,18,12,.6);color:#efebe0;color-scheme:dark;padding:4px 10px;margin-left:8px}
+#res .nvo{font-size:14.5px;line-height:1.6;color:#dfe6d6}
+
+/* trávníkový kalendář s fotkami */
+#res .pv-cal{padding:16px;display:grid;gap:12px;align-content:start}
 #res .pc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-#res .pc-head h3{margin:2px 0 0;font-family:var(--f-d);font-weight:400;font-size:21px;line-height:1.15;color:#17321f}
-#res .pc-yr{display:flex;align-items:center;gap:6px;color:#17321f}
-#res .pc-yr button{width:34px;height:34px;border-radius:50%;border:1px solid #cbd8c3;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#17321f}
-#res .pc-one,#res .pc-two figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#e4ebdc}
+#res .pc-head h3{margin:2px 0 0;font-size:24px;line-height:1.1;color:#efebe0}
+#res .pc-yr{display:flex;align-items:center;gap:8px;color:#efebe0}
+#res .pc-yr button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gl-b);background:rgba(255,255,255,.06);color:#efebe0;font-size:18px;line-height:1;cursor:pointer}
+#res .pc-yr button:hover{background:rgba(200,224,122,.2)}
+#res .pc-one,#res .pc-two figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#0b1711}
 #res .pc-one img,#res .pc-two img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-#res .pc-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#res .pc-one figcaption,#res .pc-two figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(8,24,15,.8));color:#f3f7ef;font-size:12.5px;line-height:1.3}
-#res .pc-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-#res .pc-t{position:relative;aspect-ratio:1;border-radius:10px;border:1.5px dashed #b9c9b0;background:#f3f6ee;cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#4b6b55;font:inherit}
+#res .pc-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#res .pc-one figcaption,#res .pc-two figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(5,14,9,.88));color:#efebe0;font-size:12.5px;line-height:1.3}
+#res .pc-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+#res .pc-t{position:relative;aspect-ratio:1;border-radius:12px;border:1.5px dashed rgba(239,235,224,.28);background:rgba(255,255,255,.04);cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#b9cdbf;font:inherit;transition:transform .2s,border-color .2s}
+#res .pc-t:hover{transform:translateY(-2px);border-color:var(--lime)}
 #res .pc-t.has{border-style:solid;border-color:transparent}
 #res .pc-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#res .pc-t.on{outline:3px solid #d99a2b;outline-offset:1px}
+#res .pc-t.on{outline:2px solid var(--lime);outline-offset:2px}
 #res .pc-plus{font-size:20px;line-height:1}
-#res .pc-m{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 0;background:rgba(255,255,255,.85);color:#17321f;text-align:center}
+#res .pc-m{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 0;background:rgba(7,18,12,.78);color:#efebe0;text-align:center}
 #res .pc-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#res .pc-b{min-height:40px;border-radius:999px;border:1px solid #cbd8c3;background:#fff;padding:0 14px;font:inherit;font-size:14px;font-weight:700;color:#17321f;cursor:pointer}
-#res .pc-add{background:#1d4a33;color:#fff;border-color:#1d4a33}
-#res .pc-b[aria-pressed="true"]{background:#eef3e9}
-#res .pc-del{color:#a33}
-#res .pc-d{font-size:13.5px;font-weight:700;color:#17321f}
-#res .pc-d input{font:inherit;min-height:38px;border-radius:10px;border:1px solid #cbd8c3;padding:2px 8px;margin-left:4px}
-#res .pc-note{margin:0;font-size:12.5px;color:#5a6e5f;line-height:1.45}
-@container (max-width:719px){#res .pv-cal{grid-area:auto}}
-@media (max-width:480px){#res .pc-strip{grid-template-columns:repeat(4,1fr)}}
-#res .pc-d input{background:#fff;color:#17321f;color-scheme:light}
+#res .pc-b{min-height:40px;border-radius:999px;border:1px solid var(--gl-b);background:rgba(255,255,255,.06);padding:0 15px;font:inherit;font-size:14px;font-weight:700;color:#efebe0;cursor:pointer}
+#res .pc-add{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+#res .pc-b[aria-pressed="true"]{background:rgba(200,224,122,.2)}
+#res .pc-del{color:#f0a28a}
+#res .pc-d{font-size:13.5px;font-weight:700;color:#efebe0}
+#res .pc-note{margin:0;font-size:12.5px;color:#a9b8ab;line-height:1.45}
+@container (max-width:759px){#res .pv-cal{grid-area:auto}}
+@media (max-width:480px){#res .pc-strip{grid-template-columns:repeat(4,1fr)}#res .pv-ph .pv-back{padding:6px 11px;font-size:13px}#res .pv-pt b{font-size:21px}}
+
+/* jemné objevování karet při posunu (jen když JS zapne třídu rv-on; v tisku a při omezeném pohybu vypnuto) */
+#res.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+#res.rv-on .rv.rvd{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#res.rv-on .rv{opacity:1;transform:none;transition:none}}
+@media print{#res.rv-on .rv{opacity:1!important;transform:none!important}#res::before{display:none}#res .pv-top{background:#fff!important;color:#000}}
+/* doladění Skin v3 */
+#res .pv-tp>*{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
+#res .pv-score{grid-template-columns:repeat(3,minmax(0,1fr))}
+#res .pv-score b{font-size:clamp(28px,6.2vw,68px)}
+#res .pv-hero h2{font-size:clamp(38px,5.4vw,66px)}
+@media (max-width:560px){#res .pv-score>div{padding:14px 12px}#res .pv-score span{font-size:12.5px}}
+@media (max-width:480px){#res .pc-head h3{font-size:20px}}
+/* tisk: tmavý vzhled se v tisku změní na černý text na bílém (pozadí se obvykle netisknou) */
+@media print{#res,#res *{color:#000!important;-webkit-text-fill-color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#res .pv-top{border:0!important}#res .pv-ph{position:static!important}#res .pv-menu,#res .pv-cal{display:none!important}#res .pv-card,#res .pcard,#res .proc,#res .rc,#res .pv-now{border:1px solid #bbb!important}}
+
+/* Přepínač zobrazení a kalendář na tisk (2026-12-02) */
+#res .pv-view{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-self:start;padding:6px;border-radius:99px;background:rgba(9,22,15,.7);border:1px solid var(--gl-b);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#res .pv-vl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9b8ab;padding:0 10px 0 12px}
+#res .pv-view button{border:0;border-radius:99px;padding:9px 16px;min-height:40px;font:700 14.5px var(--f-b);color:#dfe6d6;background:transparent;cursor:pointer;transition:background .2s,color .2s}
+#res .pv-view button:hover{background:rgba(200,224,122,.14)}
+#res .pv-view button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#res .pv-calv{display:none}
+#pvRoot.v-cal .pv-calv{display:block;background:var(--gl);border:1px solid var(--gl-b);border-radius:24px;box-shadow:var(--gl-s);padding:clamp(16px,3vw,32px)}
+#pvRoot.v-cal #pvMenu,#pvRoot.v-cal #pvPanels{display:none}
+#pvRoot.v-all #pvMenu{display:none}
+#pvRoot.v-all .pv-back{display:none}
+#pvRoot.v-all .pv-panels{gap:34px}
+#pvRoot.v-all .pv-tp{gap:18px}
+#res .cv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+#res .cv-head h3{margin:2px 0 0;font-size:clamp(26px,4vw,38px)}
+#res .cv-act{display:flex;gap:8px;flex-wrap:wrap}
+#res .btn.ghost{background:rgba(255,255,255,.06);color:#efebe0;border:1px solid var(--gl-b);box-shadow:none}
+#res .cv-m{margin:22px 0 8px;font-family:var(--f-d);font-weight:400;font-size:22px;color:var(--lime);border-bottom:1px solid rgba(239,235,224,.14);padding-bottom:6px}
+#res .cv-r{display:grid;grid-template-columns:22px 74px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;margin:6px 0;border-radius:14px;background:rgba(255,255,255,.05);border-left:7px solid #8d96c6}
+#res .cv-r.k-N{border-left-color:#7fcf5f}#res .cv-r.k-K{border-left-color:#e8a83f}#res .cv-r.k-C{border-left-color:#5fa6ea}#res .cv-r.k-D{border-left-color:#b48be0}
+#res .cv-r.k-P,#res .cv-r.k-V,#res .cv-r.k-T,#res .cv-r.k-A,#res .cv-r.k-S{border-left-color:#e4806a}
+#res .cv-box{width:20px;height:20px;border:2px solid rgba(239,235,224,.5);border-radius:5px;display:block}
+#res .cv-d{font-family:var(--f-d);font-weight:400;font-size:22px;color:#efebe0;font-variant-numeric:tabular-nums}
+#res .cv-w{font-weight:600;color:#efebe0;font-size:16px}
+#res .cv-q{font-family:var(--f-d);color:var(--lime);font-size:17px;white-space:nowrap}
+#res .cv-foot{margin:18px 0 0;font-size:13.5px;color:#a9b8ab}
+@media (max-width:560px){#res .cv-r{grid-template-columns:20px 62px minmax(0,1fr);gap:8px 10px}#res .cv-q{grid-column:3;white-space:normal;font-size:15px}#res .cv-d{font-size:19px}#res .pv-vl{display:none}}
+/* tisk kalendáře: jen tabulka, černý text, barva jen v levém pruhu (okraje se tisknou vždy) */
+@page{margin:12mm}
+@media print{
+  #pvRoot.v-cal>*:not(#pvCalView){display:none!important}
+  #pvRoot.v-cal #pvCalView{display:block!important;border:0!important;padding:0!important}
+  #res .cv-act{display:none!important}
+  #res .cv-m{border-bottom:2px solid #000!important;margin:14px 0 4px!important;font-size:16pt!important}
+  #res .cv-r{break-inside:avoid;border:1px solid #bbb!important;border-left-width:9px!important;padding:8px 10px!important;margin:4px 0!important}
+  #res .cv-r.k-N{border-left-color:#4caf2a!important}#res .cv-r.k-K{border-left-color:#e08b00!important}#res .cv-r.k-C{border-left-color:#1e7fd6!important}#res .cv-r.k-D{border-left-color:#8a4fcf!important}
+  #res .cv-r.k-P,#res .cv-r.k-V,#res .cv-r.k-T,#res .cv-r.k-A,#res .cv-r.k-S{border-left-color:#d9452a!important}
+  #res .cv-box{border:2px solid #000!important}
+  #res .cv-d{font-size:15pt!important}#res .cv-w{font-size:12.5pt!important}#res .cv-q{font-size:12pt!important}
+  #res .pv-view{display:none!important}
+}
+@media print{#pvRoot.v-all .pv-view{display:none!important}}
+/* hlavní blok bez fotky: sekaný pruh jako výchozí pozadí */
+#res .pv-top{background:linear-gradient(180deg,rgba(7,18,12,.55) 0%,rgba(7,18,12,.9) 70%),var(--hero,var(--hero-def,repeating-linear-gradient(90deg,#15402a 0 56px,#1a4c31 56px 112px))) center 40%/cover}
+#res .pc-empty{display:grid;place-items:center;gap:6px;text-align:center;min-height:200px;padding:20px;background:repeating-linear-gradient(90deg,rgba(63,154,94,.16) 0 34px,rgba(63,154,94,.08) 34px 68px);border:1px dashed rgba(239,235,224,.25);border-radius:16px;color:#dfe6d6}
+#res .pc-empty svg{width:46px;height:46px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#res .pc-empty b{font-family:var(--f-d);font-weight:400;font-size:20px;color:#efebe0}
+#res .pc-empty span{font-size:13.5px;max-width:30ch}
+/* Návody krok za krokem (2026-12-02, Martin: „není to zarovnané a hezké“): bez karty v kartě, kroky jako číslované řádky */
+#res #p-drn{background:transparent;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:12px}
+#res #p-drn .phead{padding:4px 4px 2px}
+#res #p-drn .phead h3{font-size:clamp(26px,3.6vw,38px)}
+#res #p-drn .phead p,#res #p-drn>p{max-width:62ch}
+#res details.proc{margin:0;width:100%;box-sizing:border-box;overflow:hidden}
+#res details.proc>summary{padding:16px 20px;min-height:64px;gap:14px}
+#res details.proc .pt b{font-size:clamp(19px,2.4vw,23px);line-height:1.15;color:#efebe0}
+#res details.proc .pt small{display:block;white-space:normal;color:#a9b8ab;font-size:13.5px}
+#res details.proc>summary::after{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(200,224,122,.14);color:var(--lime);font-size:20px;flex:none}
+#res details.proc[open]{border-color:rgba(200,224,122,.32)}
+#res details.proc .pbody{padding:2px 20px 22px;gap:14px;border-top:1px solid rgba(239,235,224,.1);padding-top:16px}
+#res details.proc .pbody p{max-width:none}
+#res details.proc .why{font-size:16px;color:#dfe6d6}
+#res details.proc .amt{background:rgba(200,224,122,.09);border:1px solid rgba(200,224,122,.2);border-radius:12px;padding:10px 14px;color:#efebe0}
+#res details.proc ol{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;gap:10px}
+#res details.proc ol li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.55;color:#efebe0}
+#res details.proc ol li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);font:800 14px var(--f-b);margin-top:1px}
+#res details.proc .avoid{background:rgba(240,162,138,.1);border-left:4px solid #f0a28a;border-radius:10px;padding:10px 14px;color:#f6c7b8}
+#res details.proc .meta,#res details.proc .ver{color:#a9b8ab}
+#res details.proc .nvd{margin-top:2px}
+@media (max-width:560px){#res details.proc>summary{padding:14px}#res details.proc .pbody{padding:14px 14px 18px}#res details.proc ol li{grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:15.5px}}
+@media (max-width:560px){#res .pv-view{width:100%;box-sizing:border-box;justify-content:space-between;flex-wrap:nowrap}#res .pv-view button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}}
+
+/* kalendář: údržba sekačky, zálivka, vedra; stejně velké karty pravidel sečení */
+#res .cv-r.k-M{border-left-color:#b9a6e8}#res .cv-r.k-W{border-left-color:#4fc0d8}#res .cv-r.k-H{border-left-color:#f2b84b;background:rgba(242,184,75,.1)}
+#res .cv-n{display:block;margin-top:3px;font-weight:400;font-size:13.5px;line-height:1.45;color:#b9cdbf}
+#res .cv-warn{font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:#f2b84b;color:#2a1c00;border-radius:99px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+#res .rgrid{align-items:stretch}
+#res .rc{grid-template-rows:auto 1fr auto;align-content:stretch;height:100%;box-sizing:border-box}
+@media print{#res .cv-r.k-M{border-left-color:#7a5cc9!important}#res .cv-r.k-W{border-left-color:#1d9db8!important}#res .cv-r.k-H{border-left-color:#e08b00!important}#res .cv-n{font-size:10pt!important;color:#333!important}#res .cv-warn{border:1px solid #000!important;padding:0 6px!important}}
+#res .rc{min-height:200px}@media (max-width:560px){#res .rc{min-height:0}}
+/* bez karty v kartě i u Sečení, Zálivky a Chorob; řádky průvodce jako stejné karty */
+#res #p-seceni,#res #p-zalivka,#res #p-problemy{background:transparent;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:14px}
+#res #p-seceni .phead h3,#res #p-zalivka .phead h3,#res #p-problemy .phead h3{font-size:clamp(26px,3.6vw,38px)}
+#res .prob{border-radius:16px;padding:16px 20px;min-height:58px;box-sizing:border-box}
+#res .prob summary{font-size:16.5px;display:flex;align-items:center;min-height:26px}
+#res .prob[open]{border-color:rgba(200,224,122,.32)}
+#res #p-seceni .rc{min-height:180px}#res #p-zalivka .rc{min-height:228px}
+@media (max-width:560px){#res #p-seceni .rc,#res #p-zalivka .rc{min-height:0}}
+#res #p-seceni .rc{min-height:204px}

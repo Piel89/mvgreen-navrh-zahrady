@@ -16,7 +16,7 @@
     rules: [
       'Sekejte na výšku, kterou chcete mít, ale nikdy neuberte víc než třetinu stébla najednou. Sekejte tedy ve chvíli, kdy tráva naroste zhruba o polovinu nad cílovou výšku.',
       'V horku a suchu nesekejte nakrátko: nechte stéblo delší, o 1–2 cm podle druhu trávy.',
-      'Nůž udržujte ostrý (naostřit před sezónou a v jejím průběhu znovu) – tupý nůž stébla trhá a natržené konce snáz chytají choroby.',
+      'Nůž udržujte ostrý (naostřit před sezónou a v jejím průběhu znovu) – tupý nůž stébla trhá a natržené konce snáz chytají choroby. Poznáte to tak, že se tráva začne třepit a konce stébel zežloutnou: nůž je tupý, ostřete ho hned, nečekejte na termín.',
       'Nesekejte mokrou trávu.',
       'Posečenou hmotu v době, kdy kvete lipnice roční (květen–červen, září), sbírejte do koše – omezíte její semena.',
       'Poslední seč na podzim na běžnou výšku, nenechávejte do zimy dlouhou trávu (plíseň sněžná).',
@@ -25,7 +25,7 @@
     meta: [
       { i: 'third', t: 'Nejvýš třetinu stébla', k: '⅓' , s: 'Sekejte, když tráva naroste zhruba o polovinu nad cílovou výšku.' },
       { i: 'heat', t: 'V horku o 1–2 cm výš', k: '+1–2 cm' , s: 'V suchu nesekejte nakrátko, nechte stéblo delší podle druhu trávy.' },
-      { i: 'blade', t: 'Ostrý nůž', k: 'ostrý' , s: 'Ostřete před sezónou i během ní, tupý nůž stébla trhá.' },
+      { i: 'blade', t: 'Ostrý nůž', k: 'ostrý' , s: 'Třepí se tráva a žloutnou konce? Nůž je tupý.' },
       { i: 'nowet', t: 'Ne na mokrou trávu', k: 'suchá' , s: 'Seč počká, až tráva oschne.' },
       { i: 'basket', t: 'Lipnice: do koše', k: 'květ–čvn, zář' , s: 'V květnu, červnu a září sbírejte posečenou hmotu a omezíte semena lipnice.' },
       { i: 'last', t: 'Poslední seč na podzim', k: 'běžná výška' , s: 'Do zimy nenechávejte dlouhou trávu, hrozí plíseň sněžná.' },
@@ -41,7 +41,7 @@
       'První rok žádnou vertikutaci ani aerifikaci, jen sečení a dosev holých míst.',
     ],
     mowerNote: {
-      reel: 'Vřetenová sekačka stříhá jako nůžky a jde nízko – nejlepší pro jemné kostřavy a anglický trávník.',
+      reel: 'Vřetenová sekačka stříhá jako nůžky a jde nízko – nejlepší pro jemné kostřavy a anglický trávník. Zkouška ostrosti vřetene: vložte proužek papíru mezi vřeteno a spodní nůž a otočte vřetenem. Papír se musí čistě přeříznout. Špatně je, když se nepřereže celý, je otrhaný, nebo se vřeteno do něj jen zakousne.',
       rotary: 'Rotační sekačka: jemné kostřavy nesnesou nízký střih, držte vyšší výšku.',
       robot: 'Robotická sekačka seče často a málo a posečenou trávu nesbírá, jen ji mulčuje – vhodné pomalu rostoucí druhy; trávník vyčesávejte každý měsíc, jinak se tvoří plsť. Pomůže i přípravek na rozklad plsti (enzymy).',
     },
@@ -136,6 +136,11 @@
       sign: 'houbovitá hnědá vrstva mezi zemí a zelenými stébly, víc než ~1,3 cm',
       prevent: 'Pravidelné vyčesávání, propichování, nepřehnojovat.',
       fix: 'Vertikutace (hlavně konec srpna–září), aerifikace, pískování.' },
+    // Martin 2026-12-02: „jak se začne tráva třepit a začne mít zažloutlé konce, je tvůj nůž“ – není choroba, ale často se za ni považuje
+    { key: 'dullblade', name: 'Tupý nůž sekačky (není choroba)', when: 'kdykoli v sezóně, hlavně když se dlouho neostřilo',
+      sign: 'tráva se začne třepit a konce stébel zežloutnou; špičky jsou roztřepené, ne rovně seříznuté',
+      prevent: 'Nůž ostřete před sezónou a pak průběžně: u anglického trávníku každé 4 týdny, u vřetenové sekačky lapujte vřeteno a seřiďte spodní nůž. Zkouška: proužek papíru se musí čistě přeříznout.',
+      fix: 'Ostřete hned, nečekejte na termín. Trávník doroste a stačí ho dál sekat ostrým nožem; nic dalšího kupovat ani stříkat nemusíte.' },
   ];
 
   /** Celoroční návyky – co dělat pravidelně (Martin: ráno stahovat rosu). */

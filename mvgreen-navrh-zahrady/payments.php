@@ -509,6 +509,7 @@ function mvgreen_buy_handle() {
     update_post_meta($post_id, '_mvg_amount', (int) $package['price']);
     update_post_meta($post_id, '_mvg_status', 'pending');
     update_post_meta($post_id, '_mvg_order_number', $order_number);
+    mvgreen_store_consent($post_id);
     mvgreen_store_grants($post_id, $package);
     update_post_meta($post_id, '_mvg_back', $back);
 
@@ -582,6 +583,31 @@ function mvgreen_gopay_notify_handle() {
 }
 
 /** Aktivuje kód (uvolní použití) a pošle ho e-mailem. Volá se jen po ověřeném stavu PAID. */
+// 2026-12-02 (GDPR a podmínky): důkaz souhlasu se zahájením plnění a ztrátou práva na odstoupení – čas, verze podmínek a otisk IP (ne samotná IP).
+define('MVGREEN_VOP_REV', '2026-12-02');
+function mvgreen_store_consent($post_id) {
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+    update_post_meta($post_id, '_mvg_consent', wp_json_encode([
+        't' => time(), 'vop' => MVGREEN_VOP_REV, 'ip' => $ip ? hash('sha256', $ip . wp_salt('auth')) : '',
+    ]));
+}
+
+// 2026-12-02: nezaplacené a zrušené objednávky (e-mail zákazníka) se po 30 dnech mažou; zaplacené zůstávají (viz zásady ochrany osobních údajů).
+add_action('init', function () {
+    if (!wp_next_scheduled('mvgreen_cleanup_unpaid')) wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', 'mvgreen_cleanup_unpaid');
+});
+add_action('mvgreen_cleanup_unpaid', function () {
+    $q = new WP_Query([
+        'post_type' => 'mvgreen_kod', 'post_status' => 'any', 'posts_per_page' => 50, 'fields' => 'ids', 'no_found_rows' => true,
+        'date_query' => [['before' => '30 days ago']],
+        'meta_query' => [['key' => '_mvg_status', 'value' => ['pending', 'canceled'], 'compare' => 'IN']],
+    ]);
+    foreach ($q->posts as $id) {
+        if (get_post_meta($id, '_mvg_status', true) === 'paid') continue;
+        wp_delete_post($id, true);
+    }
+});
+
 /** Odešle e-mail až po odeslání odpovědi prohlížeči/Stripe (shutdown) – SMTP trvá několik sekund (2026-11-20: odpověď webhooku trvala 6–8 s). */
 function mvgreen_mail_later($to, $subject, $body) {
     add_action('shutdown', function () use ($to, $subject, $body) { wp_mail($to, $subject, $body); });
@@ -608,6 +634,7 @@ function mvgreen_activate_code($post_id) {
         // 2026-11-17: kupující plánu trávníku dostával e-mail o „AI návrhu zahrady“.
         $back = get_post_meta($post_id, '_mvg_back', true);
         $link = $back ? strtok($back, '#') . '#kod=' . rawurlencode($code) : '';
+        $terms = home_url('/obchodni-podminky/');
         $body = "Dobrý den,
 
 děkujeme za platbu. Váš roční plán péče o trávník je odemčený.
@@ -623,9 +650,12 @@ Kód k plánu:
 " : '')
             . "Na jiném zařízení zadejte kód na stránce plánu do pole „Už máte kód z e-mailu?“ a vyplňte znovu údaje o trávníku.
 "
-            . "Kód si uschovejte, platí po celý rok.
+            . "Kód si uschovejte. Přístup k plánu platí, dokud plán na webu provozujeme. Kód nikomu nepředávejte.
 
 Připomínky do kalendáře si uložíte tlačítkem v plánu.
+
+Potvrzení souhlasu: před zaplacením jste výslovně souhlasili se zahájením plnění ihned po zaplacení a vzali na vědomí, že tím ztrácíte právo na odstoupení od smlouvy do 14 dnů (§ 1837 písm. l občanského zákoníku). Obchodní podmínky: " . $terms . "
+Reklamace a dotazy: " . MVGREEN_EMAIL . "
 
 Martin Vondrovic
 MV GREEN, Domažlice";
@@ -781,6 +811,7 @@ function mvgreen_kod_buy_handle() {
     update_post_meta($post_id, '_mvg_amount', (int) $package['price']);
     update_post_meta($post_id, '_mvg_status', 'pending');
     update_post_meta($post_id, '_mvg_order_number', $order_number);
+    mvgreen_store_consent($post_id);
     mvgreen_store_grants($post_id, $package);
     if (in_array('care', $package['grants'], true) && !empty($_POST['form'])) {
         $form_json = mvgreen_sanitize_plan_form(wp_unslash($_POST['form']));

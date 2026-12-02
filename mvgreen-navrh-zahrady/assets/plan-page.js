@@ -176,7 +176,7 @@ function render(){
   if(unlocked&&r.months&&r.months.length)h+='<section class="prt-cal"><h3>Celý rok měsíc po měsíci</h3>'+r.months.map(function(m){var it=(m.items||[]);return '<div class="prt-m"><b>'+esc(m.name)+'</b>'+(it.length?'<ul>'+it.map(function(i){return '<li><b>'+esc(i.title)+'</b>'+(i.detail?' – '+esc(i.detail):'')+(i.cond?' <i>'+esc(i.cond)+'</i>':'')+'</li>'}).join('')+'</ul>':'<p>Trávník odpočívá.</p>')+'</div>'}).join('')+'</section>';
   res.innerHTML=h;
   var at=document.getElementById('admToggle');if(at)at.addEventListener('click',function(){unlocked=!unlocked;render()});
-  if(NEW){var P={place:v('obec').trim(),alt:v('alt'),irrKey:v('irr'),soil:selTxt('soil'),sun:selTxt('sun'),irr:selTxt('irr'),grass:selTxt('grass'),probs:[].map.call(form.querySelectorAll('input[name="prob"]:checked,input[name="sym"]:checked,#dog:checked'),function(i){return i.parentNode.textContent.trim()})};
+  if(NEW){var P={place:v('obec').trim(),alt:v('alt'),mower:v('mower'),irrKey:v('irr'),soil:selTxt('soil'),sun:selTxt('sun'),irr:selTxt('irr'),grass:selTxt('grass'),probs:[].map.call(form.querySelectorAll('input[name="prob"]:checked,input[name="sym"]:checked,#dog:checked'),function(i){return i.parentNode.textContent.trim()})};
     P.mow=[selTxt('mow'),selTxt('mower'),v('mowh')?v('mowh')+' cm':''].filter(Boolean).join(', ');
     window.MVGreenPlanOutput.mount({r:r,rows:rows,climate:climate,prof:P,area:area});if(window.MVGreenPlanOutput.unify&&unlocked)window.MVGreenPlanOutput.unify()}
   if(!unlocked){var sa=st&&st.querySelector('a');if(sa){sa.setAttribute('href','#koupit-plan');sa.textContent='Koupit plán'}}

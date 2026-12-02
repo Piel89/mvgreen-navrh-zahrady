@@ -207,6 +207,14 @@
     // karty (2026-12-01): stejné texty jako seznamy výše, jen s ikonou, titulkem a číslem; dynamické věty mají svoje karty
     var MM = KB.MOW.meta || [], WM = KB.WATER.meta || [];
     var mowCards = KB.MOW.rules.map(function (x, i) { var m = MM[i] || {}; return { i: m.i || 'blade', t: m.t || '', k: m.k || '', s: m.s || '', x: x }; });
+    // Anglický trávník (Martin 2026-12-02: „ostření každé 4 týdny“): nůž ostřit, vřeteno lapovat každé 4 týdny po celou sezónu
+    if ((tier || a.tier) === 'representative') {
+      var BL = 'U anglického trávníku nůž ostřete (u vřetenové sekačky seřiďte a lapujte vřeteno) každé 4 týdny po celou sezónu. Poznáte to tak, že se tráva začne třepit a konce stébel zežloutnou: nůž je tupý, ostřete ho hned.';
+      mowCards.forEach(function (c) { if (c.i === 'blade') { c.k = '4 týdny'; c.s = 'Anglický trávník: ostřete každé 4 týdny, nebo hned, když se špičky třepí.'; c.x = BL; } });
+      mow = mow.map(function (x) { return /^Nůž udržujte ostrý/.test(x) ? BL : x; });
+    }
+    // Martin 2026-12-02: zkouška ostrosti vřetene proužkem papíru
+    if (a.mower === 'reel') mowCards.forEach(function (c) { if (c.i === 'blade') c.x += ' Zkouška ostrosti vřetene: vložte proužek papíru mezi vřeteno a spodní nůž a otočte vřetenem. Papír se musí čistě přeříznout. Špatně je, když se nepřereže celý, je otrhaný, nebo se vřeteno do něj jen zakousne.'; });
     if (h > 0) mowCards.unshift({ i: 'ruler', t: 'Vaše výška sečení', k: String(h).replace('.', ',') + ' cm', x: mow[0] });
     if (a.mower && KB.MOW.mowerNote[a.mower]) mowCards.push({ i: 'mower', t: 'Vaše sekačka', k: ({ reel: 'vřetenová', rotary: 'rotační', robot: 'robot' })[a.mower] || '', x: KB.MOW.mowerNote[a.mower] });
     if ((a.tier === 'standard' || a.tier === 'low') && a.mower !== 'robot') mowCards.push({ i: 'mulch', t: 'Mulčování', k: 'šetří dusík', x: mow[mow.length - 1] });

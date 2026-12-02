@@ -217,7 +217,7 @@ add_shortcode('mvgreen_srovnani', function ($a) {
  */
 add_shortcode('mvgreen_obchodni_podminky', function () {
     // Při změně textu podmínek zvyš revizi – datum účinnosti se pak posune na den prvního zobrazení.
-    $vop_rev = '2026-11-08';
+    $vop_rev = defined('MVGREEN_VOP_REV') ? MVGREEN_VOP_REV : '2026-12-02';
     if (get_option('mvgreen_vop_rev') !== $vop_rev) {
         delete_option('mvgreen_vop_ucinnost');
         update_option('mvgreen_vop_rev', $vop_rev, false);
@@ -232,7 +232,7 @@ add_shortcode('mvgreen_obchodni_podminky', function () {
     };
     $out = '<div class="mvg-legal mvg-site mvg-wrap">'
         . '<h1>Obchodní podmínky</h1>'
-        . '<p class="mvg-legal__intro">Těmito obchodními podmínkami se řídí nákup digitálního obsahu (AI návrh zahrady a/nebo roční plán péče o trávník) na webu mvgreen.cz. Podmínky jsou vydané podle § 1751 zákona č. 89/2012 Sb., občanský zákoník, a jsou účinné od ' . esc_html($ucinnost) . '.</p>';
+        . '<p class="mvg-legal__intro">Těmito obchodními podmínkami se řídí nákup digitálního obsahu (roční plán péče o trávník) na webu mvgreen.cz. Podmínky jsou vydané podle § 1751 zákona č. 89/2012 Sb., občanský zákoník, a jsou účinné od ' . esc_html($ucinnost) . '.</p>';
 
     $out .= $sec('1. Prodávající', '<ul>'
         . '<li>Martin Vondrovic, podnikající pod obchodním označením MV GREEN</li>'
@@ -242,42 +242,37 @@ add_shortcode('mvgreen_obchodni_podminky', function () {
         . '<li>kontakt: <a href="mailto:' . MVGREEN_EMAIL . '">' . MVGREEN_EMAIL . '</a>, <a href="tel:' . MVGREEN_PHONE_INTL . '">' . esc_html(MVGREEN_PHONE) . '</a></li>'
         . '</ul>');
 
-    $out .= $sec('2. Co se prodává', '<p>Předmětem prodeje je výhradně digitální obsah nedodávaný na hmotném nosiči, vygenerovaný na základě údajů, které kupující sám zadá:</p><ul>'
-        . '<li><strong>AI návrh zahrady (89 Kč)</strong> – vizualizace zahrady vytvořená pomocí umělé inteligence z fotografie a popisu zadaného kupujícím, včetně orientačního rozmístění výsadby, seznamu rostlin s cenou a plánu péče.</li>'
-        . '<li><strong>Roční plán péče o trávník (499 Kč)</strong> – dvanáctiměsíční plán hnojení a péče o trávník sestavený podle plochy, lokality a stavu trávníku, které kupující zadá.</li>'
-        . '<li><strong>Balíček AI návrh + roční plán péče (549 Kč)</strong> – obojí výše zvýhodněně.</li>'
-        . '</ul><p>Nejde o odbornou zahradnickou ani zahradně-architektonickou konzultaci na místě, ani o závazné projektové či stavební řešení. Výstupy jsou orientační a vycházejí z údajů zadaných kupujícím a obecných agronomických doporučení – před realizací je vhodné je ověřit na místě.</p>');
+    $out .= $sec('2. Co se prodává', '<p>Předmětem prodeje je digitální obsah dodaný online, bez hmotného nosiče: <strong>roční plán péče o trávník (499 Kč)</strong>. Je to dvanáctiměsíční plán hnojení a péče, který se vypočítá z údajů, které kupující sám zadá (obec, plocha, typ trávníku, jeho stav a další odpovědi). Obsahuje termíny hnojení a zásahů, složení a množství hnojiva přepočtené na plochu kupujícího, postupy zásahů, doporučení sečení a zálivky, trávníkový kalendář a možnost uložit si připomínky do kalendáře v telefonu.</p>'
+        . '<p>Plán vychází z údajů zadaných kupujícím, z dat o podnebí zadané obce za posledních několik let a z obecných agronomických postupů pro české podmínky. Nejde o osobní odbornou konzultaci na místě ani o záruku konkrétního vzhledu trávníku. Skutečný stav půdy, počasí a druhy trav se mohou lišit.</p>');
 
-    $out .= $sec('3. Objednávka a uzavření smlouvy', '<p>Kupující zadá e-mail, potvrdí souhlas podle čl. 5 a objednávku odešle tlačítkem <strong>„Objednat s povinností platby“</strong>, čímž se zavazuje cenu zaplatit; platí ji předem přes platební bránu. Kupní smlouva je uzavřena okamžikem připsání platby a aktivace přístupového kódu.</p>');
+    $out .= $sec('3. Technické požadavky a ochrana obsahu', '<p>Plán funguje v běžném moderním prohlížeči (Chrome, Firefox, Safari, Edge v aktuální verzi) s povoleným JavaScriptem, na počítači, tabletu i telefonu. Výpočet probíhá v prohlížeči kupujícího. Plán není vázán na žádnou značku hnojiva ani e-shop. Přístup je chráněn osobním přístupovým kódem; kód nesdílejte s dalšími osobami. Doplňkové funkce (např. trávníkový kalendář s fotografiemi) ukládají data jen v zařízení kupujícího a při vymazání dat prohlížeče se ztratí.</p>');
+
+    $out .= $sec('4. Objednávka a uzavření smlouvy', '<p>Kupující vyplní dotazník, zadá e-mail, potvrdí souhlas podle čl. 6 a objednávku odešle tlačítkem „Objednat s povinností platby“, čímž se zavazuje zaplatit cenu. Platí předem přes platební bránu. Kupní smlouva je uzavřena okamžikem připsání platby a aktivace přístupového kódu. Smlouva se uzavírá v českém jazyce. Informace o objednávce, o souhlasu podle čl. 6 a o těchto podmínkách vám pošleme e-mailem.</p>');
 
     // Brána: Stripe (Martin 2026-11-20: „gopay delat nebudeme, misto toho bude stripe“).
-    $gw = ['Stripe', 'https://stripe.com/cz', 'stripe.com', 'platební kartou, Apple Pay, Google Pay'];
-    $out .= $sec('4. Cena a platba', '<p>Ceny jednotlivých balíčků jsou uvedeny na webu a jsou konečné (prodávající není plátcem DPH). Platbu lze provést výhradně online přes platební bránu <strong><a href="' . esc_url($gw[1]) . '" target="_blank" rel="noopener">' . esc_html($gw[0]) . '</a></strong>, ' . esc_html($gw[3]) . ' nebo dalším způsobem podle aktuální nabídky brány. Údaje o platební kartě prodávající nikdy nevidí ani neukládá – zpracovává je výhradně ' . esc_html($gw[0]) . ', podle vlastních obchodních podmínek dostupných na ' . esc_html($gw[2]) . '.</p>');
+    $out .= $sec('5. Cena a platba', '<p>Cena ročního plánu je uvedena na webu a je konečná (prodávající není plátcem DPH). Další náklady (např. doprava) nevznikají. Platbu lze provést výhradně online přes platební bránu Stripe, platební kartou, Apple Pay, Google Pay nebo dalším způsobem podle aktuální nabídky brány. Údaje o platební kartě prodávající nikdy nevidí ani neukládá, zpracovává je výhradně Stripe podle vlastních podmínek dostupných na <a href="https://stripe.com/cz" rel="noopener">stripe.com</a>.</p>');
 
-    $out .= $sec('5. Dodání a souhlas s okamžitým zahájením plnění', '<p>Digitální obsah je dodán ihned po úspěšném zaplacení: přístupový kód se zároveň zašle na zadaný e-mail a výsledek (AI návrh, resp. plán péče) se zobrazí přímo na webu po zadání kódu. Žádné fyzické zboží se nezasílá, doprava se neúčtuje.</p><p>Spotřebitel má podle § 1829 občanského zákoníku právo odstoupit od smlouvy uzavřené na dálku do 14 dnů bez udání důvodu. Protože ale jde o digitální obsah nedodávaný na hmotném nosiči, který je dodán okamžitě, uplatní se výjimka podle § 1837 písm. l) občanského zákoníku: <strong>právo na odstoupení od smlouvy zaniká, jakmile bylo s výslovným souhlasem kupujícího zahájeno plnění před uplynutím 14denní lhůty.</strong> Tento souhlas kupující uděluje zaškrtnutím políčka před zaplacením; bez něj se plnění nezahájí. Udělením souhlasu kupující bere na vědomí, že tím právo na odstoupení od smlouvy ztrácí.</p>');
+    $out .= $sec('6. Dodání a souhlas s okamžitým zahájením plnění', '<p>Digitální obsah je dodán ihned po úspěšném zaplacení: přístupový kód a odkaz vám zašleme na zadaný e-mail a plán se zobrazí přímo na webu.</p>'
+        . '<p>Spotřebitel má právo odstoupit od smlouvy uzavřené na dálku do 14 dnů bez udání důvodu. U digitálního obsahu, který se nedodává na hmotném nosiči, toto právo ale zaniká, pokud bylo s <strong>výslovným souhlasem kupujícího zahájeno plnění před uplynutím 14denní lhůty</strong> a prodávající kupujícího před uzavřením smlouvy informoval, že tímto souhlasem právo na odstoupení ztrácí (§ 1837 písm. l) občanského zákoníku). Tento souhlas udělujete zaškrtnutím políčka před zaplacením; bez něj se plnění nezahájí. <strong>Zaškrtnutím políčka výslovně souhlasíte se zahájením plnění ihned po zaplacení a berete na vědomí, že tím ztrácíte právo na odstoupení od smlouvy.</strong> Potvrzení o udělení souhlasu vám zašleme e-mailem.</p>');
 
-    $out .= $sec('6. Reklamace', '<p>Právo na odstoupení se podle čl. 5 na tento obsah nevztahuje, odpovědnost prodávajícího za vady (např. nedoručený kód, nefunkční odkaz, chybně vypočtený plán) tím ale není dotčena. Reklamaci uplatněte na <a href="mailto:' . MVGREEN_EMAIL . '">' . MVGREEN_EMAIL . '</a>; prodávající ji vyřídí nejpozději do 30 dnů. Je-li reklamace oprávněná, má kupující právo na nápravu (opravné vygenerování či zaslání obsahu) nebo na vrácení zaplacené částky.</p>');
+    $out .= $sec('7. Doba přístupu', '<p>Přístup k zakoupenému plánu platí bez časového omezení, dokud plán na webu provozujeme. Pokud bychom službu ukončili, upozorníme vás e-mailem alespoň 30 dnů předem a umožníme vám plán uložit nebo vytisknout.</p>');
+
+    $out .= $sec('8. Práva z vadného plnění (reklamace)', '<p>Právo na odstoupení se podle čl. 6 na tento obsah nevztahuje, odpovědnost prodávajícího za vady (např. nedoručený kód, nefunkční odkaz, chybně vypočtený plán) tím ale není dotčena. Reklamaci uplatněte e-mailem na <a href="mailto:' . MVGREEN_EMAIL . '">' . MVGREEN_EMAIL . '</a> s uvedením čísla objednávky a popisem vady. Přijetí potvrdíme a reklamaci vyřídíme bez zbytečného odkladu, nejpozději do 30 dnů. Při oprávněné reklamaci má kupující právo na uvedení obsahu do souladu se smlouvou (opravu, opětovné zaslání kódu, přepočet plánu), případně na slevu nebo vrácení zaplacené částky podle občanského zákoníku. Pokud se v plánu najde chyba, opravíme ji po celou dobu poskytování přístupu.</p>');
+
+    $out .= $sec('9. Odpovědnost a používání hnojiv', '<p>Plán obsahuje doporučené dávky hnojiv. Před použitím vždy porovnejte dávku a postup s návodem na obalu zvoleného přípravku; ten má přednost. Za škodu vzniklou nesprávným použitím hnojiva nebo jiného přípravku odpovídá ten, kdo jej používá; odpovědnost prodávajícího se jinak řídí zákonem. Práva spotřebitele z vadného plnění tím nejsou dotčena.</p>');
+
+    $out .= $sec('10. Autorská práva', '<p>Plán je určen k osobnímu použití pro zahradu kupujícího. Bez našeho souhlasu ho nelze dále prodávat ani šířit jako vlastní. Kupující může plán uložit, vytisknout a používat po celou dobu přístupu.</p>');
+
+    $out .= $sec('11. Ochrana osobních údajů', '<p>Zpracování osobních údajů upravuje samostatná stránka <a href="' . esc_url(home_url('/ochrana-osobnich-udaju/')) . '">Ochrana osobních údajů</a>.</p>');
 
     // 2026-11-08: odkaz na platformu ODR Evropské komise odstraněn – platforma byla k 20. 7. 2025
     // zrušena (nařízení (EU) 2024/3228); mimosoudní řešení sporů u ČOI zůstává.
-    $out .= $sec('7. Mimosoudní řešení sporů', '<p>Spotřebitel má právo na mimosoudní řešení sporu u <a href="https://www.coi.cz" target="_blank" rel="noopener">České obchodní inspekce</a> (www.coi.cz).</p>');
+    $out .= $sec('12. Mimosoudní řešení sporů', '<p>Spotřebitel má právo na mimosoudní řešení sporu u České obchodní inspekce (<a href="https://www.coi.cz" rel="noopener">www.coi.cz</a>).</p>');
 
-    $out .= $sec('8. Ochrana osobních údajů', '<p>Zpracování osobních údajů (e-mail, fotografie zahrady apod.) upravuje samostatná stránka <a href="' . esc_url(home_url('/ochrana-osobnich-udaju/')) . '">Ochrana osobních údajů</a>.</p>');
+    // 2026-11-08 (Martin): věk kupujících. Článek o nahlášení nezákonného obsahu (DSA) se vrátí při spuštění AI architekta (nahrávání fotografií na server).
+    $out .= $sec('13. Kdo může nakupovat', '<p>Služba je určena osobám starším 18 let. Nezletilý může objednávku učinit jen se souhlasem svého zákonného zástupce.</p>');
 
-    // 2026-11-08 (Martin): věk kupujících a nahlášení nezákonného obsahu (DSA, nařízení (EU)
-    // 2022/2065, čl. 11, 12 a 16 – zákazníci nahrávají fotografie, které se ukládají).
-    $out .= $sec('9. Kdo může nakupovat', '<p>Služba je určena osobám starším 18 let. Nezletilý může objednávku učinit jen se souhlasem svého zákonného zástupce.</p>');
-
-    $out .= '<section class="mvg-legal__sec" id="nahlaseni"><h2>10. Nahrávaný obsah a nahlášení nezákonného obsahu</h2>'
-        . '<p>Kupující nahrává jen fotografie, ke kterým má práva, a které nezachycují rozpoznatelné cizí osoby ani jiný nezákonný obsah. Fotografie slouží pouze k vytvoření návrhu.</p>'
-        . '<p>Pokud narazíte na obsah, který považujete za nezákonný, nahlaste ho e-mailem na <a href="mailto:' . MVGREEN_EMAIL . '?subject=' . rawurlencode('Nahlášení nezákonného obsahu') . '">' . MVGREEN_EMAIL . '</a> s předmětem „Nahlášení nezákonného obsahu“. Uveďte prosím:</p><ul>'
-        . '<li>proč obsah považujete za nezákonný,</li>'
-        . '<li>kde se nachází (odkaz nebo kód návrhu),</li>'
-        . '<li>své jméno a e-mail,</li>'
-        . '<li>prohlášení, že oznámení podáváte v dobré víře a údaje jsou podle vašeho nejlepšího vědomí správné a úplné.</li>'
-        . '</ul><p>Přijetí oznámení potvrdíme, posoudíme ho bez zbytečného odkladu a o výsledku vás informujeme. Tento e-mail je zároveň kontaktním místem pro orgány veřejné moci i uživatele; komunikovat lze v češtině.</p></section>';
-
-    $out .= $sec('11. Závěrečná ustanovení', '<p>Tyto podmínky se řídí právním řádem České republiky, zejména občanským zákoníkem (č. 89/2012 Sb.) a zákonem o ochraně spotřebitele (č. 634/1992 Sb.). Prodávající může podmínky v přiměřeném rozsahu měnit; pro konkrétní objednávku platí znění účinné v okamžiku jejího učinění.</p>');
+    $out .= $sec('14. Závěrečná ustanovení', '<p>Tyto podmínky se řídí právním řádem České republiky, zejména občanským zákoníkem (č. 89/2012 Sb.) a zákonem o ochraně spotřebitele (č. 634/1992 Sb.). Prodávající může podmínky v přiměřeném rozsahu měnit; pro konkrétní objednávku platí znění účinné v okamžiku jejího učinění.</p>');
 
     return $out . '</div>';
 });
