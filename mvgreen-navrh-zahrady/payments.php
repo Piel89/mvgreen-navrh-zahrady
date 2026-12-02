@@ -654,11 +654,13 @@ Kód k plánu:
 
 Připomínky do kalendáře si uložíte tlačítkem v plánu.
 
+Objednávka: " . get_post_meta($post_id, '_mvg_order_number', true) . ", roční plán péče o trávník, " . (int) get_post_meta($post_id, '_mvg_amount', true) . " Kč (prodávající není plátcem DPH), " . wp_date('j. n. Y') . ".
+
 Potvrzení souhlasu: před zaplacením jste výslovně souhlasili se zahájením plnění ihned po zaplacení a vzali na vědomí, že tím ztrácíte právo na odstoupení od smlouvy do 14 dnů (§ 1837 písm. l občanského zákoníku). Obchodní podmínky: " . $terms . "
 Reklamace a dotazy: " . MVGREEN_EMAIL . "
 
 Martin Vondrovic
-MV GREEN, Domažlice";
+MV GREEN, Pelechy 46, 344 01 Domažlice, IČO 21119121";
         mvgreen_mail_later($email, 'MV GREEN – váš roční plán péče o trávník', $body);
     } elseif ($email && is_email($email) && $code) {
         $subject = 'MV GREEN – váš kód pro AI návrh zahrady';
@@ -863,6 +865,7 @@ add_filter('manage_mvgreen_kod_posts_columns', function ($cols) {
     $new['mvg_status'] = 'Stav';
     $new['mvg_email'] = 'E-mail';
     $new['mvg_left'] = 'Zbývá';
+    $new['mvg_consent'] = 'Souhlas (čas, podmínky)';
     $new['date'] = $cols['date'];
     return $new;
 });
@@ -874,4 +877,9 @@ add_action('manage_mvgreen_kod_posts_custom_column', function ($col, $id) {
     }
     if ($col === 'mvg_email') echo esc_html(get_post_meta($id, '_mvg_email', true));
     if ($col === 'mvg_left') echo esc_html(get_post_meta($id, '_mvg_uses_left', true) . ' / ' . get_post_meta($id, '_mvg_uses_total', true));
+    // 2026-12-02: důkaz souhlasu se zahájením plnění (čas a verze podmínek; IP jen jako otisk, v přehledu se neukazuje)
+    if ($col === 'mvg_consent') {
+        $c = json_decode((string) get_post_meta($id, '_mvg_consent', true), true);
+        echo $c && !empty($c['t']) ? esc_html(wp_date('j. n. Y H:i', (int) $c['t']) . ' · ' . ($c['vop'] ?? '')) : '–';
+    }
 }, 10, 2);
