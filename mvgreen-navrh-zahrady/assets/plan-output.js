@@ -29,7 +29,7 @@
 
   function html(ctx) {
     return '<div class="pv" id="pvRoot">' +
-      '<div class="pv-top" style="--hero-def:url(&quot;' + ((window.MVGreenPlanPage || {}).img || '') + '../hero-venkovska-zahrada.jpg&quot;)"><div class="pv-hero"><span class="eyebrow">Váš plán · zaplaceno</span><h2>Váš <em>trávníkový rok</em></h2><p class="lead" id="pvLead"></p></div><div class="pv-cal" id="pvCal"></div><div class="pv-pass" id="pvPass"></div></div>' +
+      '<div class="pv-top" style="--hero-def:url(&quot;' + ((window.MVGreenPlanPage || {}).img || '') + '../hero-venkovska-zahrada.jpg&quot;)"><div class="pv-hero"><span class="eyebrow">Váš plán · zaplaceno</span><h2>Váš <em>trávníkový rok</em></h2><p class="lead" id="pvLead"></p><p class="pv-edit"><button type="button" id="pvEditQ">Změnit odpovědi</button></p></div><div class="pv-cal" id="pvCal"></div><div class="pv-pass" id="pvPass"></div></div>' +
       '<div class="pv-score" id="pvScore"></div>' +
       '<div class="pv-card pv-intro"><div class="pv-ih"><span class="eyebrow">Úvod do vašeho plánu</span><h3>Nemusíte číst všechno. Začněte čtyřmi kroky.</h3><p class="muted" id="pvIntroP"></p></div>' +
       '<ol class="pv-steps" id="pvSteps"></ol>' +
@@ -446,14 +446,15 @@
     var oldV = $('pvView'); if (oldV) oldV.parentNode.removeChild(oldV);
     var oldC = $('pvCalView'); if (oldC) oldC.parentNode.removeChild(oldC);
     var vw = document.createElement('div'); vw.id = 'pvView'; vw.className = 'pv-view'; vw.setAttribute('role', 'group'); vw.setAttribute('aria-label', 'Zobrazení plánu');
-    vw.innerHTML = '<span class="pv-vl">Zobrazení</span><button type="button" data-v="wheel">Kolo</button><button type="button" data-v="all">Vše pod sebou</button><button type="button" data-v="cal">Kalendář na tisk</button>';
+    vw.innerHTML = '<span class="pv-vl">Zobrazení</span><button type="button" data-v="all">Vše pod sebou</button><button type="button" data-v="wheel">Kolo</button><button type="button" data-v="cal">Kalendář na tisk</button>';
     var cvEl = document.createElement('div'); cvEl.id = 'pvCalView'; cvEl.className = 'pv-calv';
     var intro = root.querySelector('.pv-intro') || root.querySelector('#pvScore');
 
     if (intro && intro.nextSibling) { root.insertBefore(menu, intro.nextSibling); } else { root.appendChild(menu); }
     root.insertBefore(panels, menu.nextSibling);
     root.insertBefore(cvEl, panels.nextSibling);
-    root.insertBefore(vw, menu);
+    var topEl2 = root.querySelector('.pv-top'), scEl = $('pvScore');
+    if (topEl2) { topEl2.parentNode.insertBefore(vw, topEl2.nextSibling); if (scEl) vw.parentNode.insertBefore(scEl, vw.nextSibling); } else root.insertBefore(vw, menu);
     var svg = $('pvMenuSvg');
     // dekorace: měsíční značky a bod „dnes“
     for (var m = 0; m < 12; m++) { var a0 = pt(256, m * 30), a1 = pt(262, m * 30); svg.appendChild(el('line', { x1: a0[0], y1: a0[1], x2: a1[0], y2: a1[1], 'class': 'mn-tick' })); }
@@ -504,8 +505,8 @@
     });
     svg.appendChild(el('circle', { r: 104, 'class': 'mn-core' }));
     pick(cur, false);
-    var sv = 'wheel'; try { sv = localStorage.getItem('mvgView') || 'wheel'; } catch (e) {}
-    setView(sv === 'all' || sv === 'cal' ? sv : 'wheel');
+    var sv = 'all'; try { sv = localStorage.getItem('mvgView') || 'all'; } catch (e) {}
+    setView(sv === 'wheel' || sv === 'cal' ? sv : 'all');
   }
 
 

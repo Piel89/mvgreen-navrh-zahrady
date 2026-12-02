@@ -913,3 +913,20 @@ html:has(#mvg-plan),body:has(#mvg-plan){overflow-x:clip}
 #res #p-seceni .rc{min-height:180px}#res #p-zalivka .rc{min-height:228px}
 @media (max-width:560px){#res #p-seceni .rc,#res #p-zalivka .rc{min-height:0}}
 #res #p-seceni .rc{min-height:204px}
+
+/* po zaplacení pryč prodejní části celé stránky; výška sečení po 0,1 cm */
+.mvg-plan.is-paid .hero,.mvg-plan.is-paid #koupit,.mvg-plan.is-paid #koupit+section,.mvg-plan.is-paid #sticky{display:none!important}
+.mvg-plan .qz-range{align-items:center}
+.mvg-plan .qz-pm{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #c9d1bd;background:#fff;color:#1b2515;font:700 22px/1 var(--f-b);cursor:pointer;display:grid;place-items:center;padding:0}
+.mvg-plan .qz-pm:hover{border-color:#3a7a37;color:#3a7a37}
+
+/* po zaplacení: nahoře rovnou „Váš plán · zaplaceno“, dotazník se schová (tlačítko „Změnit odpovědi“ ho vrátí) */
+.mvg-plan.is-paid:not(.show-q) #plan>.eyebrow,.mvg-plan.is-paid:not(.show-q) #plan>h2,.mvg-plan.is-paid:not(.show-q) #plan>p,.mvg-plan.is-paid:not(.show-q) form.q{display:none!important}
+.mvg-plan.is-paid:not(.show-q) .tool{display:block;margin-top:0!important}
+.mvg-plan.is-paid #plan{padding-top:18px}
+#res .pv-edit{margin:6px 0 0}
+#res .pv-edit button{background:transparent;border:1px solid rgba(239,235,224,.28);color:#dfe6d6;border-radius:99px;padding:8px 16px;font:600 14px var(--f-b);cursor:pointer;min-height:40px}
+#res .pv-edit button:hover{border-color:var(--lime);color:var(--lime)}
+@media print{#res .pv-edit{display:none!important}}
+#pvRoot.v-cal #pvScore{display:none}
+#res .pv-view{margin-top:2px}

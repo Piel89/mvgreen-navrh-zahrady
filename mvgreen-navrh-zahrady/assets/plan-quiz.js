@@ -140,7 +140,7 @@
     if (n === 3) h = '<h3>Voda a sečení</h3><div class="qz-q"><span class="qz-lab">Jak trávník zavlažujete?</span><div class="qz-tiles">' + tile('irr', 'auto', 'Automatická závlaha', '', ICO.auto) + tile('irr', 'manual', 'Zalévám ručně', '', ICO.manual) + tile('irr', 'none', 'Nezalévám', '', ICO.none) + '</div></div>' +
       '<div class="qz-q"><span class="qz-lab">Jak často sekáte?</span><div class="qz-tiles">' + tile('mow', '0.5', 'Za 2 týdny a méně', '') + tile('mow', '1', 'Jednou týdně', '') + tile('mow', '2', '2× týdně a víc', '') + '</div></div>' +
       '<div class="qz-q"><span class="qz-lab">Čím sekáte?</span><div class="qz-tiles">' + tile('mower', 'rotary', 'Rotační', '', ICO.rotary) + tile('mower', 'reel', 'Vřetenová', '', ICO.reel) + tile('mower', 'robot', 'Robotická', '', ICO.robot) + '</div></div>' +
-      '<div class="qz-q"><label class="qz-lab" for="qMowH">Na kolik centimetrů sekáte</label><div class="qz-range"><input id="qMowH" type="range" min="1.5" max="8" step="0.5"><span class="qz-val" id="qMowV"></span></div><span class="qz-hint">Táhněte a sledujte, jak se trávník v obrázku zkracuje a prodlužuje.</span></div>';
+      '<div class="qz-q"><label class="qz-lab" for="qMowH">Na kolik centimetrů sekáte</label><div class="qz-range"><button type="button" class="qz-pm" id="qMowM" aria-label="Snížit o 0,1 cm">−</button><input id="qMowH" type="range" min="1.5" max="8" step="0.1"><button type="button" class="qz-pm" id="qMowP" aria-label="Zvýšit o 0,1 cm">+</button><span class="qz-val" id="qMowV"></span></div><span class="qz-hint">Táhněte a sledujte, jak se trávník v obrázku zkracuje a prodlužuje.</span></div>';
     if (n === 4) h = '<h3>Co trávník trápí?</h3><p class="qz-hint" style="margin:-4px 0 10px">Podívejte se na obrázky a klikněte na všechno, co na svém trávníku vidíte.</p>' + probsHTML() +
       '<div class="qz-q"><span class="qz-lab">Jak je trávník starý?</span><div class="qz-tiles">' + tile('age', 'established', 'Starší než rok', '') + tile('age', 'new', 'Nový (do roku)', '') + '</div></div>' +
       '<div class="qz-q"><span class="qz-lab">Travní směs</span><div class="qz-tiles">' + tile('grass', 'fescue', 'Kostřavy', '') + tile('grass', 'rye', 'Jílek', '') + tile('grass', 'mix', 'Směs', '') + tile('grass', '', 'Nevím', '') + '</div></div>' +
@@ -205,6 +205,8 @@
       var qa = $('qAlt'); if (qa) qa.oninput = function () { if (window.MVGreenSetAlt) window.MVGreenSetAlt(qa.value); };
       mirrorMsg();
     }
+    // Martin 2026-12-02: „na kolik sečeš, ať jde po 0,1 zvyšovat a snižovat“
+    [['qMowM', -0.1], ['qMowP', 0.1]].forEach(function (b) { var bt = $(b[0]); if (bt) bt.onclick = function () { var m = $('qMowH'); if (!m) return; var v = Math.round((+m.value + b[1]) * 10) / 10; v = Math.min(+m.max, Math.max(+m.min, v)); m.value = v; m.dispatchEvent(new Event('input', { bubbles: true })); }; });
     var mh = $('qMowH'); if (mh) mh.oninput = function () { var h = +mh.value; S.mowh = h; S.mowhSet = true; $('qMowV').textContent = fmt(h, 1) + ' cm'; Q.scene.update(S); say(h <= 3 ? '<b>' + fmt(h, 1) + ' cm</b>: nízký střih, jemný hustý trávník, vyžaduje častější sečení.' : h >= 6 ? '<b>' + fmt(h, 1) + ' cm</b>: vysoký trávník, hrubší a méně hustý.' : '<b>' + fmt(h, 1) + ' cm</b>: běžná výška pro rodinný trávník.'); later(function () { setField('mowh', h, 'input'); }); };
     var go = $('qGo'); if (go) go.onclick = function (e) { e.preventDefault(); var r = $('res'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   }
