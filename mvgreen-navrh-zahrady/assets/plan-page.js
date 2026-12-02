@@ -92,6 +92,7 @@ function wheel(rows){
 function render(){
   // Martin 2026-12-02: po zaplacení na celé stránce zůstaly prodejní části (úvod, nákup, otázky, lišta „Sestavit plán“)
   if(root)root.classList.toggle('is-paid',!!paid);
+  if(root)root.classList.toggle('is-locked',!unlocked);
   var eq=document.getElementById('pvEditQ');if(eq&&!eq.__b){eq.__b=1;eq.addEventListener('click',function(){root.classList.toggle('show-q');var f=document.getElementById('q');if(root.classList.contains('show-q')&&f)f.scrollIntoView({behavior:'smooth',block:'start'});eq.textContent=root.classList.contains('show-q')?'Skrýt odpovědi':'Změnit odpovědi'})}
   if(window.MVGreenQuiz&&MVGreenQuiz.setClimate)MVGreenQuiz.setClimate(climate);
   var r;
@@ -170,7 +171,7 @@ function render(){
   h+='</section>'}
   // 8) Zdroje
   h+='<section class="pcard" id="p-zdroje"><div class="phead"><span class="eyebrow">Z čeho plán vychází</span><h3>Ověřené postupy, ne obecné rady</h3></div><ul class="src"><li><b>Praxe MVGreen</b> – plán hnojení a péče, podle kterého od roku 2024 roste naše anglická zahrada v Domažlicích.</li><li><b>Univerzitní doporučení</b> – americké zemědělské univerzity (např. Purdue, Kansas State, Penn State, Illinois) pro dávky dusíku, aerifikaci, dosev, zálivku a choroby.</li><li><b>Čeští profesionální trávníkáři</b> – praxe z hřišť a okrasných trávníků (pískování, vertikutace, lipnice roční).</li><li>U každého návodu je uvedeno, z čeho je ověřený. Kde se zdroje rozcházejí nebo jde o naši vlastní praxi, píšeme to otevřeně.</li></ul></section>';
-  if(!unlocked)h+='<div class="paywall" id="koupit-plan"><h3>Celý plán za 499 Kč</h3><p class="muted">Všech 12 měsíců kalendáře, všech '+rows.length+' dávek, návody s množstvím na vaši plochu, sečení a zálivka, průvodce chorobami, nákupní seznam a připomínky do mobilu.</p>'+
+  if(!unlocked)h+='<div class="paywall" id="koupit-plan"><span class="eyebrow">Co v plánu je</span><h3>Celý plán za 499 Kč</h3><ul class="pw-list"><li>Kalendář na 12 měsíců s termíny pro vaši obec, k vytištění i do mobilu</li><li>'+(thrifty?'Hnojení podle potřeby':rows.length+' dávek hnojiva')+' se složením a množstvím na vaši plochu</li><li>Návody krok za krokem: vertikutace, aerifikace, dosev, pískování</li><li>Pravidla sečení a zálivky, údržba sekačky a upozornění na vedra</li><li>Průvodce potížemi: choroby, plevele, škůdci</li><li>Nákupní seznam v kilogramech pro vaši zahradu</li></ul>'+
     '<div class="buybox"><label for="buyEmail" class="muted" style="font-size:14px">Váš e-mail (pošleme na něj kód k plánu)</label><input type="email" id="buyEmail" autocomplete="email" placeholder="vas@email.cz">'+
     '<label style="font-size:13px;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="buyConsent" style="margin-top:3px"><span>Souhlasím, aby plnění začalo ihned po zaplacení, a beru na vědomí, že tím ztrácím právo na odstoupení do 14 dnů. <a href="'+esc(CFG.terms)+'" target="_blank" rel="noopener" style="color:var(--lime)">Obchodní podmínky</a></span></label>'+
     '<button type="button" class="btn" id="buyBtn">Objednat s povinností platby – 499 Kč</button>'+
