@@ -492,7 +492,7 @@ body:has(#mvg-plan){overflow-x:hidden}
   .mvg-plan .qz-chips{gap:10px}
   .mvg-plan .qz-nav{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;gap:10px}
   .mvg-plan .qz-nav .qz-btn{flex:1;justify-content:center;min-height:50px;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
-  .mvg-plan .qz-nav .qz-btn.ghost{background:#fcfcfb}
+  .mvg-plan .qz-nav .qz-btn.ghost{background:#173123}
   .mvg-plan .qz-range input[type=range]{height:36px}
 }
 @media (max-width:860px){.mvg-plan .qz-tiles:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mvg-plan .qz-tiles:has(>:nth-child(3):last-child) .qz-tile{padding:10px 8px}.mvg-plan .qz-tiles:has(>:nth-child(3):last-child) .qz-tile b{font-size:14px;padding-right:0}.mvg-plan .qz-tiles:has(>:nth-child(3):last-child) .qz-tile[aria-pressed=true]::after{right:4px;top:4px;width:16px;height:16px;font-size:10px}}
@@ -1032,3 +1032,16 @@ html:has(#mvg-plan),body:has(#mvg-plan){overflow-x:clip}
 .mvg-plan .bm-box .buybox{width:100%}
 html.bm-lock,html.bm-lock body{overflow:hidden}
 @media print{.mvg-plan .bm{display:none!important}}
+.mvg-plan .qz-card,.mvg-plan .qz-steps{overflow-anchor:none}
+
+/* Co trávník trápí: velké karty s fotkou nahoře (Martin 2026-12-02: „fotky jsou tak malé, že není poznat, co to je“) */
+.mvg-plan .qz-probs{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mvg-plan .qz-chip.qz-prob{grid-template-columns:minmax(0,1fr) 26px;grid-template-rows:auto auto;align-items:start;padding:0 0 14px;gap:10px 8px;border-radius:20px}
+.mvg-plan .qz-prob .qz-media{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/10;border-radius:0;position:relative}
+.mvg-plan .qz-prob .qz-media img{width:100%;height:100%;object-fit:cover}
+.mvg-plan .qz-prob .qz-ptx{padding:0 0 0 14px}
+.mvg-plan .qz-prob .qz-ck{margin:2px 14px 0 0;grid-column:2;grid-row:2}
+.mvg-plan .qz-ico{min-height:150px}
+.mvg-plan .qz-ico svg{width:64px;height:64px}
+.mvg-plan .qz-ai{position:absolute;right:8px;top:8px;font:700 10.5px var(--f-b);letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:rgba(7,18,12,.72);color:#dfe6d6;border-radius:99px;padding:3px 9px}
+.mvg-plan .qz-chip.qz-prob[aria-pressed=true] .qz-media::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #c8e07a}

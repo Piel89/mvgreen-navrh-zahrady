@@ -101,7 +101,7 @@ function render(){
   if(need.length){res.innerHTML='<div class="pcard"><div class="phead"><span class="eyebrow">Váš plán</span><h3>'+(unlocked?'Plán je odemčený':'Plán se ukáže tady')+'</h3><p class="muted">Vyplňte ještě: '+need.join(', ')+'. Ostatní otázky plán zpřesní.</p></div></div>';lastRes=null;if(window.MVGreenQuiz)MVGreenQuiz.update(null,need);return}
   try{r=B.decide(read())}catch(e){res.innerHTML='<p class="muted">Výpočet se nepovedl: '+esc(e.message)+'</p>';return}
   var rows=r.fertTableReference, thrifty=r.mode==='thrifty', meta=r.plan.tierMeta||{}, K=r.knowledge, PR=B.PROC, area=r.plan.areaM2||0;
-  var mh=r.plan.mowHeight||{}, hTxt=mh.min?(mh.min===mh.max?kg(mh.min):mh.min+'–'+mh.max)+' cm':'–';
+  var mh=r.plan.mowHeight||{}, hTxt=mh.min?(mh.min===mh.max?kg(mh.min):String(mh.min).replace('.',',')+'–'+String(mh.max).replace('.',','))+' cm':'–';
   var rank={high:0,medium:1,info:2};
   var all=r.warnings.concat(r.recommendations).filter(function(m){return m.rule!=='R12'}).sort(function(a,b){return rank[a.severity]-rank[b.severity]});
   var lock=function(title){return '<div class="lockbox"><b>🔒 '+esc(title)+'</b><span>Součást celého plánu za 499 Kč.</span> <a class="btn small" href="#koupit-plan">Koupit plán</a></div>'};
@@ -174,8 +174,8 @@ function render(){
   // Objednávka v okně (Martin 2026-12-02: „poslední krok plánovače, nebo vyskočí okno, ne někde na stránce“)
   var pwList='<ul class="pw-list"><li>Kalendář na 12 měsíců s termíny pro vaši obec, k vytištění i do mobilu</li><li>'+(thrifty?'Hnojení podle potřeby':rows.length+' dávek hnojiva')+' se složením a množstvím na vaši plochu</li><li>Návody krok za krokem: vertikutace, aerifikace, dosev, pískování</li><li>Pravidla sečení a zálivky, údržba sekačky a upozornění na vedra</li><li>Průvodce potížemi: choroby, plevele, škůdci</li><li>Nákupní seznam v kilogramech pro vaši zahradu</li></ul>';
   if(!unlocked){
-    h+='<div class="paywall" id="koupit-plan"><span class="eyebrow">Co v plánu je</span><h3>Celý plán za 499 Kč</h3>'+pwList+'<p style="margin:16px 0 0"><button type="button" class="btn" id="openBuy">Objednat celý plán – 499 Kč</button></p></div>';
-    setBuyModal('<span class="eyebrow">Objednávka</span><h3 id="bmT">Roční plán péče za 499 Kč</h3><p class="bm-sum" id="bmSum">'+esc(r.tierLabel)+' · '+esc(area)+' m² · '+(thrifty?'hnojení podle potřeby':rows.length+' dávek hnojiva za rok')+'</p>'+
+    // Martin 2026-12-02: „co v plánu je dej ať je to součástí plánu v košíku“ – na stránce jen jedno tlačítko, obsah plánu je v okně objednávky
+    setBuyModal('<span class="eyebrow">Objednávka</span><h3 id="bmT">Roční plán péče za 499 Kč</h3><p class="bm-sum" id="bmSum">'+esc(r.tierLabel)+' · '+esc(area)+' m² · '+(thrifty?'hnojení podle potřeby':rows.length+' dávek hnojiva za rok')+'</p><span class="eyebrow">Co v plánu je</span>'+pwList+
     '<div class="buybox"><label for="buyEmail" class="muted" style="font-size:14px">Váš e-mail (pošleme na něj kód k plánu)</label><input type="email" id="buyEmail" autocomplete="email" placeholder="vas@email.cz">'+
     '<label style="font-size:13.5px;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="buyConsent" style="margin-top:3px"><span>Souhlasím, aby plnění začalo ihned po zaplacení, a beru na vědomí, že tím ztrácím právo na odstoupení do 14 dnů. <a href="'+esc(CFG.terms)+'" target="_blank" rel="noopener" style="color:var(--lime)">Obchodní podmínky</a></span></label>'+
     '<button type="button" class="btn" id="buyBtn">Objednat s povinností platby – 499 Kč</button>'+

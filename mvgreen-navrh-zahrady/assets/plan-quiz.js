@@ -32,8 +32,9 @@
   var THUMBS = {};
   /* Skutečné fotky z Wikimedia Commons (Martin 2026-11-22), uložené u nás v pluginu – prohlížeč se k třetí straně nepřipojuje.
      Jen licence CC0 / CC BY, autor se uvádí pod seznamem. Ostatní potíže zatím kreslené (mech a spol. mají jen CC BY-SA). */
-  var PHOTO = { weeds: 'weeds', poa: 'poa', crabgrass: 'crabgrass', snowmold: 'snowmold', grubs: 'grubs' };
-  var PHOTO_CREDIT = 'Fotografie: AnRo0002 (CC0), I. Sáček senior (CC0), NY State IPM Program, Cornell University (CC BY 2.0), přes Wikimedia Commons.';
+  var AIPH = { moss: 1, dog: 1, compaction: 1, bare: 1, grubs: 1, thatch: 1, pale: 1, thin: 1, snowmold: 1, weeds: 1, poa: 1, crabgrass: 1, spots: 1 }; // ilustrace vytvořené AI z fotky trávníku autora (Martin 2026-12-02)
+  var PHOTO = { weeds: 'weeds', poa: 'poa', crabgrass: 'crabgrass', snowmold: 'snowmold', grubs: 'grubs', moss: 'moss', dog: 'dog', compaction: 'compaction', bare: 'bare', thatch: 'thatch', pale: 'pale', thin: 'thin', spots: 'spots' };
+  var PHOTO_CREDIT = 'Obrázky u potíží jsou ilustrace vytvořené AI z fotografie trávníku MV GREEN.';
   function photoBase() { var P = window.MVGreenPlanPage; return P && P.img ? P.img + 'foto/' : ''; }
   function thumb(key) {
     if (PHOTO[key] && photoBase()) return photoBase() + PHOTO[key] + '.jpg';
@@ -82,7 +83,7 @@
   };
   function probTile(k) {
     var h = PHELP[k], ph = PHOTO[k] && photoBase();
-    var media = ph ? '<span class="qz-media"><img src="' + photoBase() + PHOTO[k] + '.jpg" alt="" width="96" height="72" loading="lazy"></span>'
+    var media = ph ? '<span class="qz-media"><img src="' + photoBase() + PHOTO[k] + '.jpg" alt="' + esc(h[0]) + '" width="400" height="250" loading="lazy">' + (AIPH[k] ? '<i class="qz-ai">ilustrace</i>' : '') + '</span>'
       : '<span class="qz-media qz-ico"><svg viewBox="0 0 48 48" aria-hidden="true">' + (PIC[k] || '<path d="M8 40c4-12 10-20 32-30-6 22-14 28-32 30zM8 40L26 22"/>') + '</svg></span>';
     return '<button type="button" class="qz-chip qz-prob" data-p="' + k + '" aria-pressed="false">' + media + '<span class="qz-ptx"><b>' + esc(h[0]) + '</b>' + (h[1] ? '<em>odborně: ' + esc(h[1]) + '</em>' : '') + '<small>' + esc(h[2]) + '</small></span><i class="qz-ck" aria-hidden="true"></i></button>';
   }
@@ -178,10 +179,12 @@
     bindStep(); paintStep(); drawProg();
     $('qzBack').disabled = Q.step === 0; $('qzNext').textContent = Q.step === 5 ? 'Začít znovu' : 'Další';
   }
+  // Martin 2026-12-02: „z 5. na 6. otázku mám přejít na další snímek, ne skákat dolů“ – po změně kroku zůstat nahoře u dotazníku
+  function keepTop() { var s = document.querySelector('.qz-steps'); if (!s) return; var y = s.getBoundingClientRect().top; if (y < 0 || y > window.innerHeight * .5) window.scrollBy({ top: y - 70, behavior: 'auto' }); }
   function drawProg() {
     var done = [needStep(0), needStep(1), false, false, false, false];
     $('qzProg').innerHTML = STEPS.map(function (s, i) { return '<li><button type="button" data-go="' + i + '" data-s="' + (i !== Q.step && (i <= Q.max) && !done[i] ? 'done' : '') + '"' + (i === Q.step ? ' aria-current="step"' : '') + ' aria-label="Krok ' + (i + 1) + ': ' + s + '">' + (i + 1) + '</button></li>'; }).join('');
-    [].forEach.call($('qzProg').querySelectorAll('button'), function (b) { b.onclick = function () { Q.step = +b.getAttribute('data-go'); Q.max = Math.max(Q.max, Q.step); renderStep(); }; });
+    [].forEach.call($('qzProg').querySelectorAll('button'), function (b) { b.onclick = function () { Q.step = +b.getAttribute('data-go'); Q.max = Math.max(Q.max, Q.step); renderStep(); keepTop(); }; });
   }
   function needStep(i) { if (i === 0) return !(S.areaSet && val('obec').trim().length >= 2); if (i === 1) return !S.tier; return false; }
 
@@ -299,8 +302,8 @@
     Q.scene = makeScene($('qzScene'), S);
     Q.scene.build(); Q.scene.update(S); Q.scene.snap();
     drawClim(); doyLabel(); $('qzDoy').oninput = function () { Q.doy = +this.value; S.doy = Q.doy; Q.scene.update(S); doyLabel(); drawClim(); };
-    $('qzNext').onclick = function () { if (Q.step === 5) { Q.step = 0; Q.max = 0; } else { Q.step++; Q.max = Math.max(Q.max, Q.step); } renderStep(); };
-    $('qzBack').onclick = function () { if (Q.step > 0) { Q.step--; renderStep(); } };
+    $('qzNext').onclick = function () { if (Q.step === 5) { Q.step = 0; Q.max = 0; } else { Q.step++; Q.max = Math.max(Q.max, Q.step); } renderStep(); keepTop(); };
+    $('qzBack').onclick = function () { if (Q.step > 0) { Q.step--; renderStep(); keepTop(); } };
     renderStep(); drawLive();
   }
   /* po každém přepočtu plánu (i po načtení odpovědí ze serveru) */
